@@ -1,6 +1,7 @@
 {
   "idp": {
-    "audience": "tg-lab1",
+    "audience": "trugrant:lab1",
+    "client_id": "cid-lab1",
     "groups_claim": "groups",
     "issuer": "https://login.example-idp.com/lab1",
     "jwks_uri": "https://login.example-idp.com/lab1/jwks"
