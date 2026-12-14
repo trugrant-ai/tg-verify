@@ -4,7 +4,7 @@
   "unsuspended": [
     {
       "agent_id": "a_billing_bot",
-      "time": "2026-12-14T15:05:50.000Z"
+      "unsuspended_at": "2026-12-14T15:05:50.000Z"
     }
   ]
 }
