@@ -1,0 +1,62 @@
+{
+  "response": {
+    "sigs": [
+      {
+        "alg": "ECDSA-P256",
+        "kid": "arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000001",
+        "sig": "MEUCIQDfQ7p1yXmFQobaLR3G1pZ8nQMxqsRYwU1DJGDuhFf3fAIgQbMbpfa5E__YDLLtLItHmIDEFtwfW0M3l-D1vXzRd0I"
+      }
+    ],
+    "v": 1
+  },
+  "state_after": {
+    "admin_quorum": {
+      "admins": 2,
+      "keys": 2,
+      "resume": 1,
+      "rules": 1
+    },
+    "key_bodies": [
+      {
+        "body": "{\"checkpoint_policy\":{\"every_entries\":1000,\"every_seconds\":10},\"customer_keys\":[{\"alg\":\"ECDSA-P256\",\"kid\":\"arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000001\",\"spki\":\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEBXbMP9t5kEd5-IlxSDU5yKtkmdlYrYv1npPFhjpm4tYeHTC2k4M65KgboEETrAxKgIib645GCTjV6gMiMEdqXA\"}],\"first_admin\":{\"alg\":-7,\"credential_id\":\"1w8DATnzwi85Ucip88iukg\",\"idp_proof_ref\":\"onboarding-invite\",\"person_id\":\"p_owner\",\"public_key_cose\":\"pQECAyYgASFYICSFDp068ysf8fiNBT21A46xkzKgQuoRcOUN5G4KSxtPIlggnz_uCy2Jgyy55t007CvQ4rrEnCq1PL7B6LbPa1j7ERw\",\"roles\":[\"admin\"]},\"origin\":\"mandate:m1-7b2d\",\"tenant\":\"lab1\",\"time\":\"2026-12-14T15:00:00.000Z\",\"type\":\"genesis\",\"v\":1,\"webauthn\":{\"origins\":[\"https://app.example-tg.com\"],\"rp_id\":\"example-tg.com\"},\"witness_threshold\":0,\"witnesses\":[]}",
+        "seq": 0
+      }
+    ],
+    "last": {
+      "body_hash": "1b0030be9470a255c6ac3ffa2fa9c01e109fa1c57653c6c5d9553596913c48d1",
+      "head": "4e05e2c2035fe784fc8e53d4a48cc42954a13f54fa8727e1ea315639515ea0b0",
+      "key_count": 1,
+      "key_head": "7f21b19450940d01586e9f080b982af18c546a88f463b8cbadb53d0fc12aefde",
+      "size": 6
+    },
+    "people_keys": [
+      {
+        "credential_id": "1w8DATnzwi85Ucip88iukg",
+        "person_id": "p_owner",
+        "public_key_cose": "pQECAyYgASFYICSFDp068ysf8fiNBT21A46xkzKgQuoRcOUN5G4KSxtPIlggnz_uCy2Jgyy55t007CvQ4rrEnCq1PL7B6LbPa1j7ERw",
+        "roles": [
+          "admin"
+        ]
+      },
+      {
+        "credential_id": "Lbq10Nm4KI-5BjB61gwrPg",
+        "person_id": "p_dee",
+        "public_key_cose": "pQECAyYgASFYIMo-CUoYrZ8MHpl5fM5vky84z3vK-AUoPk8FUqeCGEhdIlggb6bFX7KlinrQtu3T63PzQQzpJw3FjuFCF4uRZYyfhiU",
+        "roles": [
+          "admin"
+        ]
+      },
+      {
+        "credential_id": "-n52cICde29Z9G02dQ4XLw",
+        "person_id": "p_ana",
+        "public_key_cose": "pQECAyYgASFYIF6afdCP-0nC_g6gvhKAS4jsoeDacpu64pDvwvWyR3h9IlggOD7H8mSuUGFjKMK8C5f8VUBVPNxEXJXHh9XUtPWYXZM",
+        "roles": [
+          "approver"
+        ]
+      }
+    ],
+    "tenant": "lab1",
+    "v": 1
+  },
+  "status": 200
+}

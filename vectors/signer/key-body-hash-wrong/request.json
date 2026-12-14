@@ -1,0 +1,31 @@
+{
+  "checkpoint_body": "{\"head\":\"376cae7852e2602bd80a7dd6344a042ae696a958f40e9e39b02988fe5f20246b\",\"key_count\":2,\"key_head\":\"fa6e4d35a0797ec9a0e5e7ebc221a17448d7e8921477dcf0cf0a4f3ddfb5e305\",\"prev\":\"1b0030be9470a255c6ac3ffa2fa9c01e109fa1c57653c6c5d9553596913c48d1\",\"size\":8,\"tenant\":\"lab1\",\"time\":\"2026-12-14T15:00:00.030Z\",\"v\":1}",
+  "entries": [
+    {
+      "body_hash": "70bc7e7b786e0f4111127f05aed768fc67d7e856467bbd8aa13f35acbe9fdcab",
+      "is_key": true,
+      "seq": 6
+    },
+    {
+      "body_hash": "03134112b0577d3aaa3f6c8f005aa4717746f936abcf154b14d5393f74f7d2b4",
+      "is_key": false,
+      "seq": 7
+    }
+  ],
+  "key_bodies": [
+    {
+      "body": "{\"alg\":-8,\"approved_by\":[],\"binding\":\"{\\\"alg\\\":-8,\\\"credential_id\\\":\\\"pB0dYRWls5jGoEZcT0t2SQ\\\",\\\"idp_iss\\\":\\\"https://login.example-idp.com/lab1\\\",\\\"idp_sub\\\":\\\"sub-p_ben\\\",\\\"kind\\\":\\\"passkey_binding\\\",\\\"person_id\\\":\\\"p_ben\\\",\\\"public_key_cose\\\":\\\"pAEBAycgBiFYIJj3PIHWhB6wuWHfsQtm8uS-i0l5fB2_yAvYKBbYEm16\\\",\\\"roles\\\":[\\\"approver\\\"],\\\"tenant\\\":\\\"lab1\\\",\\\"time\\\":\\\"2026-12-14T15:00:02.000Z\\\",\\\"v\\\":1}\",\"binding_sigs\":[{\"alg\":\"ECDSA-P256\",\"kid\":\"arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000001\",\"sig\":\"MEUCIDF8yunzg4RWP638bgh5B5PEStBT981Gb0lzZ20NKoz_AiEAnWoQr4lshpwH7EBSTcS9gHzRJ3-NUzFBXWdGL6PAE0E\"}],\"credential_id\":\"pB0dYRWls5jGoEZcT0t2SQ\",\"idp_proof_ref\":\"idp-login-p_ben\",\"origin\":\"mandate:m1-7b2d\",\"person_id\":\"p_ben\",\"public_key_cose\":\"pAEBAycgBiFYIJj3PIHWhB6wuWHfsQtm8uS-i0l5fB2_yAvYKBbYEm16\",\"roles\":[\"approver\"],\"tenant\":\"lab1\",\"time\":\"2026-12-14T15:00:02.000Z\",\"type\":\"passkey.add\",\"v\":1}",
+      "seq": 6
+    }
+  ],
+  "key_change_approvals": [],
+  "prev_checkpoint": {
+    "body_hash": "1b0030be9470a255c6ac3ffa2fa9c01e109fa1c57653c6c5d9553596913c48d1",
+    "head": "4e05e2c2035fe784fc8e53d4a48cc42954a13f54fa8727e1ea315639515ea0b0",
+    "key_count": 1,
+    "key_head": "7f21b19450940d01586e9f080b982af18c546a88f463b8cbadb53d0fc12aefde",
+    "size": 6
+  },
+  "tenant": "lab1",
+  "v": 1
+}

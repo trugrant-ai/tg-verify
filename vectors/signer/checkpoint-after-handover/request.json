@@ -1,0 +1,21 @@
+{
+  "checkpoint_body": "{\"head\":\"c7b9c98574ee51c0589e94411b4c1bc5ade92c4ebf291b14d046a3b4f31ffe26\",\"key_count\":3,\"key_head\":\"31ea534a9b397f225991cc0380ec77dfd33f895fa560768013409186705134cb\",\"prev\":\"9f2b803378720be0c5a2e51b7136bcdae195b2a92bb032b970677a850b4b954d\",\"size\":12,\"tenant\":\"lab1\",\"time\":\"2026-12-14T15:00:00.050Z\",\"v\":1}",
+  "entries": [
+    {
+      "body_hash": "761835e664c1f71f8350117975895e3f702778868beb35802a06719bb06f4b6a",
+      "is_key": false,
+      "seq": 11
+    }
+  ],
+  "key_bodies": [],
+  "key_change_approvals": [],
+  "prev_checkpoint": {
+    "body_hash": "9f2b803378720be0c5a2e51b7136bcdae195b2a92bb032b970677a850b4b954d",
+    "head": "9c118b8c9267e7571b182952ae6f48a28a602a05c1292338a3ddf0ae4b938cfd",
+    "key_count": 3,
+    "key_head": "31ea534a9b397f225991cc0380ec77dfd33f895fa560768013409186705134cb",
+    "size": 11
+  },
+  "tenant": "lab1",
+  "v": 1
+}

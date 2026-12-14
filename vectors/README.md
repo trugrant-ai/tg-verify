@@ -20,6 +20,7 @@ section 15): every piece must give exactly the results in `expected.json`.
 | encoding | `input.json`, `canonical.json`, `expected.json` (`times.json` for time-format) | JCS (contract 3.2), time format (3.3) |
 | entries | `body.json` (exact bytes), `stored.json` (5.6 cases), `expected.json` | entry bodies (5), as an accepting reader sees them |
 | sqs | `message.json`, `expected.json` | entry message envelope (14, and the lab's direct path 19.6) |
+| signer | `state.json`, `request.json`, `expected.json` | checkpoint signing requests (8.1) against the signer's stored state |
 | chain, checkpoint, approval, passkey, export | `export.jsonl`, `public-keys.json`, `expected.json` | chains (6), checkpoints (7), approvals (4.3), passkey bindings (4.6), export (10) |
 | verify | `<area>--<case>/` copies of every record case above | tg-verify end to end (11.7) |
 | samples | `samples.json` | the contract's samples, regenerated with the 15.2 keys |
@@ -27,5 +28,7 @@ section 15): every piece must give exactly the results in `expected.json`.
 `expected.json` for record cases holds `exit`, `result`, `check`, `seq`, `line` and `code` (contract 11.7).
 For PASS it also holds `stdout`, the counts and `notes`. For other results it holds `stdout_prefix`.
 Chain cases that pass also give `size`, `head`, `key_head` and `key_count`.
+For `signer`, `expected.json` holds `status` and either `response` and `state_after` (200) or
+`error`, the contract 3.10 code. The rules are in `trugrant/docs/vector-rules.md` section 10.
 For `entries` and `sqs`, `code` is the error code an accepting service returns (contract 3.10).
 `verify_code` is what tg-verify reports for the same bytes.
