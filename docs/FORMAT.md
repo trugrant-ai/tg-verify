@@ -1,17 +1,16 @@
 # TruGrant record and export format
 
 This is the published format that tg-verify reads: an export file and a public-keys file. It is
-sections 3 to 7, 10 and 11 of the TruGrant interface contract, version 1.6, copied word for word,
-plus the lab note in 19.1. Section numbers inside the text, such as "plan 6.4" or "8.4", point to
+sections 3 to 7, 10 and 11 of the TruGrant interface contract, version 1.7, copied word for word,
+plus the lab note in 19.1 and the report rules in 20.1 and 20.2. Section numbers inside the text, such as "plan 6.4" or "8.4", point to
 the TruGrant design plan and to other contract sections that are not published here. The
 samples use the published test keys (contract 15.2), which are also in `vectors/samples/samples.json`.
 
 Golden vectors: `vectors/`. It is a byte-exact copy of the vectors in the trugrant repo, and
 `vectors/MANIFEST.sha256` lists every file. See `vectors/README.md` for the layout.
 
-Rules that decide which check, seq and code a verifier reports, where the text below leaves
-it open, are proposed in "Verification details" at the end. They await Mo's approval as part
-of contract 1.7.
+Rules that decide which check, seq and code a verifier reports are in "Verification details"
+at the end (part of the contract since 1.7; section 20.1 wins where they differ).
 
 ```text
 ======================================================================================
@@ -376,7 +375,8 @@ of contract 1.7.
    "result":"PASS"|"FAIL"|"BAD_INPUT","tenant": str?,"from": int?,"to": int?,
    "entries_checked": int,"checkpoints_checked": int,"approvals_checked": int,
    "failure": {"check":"V1"|"V2"|"V3"|"V4"|"input","seq": int?,"line": int?,
-               "code": str,"message": str} | null}
+               "code": str,"message": str} | null,
+   "notes": [str]}   (1.7, section 20.2; empty list when there is nothing to note)
 11.6 Failure codes (stable; vectors assert them; PINNED HERE):
   V1: hash_mismatch, gap, out_of_order, extra_entry, checkpoint_head_mismatch,
       key_head_mismatch, key_count_mismatch, size_not_growing
@@ -386,7 +386,8 @@ of contract 1.7.
       wrong_origin, wrong_rp, flags_missing, bad_signature, wrong_owner,
       binding_missing, bad_binding, binding_mismatch
   input: not_jsonl, missing_header, bad_order, unknown_rec, unknown_alg,
-      unsupported_version, bad_encoding, hash_rec_not_supported
+      unsupported_version, bad_encoding, hash_rec_not_supported, entry_too_large (1.7)
+  V1 also (1.7): bad_stored_action (section 20.1)
 11.7 Vectors (vectors/verify/): every export vector in 10.4 and every chain, checkpoint and
   approval vector as a whole export, each with expected.json {exit, result, check, seq,
   code}. The plan's AT list maps to: flipped-byte, dropped-entry, swapped-key
@@ -397,9 +398,21 @@ of contract 1.7.
   Section 9 is not built for the lab. tg-verify passes V3 when the threshold in force is 0
   and prints "V3 not applicable: no Witness in force" in the report. V3 applies as written
   from the first key.change that adds a Witness. Generator adds vector export/lab-no-witness.
+
+20.1 Which failure tg-verify reports
+  - An altered entry: report V1 hash_mismatch at the first entry whose stored or linked hash
+    no longer matches (the requirements say FAIL names the entry). Report
+    checkpoint_head_mismatch only when the altered entry is the last one the covering
+    checkpoint includes, so no later entry links to it.
+  - An entry over the 200 KB limit (5.6): input entry_too_large (exit 2).
+  - A stored action (5.6) whose bytes do not hash to the entry's action_hash, or which is
+    missing: V1 bad_stored_action (exit 1).
+  - Every other rule in docs/vector-rules.md (which check, which seq) stands as written.
+20.2 Report notes. The report (11.5) gains "notes": [str], for facts that are not failures,
+  such as the lab's "V3 not applicable: no Witness" (19.1). Readers of v1 reports ignore it.
 ```
 
-# Verification details (PROPOSED for contract 1.7; awaiting Mo's approval)
+# Verification details (contract 1.7; section 20.1 wins where it differs)
 
 The same text as trugrant/docs/vector-rules.md, sections 1 to 7 and 9.
 
