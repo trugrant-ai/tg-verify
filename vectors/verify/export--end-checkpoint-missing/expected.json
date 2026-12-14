@@ -2,8 +2,8 @@
   "check": "input",
   "code": "bad_order",
   "exit": 2,
-  "line": 56,
+  "line": 61,
   "result": "BAD_INPUT",
   "seq": null,
-  "stdout_prefix": "BAD_INPUT line=56 bad_order"
+  "stdout_prefix": "BAD_INPUT line=61 bad_order"
 }
