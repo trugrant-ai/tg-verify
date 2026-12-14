@@ -1,0 +1,10 @@
+{
+  "now": "2026-12-14T15:06:40.000Z",
+  "tenant": "lab1",
+  "unsuspended": [
+    {
+      "agent_id": "a_billing_bot",
+      "time": "2026-12-14T15:05:50.000Z"
+    }
+  ]
+}

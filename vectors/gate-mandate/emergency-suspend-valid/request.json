@@ -1,0 +1,13 @@
+{
+  "approval": {
+    "person_id": "p_owner",
+    "statement": "{\"agent_id\":\"a_billing_bot\",\"decision\":\"approve\",\"kind\":\"suspend\",\"person_id\":\"p_owner\",\"tenant\":\"lab1\",\"time\":\"2026-12-14T15:05:00.000Z\",\"v\":1}",
+    "webauthn": {
+      "authenticator_data": "1VD-x4vJyq4p25SvArrKBLKsnbs8gG_5Hxr9JkFc1zsFAAAAAA",
+      "client_data_json": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiSTFndklua1hrWHlvZDZDbGpqczZISjBEQ3d0WkJpWlQySjRmVVJKaDZEayIsIm9yaWdpbiI6Imh0dHBzOi8vYXBwLmV4YW1wbGUtdGcuY29tIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ",
+      "credential_id": "1w8DATnzwi85Ucip88iukg",
+      "signature": "MEUCIGL-vynbmGROIoSQpGP7XqHb9GAACX9fB-Nv4hKPMku0AiEApteRRx8uGDQXGkNLadXfvlNWOkDcbnMPfVg8wtbDp9c"
+    }
+  },
+  "v": 1
+}

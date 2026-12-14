@@ -1,0 +1,5 @@
+{
+  "error": "stale_statement",
+  "ok": false,
+  "status": 409
+}
