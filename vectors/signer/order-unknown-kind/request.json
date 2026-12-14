@@ -1,0 +1,17 @@
+{
+  "approvals": [
+    {
+      "person_id": "p_owner",
+      "statement": "{\"decision\":\"approve\",\"kind\":\"order\",\"order_hash\":\"00bb56052105992cf8cc21b55201d79ecd6e3cb28b02025ecfcca0bc5ee57851\",\"person_id\":\"p_owner\",\"tenant\":\"lab1\",\"time\":\"2026-12-14T15:00:05.000Z\",\"v\":1}",
+      "webauthn": {
+        "authenticator_data": "1VD-x4vJyq4p25SvArrKBLKsnbs8gG_5Hxr9JkFc1zsFAAAAAA",
+        "client_data_json": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiOUVyeHI4b1hNUkh6UzE4TC1kYWpYcHBidzU0VFV0Y1VWNWo3bi15NW1VOCIsIm9yaWdpbiI6Imh0dHBzOi8vYXBwLmV4YW1wbGUtdGcuY29tIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ",
+        "credential_id": "1w8DATnzwi85Ucip88iukg",
+        "signature": "MEYCIQCUCOiKFBeqbH8R6PIj84S1bOJTlUcx5wLh-mqrUFt8XwIhALSbHCs_dGOBC7c46ShSDhmdIkfm82B7DjxET1RWpLHj"
+      }
+    }
+  ],
+  "order": "{\"kind\":\"halt\",\"tenant\":\"lab1\",\"time\":\"2026-12-14T15:00:05.000Z\",\"v\":1}",
+  "tenant": "lab1",
+  "v": 1
+}
