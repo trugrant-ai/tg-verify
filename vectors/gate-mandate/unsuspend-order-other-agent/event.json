@@ -1,0 +1,14 @@
+{
+  "agent_id": "a_billing_bot",
+  "order": "{\"agent_id\":\"a_other_bot\",\"kind\":\"unsuspend\",\"tenant\":\"lab1\",\"time\":\"2026-12-14T15:05:00.000Z\",\"v\":1}",
+  "seq": 43,
+  "sigs": [
+    {
+      "alg": "ECDSA-P256",
+      "kid": "arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000001",
+      "sig": "MEYCIQD0hJR5HGf8mvJvsL2oJzaYG7x2FWkXzcGyPAYrRBCuxwIhAMrEg6ZVbXWdJWeAsaRCAbDL-t3D4lBOPU4PT-7sNuPT"
+    }
+  ],
+  "tenant": "lab1",
+  "v": 1
+}

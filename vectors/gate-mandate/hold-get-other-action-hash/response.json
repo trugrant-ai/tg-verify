@@ -1,0 +1,34 @@
+{
+  "body": {
+    "action_hash": "8981c4fcf1e6a3b8914d7927b83df3bd9debb4f0508efeb07b0d583212b4eb61",
+    "approvals": [
+      {
+        "person_id": "p_ana",
+        "statement": "{\"action_hash\":\"b693d209eac043f9f31f912a67f1a8a1f550b9c465f88cd1785f6b7e02f3193c\",\"decision\":\"approve\",\"hold_id\":\"h_q4k9TQx1VbW3mF0aZr2c8A\",\"kind\":\"hold\",\"person_id\":\"p_ana\",\"tenant\":\"lab1\",\"time\":\"2026-12-14T15:01:00.000Z\",\"v\":1}",
+        "webauthn": {
+          "authenticator_data": "1VD-x4vJyq4p25SvArrKBLKsnbs8gG_5Hxr9JkFc1zsFAAAAAA",
+          "client_data_json": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiS3FKYU1lX1BGTDV2M3d6dW14bUUzMVg2bUV4eXVQa0xZaE1MbS1pV2ozOCIsIm9yaWdpbiI6Imh0dHBzOi8vYXBwLmV4YW1wbGUtdGcuY29tIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ",
+          "credential_id": "-n52cICde29Z9G02dQ4XLw",
+          "signature": "MEYCIQDqqdcd8c8sVLwdYBbTjSaUKOUgjRj8pc_G4afVKzx4ZgIhAMqbu1xvNsSY_04J6haoJGdDI53_qDqJoTIntXLc14Ph"
+        }
+      },
+      {
+        "person_id": "p_ben",
+        "statement": "{\"action_hash\":\"b693d209eac043f9f31f912a67f1a8a1f550b9c465f88cd1785f6b7e02f3193c\",\"decision\":\"approve\",\"hold_id\":\"h_q4k9TQx1VbW3mF0aZr2c8A\",\"kind\":\"hold\",\"person_id\":\"p_ben\",\"tenant\":\"lab1\",\"time\":\"2026-12-14T15:01:00.000Z\",\"v\":1}",
+        "webauthn": {
+          "authenticator_data": "1VD-x4vJyq4p25SvArrKBLKsnbs8gG_5Hxr9JkFc1zsFAAAAAA",
+          "client_data_json": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiQUtzWnJjRFVmeVV3ekN1dEVaLXQ3N3J5WGJiR2diZ0hva1dRd2J5azFhcyIsIm9yaWdpbiI6Imh0dHBzOi8vYXBwLmV4YW1wbGUtdGcuY29tIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ",
+          "credential_id": "pB0dYRWls5jGoEZcT0t2SQ",
+          "signature": "65YB7FOAe2wPfrAu303VyZWd-WGXgGnkmcu4Vh4XuHFChNqwSvRSifLvatzuzruf-fczVOEp11SqNzctzXyTDQ"
+        }
+      }
+    ],
+    "approver_set": "as-finance",
+    "expires_at": "2026-12-14T16:00:00.000Z",
+    "hold_id": "h_q4k9TQx1VbW3mF0aZr2c8A",
+    "required": 2,
+    "state": "approved",
+    "v": 1
+  },
+  "status": 200
+}

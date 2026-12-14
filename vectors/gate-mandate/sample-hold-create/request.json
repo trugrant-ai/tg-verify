@@ -1,0 +1,23 @@
+{
+  "action": "{\"access\":\"write\",\"agent_id\":\"a_billing_bot\",\"chain\":[],\"channel\":\"mcp\",\"data_classes\":[],\"llm\":null,\"on_behalf_of\":null,\"params\":{\"title\":\"Refund job failed\"},\"server_or_service\":\"github\",\"session_id\":\"s_7f3a\",\"target\":\"acme/payments\",\"tool_or_operation\":\"create_issue\",\"trace\":null,\"volume\":{\"bytes\":412,\"records\":1}}",
+  "action_hash": "b693d209eac043f9f31f912a67f1a8a1f550b9c465f88cd1785f6b7e02f3193c",
+  "approver_set": "as-finance",
+  "decision_entry_ref": "gate:g1-4c9e/1207",
+  "expires_at": "2026-12-14T16:00:00.000Z",
+  "hold_id": "h_q4k9TQx1VbW3mF0aZr2c8A",
+  "required": 2,
+  "session_context": {
+    "agent_name": "Billing bot",
+    "agent_owner": "p_owner",
+    "gate": "g1-4c9e",
+    "on_behalf_of": null,
+    "reason": null,
+    "rule_ids": [
+      "r-refunds"
+    ],
+    "server": "github",
+    "tool": "create_issue"
+  },
+  "tenant": "lab1",
+  "v": 1
+}

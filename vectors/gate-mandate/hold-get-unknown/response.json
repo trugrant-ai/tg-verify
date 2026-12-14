@@ -1,0 +1,8 @@
+{
+  "body": {
+    "error": "unknown_hold",
+    "message": "no such hold",
+    "v": 1
+  },
+  "status": 404
+}

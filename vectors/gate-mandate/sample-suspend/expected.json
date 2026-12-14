@@ -1,0 +1,13 @@
+{
+  "data": {
+    "agent_id": "a_billing_bot",
+    "entry_ref": "mandate:m1-7b2d/88",
+    "reason": "flagged in review",
+    "seq": 42,
+    "tenant": "lab1",
+    "time": "2026-12-14T15:02:00.000Z",
+    "v": 1
+  },
+  "ok": true,
+  "type": "Suspend"
+}
