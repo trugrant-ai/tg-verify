@@ -1,9 +1,9 @@
 {
   "check": "V1",
-  "code": "checkpoint_head_mismatch",
+  "code": "hash_mismatch",
   "exit": 1,
   "line": null,
   "result": "FAIL",
-  "seq": 9,
-  "stdout_prefix": "FAIL V1 seq=9 checkpoint_head_mismatch"
+  "seq": 1,
+  "stdout_prefix": "FAIL V1 seq=1 hash_mismatch"
 }

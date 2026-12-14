@@ -322,7 +322,7 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
      "created": time}
     {"rec":"key","seq": int,"body": JCS-str}
     {"rec":"checkpoint","body": JCS-str,"sigs":[sig],"cosigs":[cosig]}
-    {"rec":"entry","seq": int,"body": JCS-str}
+    {"rec":"entry","seq": int,"body": JCS-str,"entry_hash": hex32}   (entry_hash: 1.7, 20.1)
     {"rec":"hash","seq": int,"body_hash": hex32}     Full only; the MVP refuses it (bad input)
   Order (plan 6.6, with the two fixes in 17 Q2 and Q3):
     1 header
@@ -387,7 +387,6 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
       binding_missing, bad_binding, binding_mismatch
   input: not_jsonl, missing_header, bad_order, unknown_rec, unknown_alg,
       unsupported_version, bad_encoding, hash_rec_not_supported, entry_too_large (1.7)
-  V1 also (1.7): bad_stored_action (section 20.1)
 11.7 Vectors (vectors/verify/): every export vector in 10.4 and every chain, checkpoint and
   approval vector as a whole export, each with expected.json {exit, result, check, seq,
   code}. The plan's AT list maps to: flipped-byte, dropped-entry, swapped-key
@@ -400,19 +399,22 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
   from the first key.change that adds a Witness. Generator adds vector export/lab-no-witness.
 
 20.1 Which failure tg-verify reports
-  - An altered entry: report V1 hash_mismatch at the first entry whose stored or linked hash
-    no longer matches (the requirements say FAIL names the entry). Report
-    checkpoint_head_mismatch only when the altered entry is the last one the covering
-    checkpoint includes, so no later entry links to it.
+  - Every export entry line carries "entry_hash" (10.1), the entry's hash from 6.1.
+    tg-verify recomputes it from the body and the previous entry_hash. A changed body whose
+    entry_hash was left as it was: V1 hash_mismatch at that entry's seq (the requirements
+    say FAIL names the entry). A changed body whose entry_hash and every later entry_hash
+    were recomputed: caught at the covering checkpoint as V1 checkpoint_head_mismatch,
+    since only the customer's key can sign a new head.
   - An entry over the 200 KB limit (5.6): input entry_too_large (exit 2).
-  - A stored action (5.6) whose bytes do not hash to the entry's action_hash, or which is
-    missing: V1 bad_stored_action (exit 1).
+  - Stored actions (5.6) stay outside tg-verify: the export does not carry them and
+    tg-verify does not check them (the requirements keep it to four checks). Mandate
+    checks them as 5.6 says. No bad_stored_action code.
   - Every other rule in docs/vector-rules.md (which check, which seq) stands as written.
 20.2 Report notes. The report (11.5) gains "notes": [str], for facts that are not failures,
   such as the lab's "V3 not applicable: no Witness" (19.1). Readers of v1 reports ignore it.
 ```
 
-# Verification details (contract 1.7; section 20.1 wins where it differs)
+# Verification details (contract 1.7)
 
 The same text as trugrant/docs/vector-rules.md, sections 1 to 7 and 9.
 
@@ -421,11 +423,10 @@ The same text as trugrant/docs/vector-rules.md, sections 1 to 7 and 9.
 1. **Input pass** (exit 2, `check: "input"`), then **V1** over the whole export, then **V2**,
    **V3**, **V4**, each over the whole export. The first failure stops everything (contract 11.2).
 2. `seq` in a FAIL names:
-   - V1 entry problems: the entry's seq (`gap`: the first missing seq).
+   - V1 entry problems: the entry's seq (`gap`: the first missing seq; `hash_mismatch`: the
+     first entry whose `entry_hash` does not recompute, contract 20.1).
    - Checkpoint problems (V1 head, key head and size; V2; V3): `size - 1` of the failing
-     checkpoint, which is the last entry it covers. A changed entry cannot be found
-     from the export alone, only the first checkpoint that no longer matches, so
-     `flipped-byte` and `swapped-entries` report the covering checkpoint.
+     checkpoint, which is the last entry it covers.
    - V2 `key_mismatch`: the seq of the key entry that added the key.
    - V4: the seq of the passkey.add or approval entry.
 3. BAD_INPUT reports `line` (1-based) and no `seq`. A problem with the public-keys file reports
@@ -441,7 +442,8 @@ The same text as trugrant/docs/vector-rules.md, sections 1 to 7 and 9.
 | `rec: "hash"` | `hash_rec_not_supported` |
 | Unknown `rec` | `unknown_rec` |
 | A signature or cosignature `alg` other than `ECDSA-P256` (lab) | `unknown_alg` |
-| Strict-JSON failures inside a body (float, exponent, int out of range, duplicate key, lone surrogate), bad `created` time, bad signature encoding | `bad_encoding` |
+| A body over 204,800 bytes (contract 5.6, 20.1) | `entry_too_large` |
+| Strict-JSON failures inside a body (float, exponent, int out of range, duplicate key, lone surrogate), bad `created` time, bad signature encoding, an entry line without a valid `entry_hash` | `bad_encoding` |
 | Layout (below) | `bad_order` |
 
 Layout (`bad_order`):
@@ -463,16 +465,17 @@ Layout (`bad_order`):
   missing below `from` therefore shows up as `key_head_mismatch` at the start checkpoint.
 - Entry chain: from `from` (head = 32 zero bytes when `from` = 0, else the start checkpoint's
   `head`). For each entry, checks run in this order: seq > `to` gives `extra_entry`, seq <
-  expected gives `out_of_order`, and seq > expected gives `gap` (seq = expected).
+  expected gives `out_of_order`, and seq > expected gives `gap` (seq = expected). Then the
+  entry hash is recomputed (contract 6.1) and compared with the line's `entry_hash`; a
+  difference gives `hash_mismatch` at that seq (contract 20.1).
+- A changed entry whose `entry_hash` and every later one were recomputed passes the entry
+  checks and is caught at the covering checkpoint as `checkpoint_head_mismatch`
+  (`chain/flipped-byte-rehashed`), because only the customer's key can sign a new head.
 - Each checkpoint in the entry section, in this order: size ≤ previous size gives
   `size_not_growing`. Size ≠ (last entry seq + 1) gives `out_of_order`. Then the `head`
   check (`checkpoint_head_mismatch`), the `key_head` check (`key_head_mismatch`) and the
   `key_count` check (`key_count_mismatch`).
 - At the end, if entries stop before `to`, the result is `gap`.
-- `hash_mismatch` is not used by any lab vector. It is kept for the Full product's `hash`
-  records. **Question for Mo:** the contract's stdout example
-  `FAIL V1 seq=812 hash_mismatch` suggests a changed entry might be reported as
-  `hash_mismatch`. The vectors use `checkpoint_head_mismatch` at the covering checkpoint.
 
 ## V-4. V2
 
@@ -500,8 +503,7 @@ Layout (`bad_order`):
   `witness_threshold` Witnesses gives `below_threshold`. So `removed-cosignature` also gives
   `below_threshold`.
 - If the threshold in force is 0, V3 passes for that checkpoint and the report gets the note
-  `V3 not applicable: no Witness in force` (contract 19.1). **Question for Mo:** the 11.5
-  report has no field for this. The vectors put it in `notes` (a list of strings).
+  `V3 not applicable: no Witness in force` (contract 19.1) in its `notes` list (20.2).
 
 ## V-6. V4
 
@@ -541,16 +543,13 @@ Approvals named by passkey.add `approved_by` are not checked again by V4.
 
 - Test key names in use are customer-1, customer-2, witness-1, witness-2, admin-1 (first
   admin, p_owner), admin-2 (p_dee), approver-1 (p_ana) and approver-2 (p_cy, ES256).
-  approver-ed-1 (p_ben) is an Ed25519 key and is **a new name**; contract 15.2 gives no
-  Ed25519 name. stranger-1 is an unregistered key.
-- `credential_id` = the first 16 bytes of SHA-256("tg-test-cred:" ‖ key name). **New**, as the
-  contract doesn't say how test credential ids are made.
+  approver-ed-1 (p_ben) is the Ed25519 passkey (contract 20.4). stranger-1 is an
+  unregistered key.
+- `credential_id` = the first 16 bytes of SHA-256("tg-test-cred:" ‖ key name) (20.4).
 - client_data_json is `{"type":…,"challenge":…,"origin":…,"crossOrigin":false}` in that order.
   authenticator_data is the rp_id hash, flags 0x05 and sign count 0.
 - Witness kids are `w<n>-k1`. Customer kids are KMS ARNs ending in the key number.
 - Export lines and public-keys files are written as JCS. The contract allows any JSON.
 - The 5.4 sample leaves out `hold_id` and `review_id` when they are absent (`str?`). The
   generator does the same.
-- `tg-verify/vectors/` is `trugrant/vectors/` without `gen/`, the generator's source.
-  **Question for Mo:** contract 15.1 says "byte-exact copy"; leaving out the generator keeps
-  tg-verify free of trugrant code.
+- `tg-verify/vectors/` is `trugrant/vectors/` without `gen/`, the generator's source (20.3).

@@ -1,5 +1,6 @@
 {
   "code": "bad_input",
   "result": "refuse",
+  "verify_code": null,
   "why": "both action and action_stored"
 }

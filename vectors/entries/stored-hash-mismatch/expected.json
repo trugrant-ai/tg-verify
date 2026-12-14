@@ -1,5 +1,6 @@
 {
   "code": "bad_input",
   "result": "refuse",
+  "verify_code": null,
   "why": "SHA-256 of stored bytes differs from action_hash"
 }
