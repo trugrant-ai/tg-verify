@@ -1,0 +1,14 @@
+{
+  "response": {
+    "binding": "{\"alg\":-7,\"credential_id\":\"TyWxKhWyXnkDKbriuhXr4A\",\"idp_iss\":\"https://login.example-idp.com/lab1\",\"idp_sub\":\"sub-p_cara\",\"kind\":\"passkey_binding\",\"person_id\":\"p_cara\",\"public_key_cose\":\"pQECAyYgASFYIIBKRvQhjk6H_4IWh8Wm6ZjdUkwbrdgYKD7v0I2An-JiIlggwJmnUdA9MyCdJtx2Dg07KixiIDl_lRHpW48AMTsGIqE\",\"roles\":[\"admin\"],\"tenant\":\"lab1\",\"time\":\"2026-12-14T16:21:20.000Z\",\"v\":1}",
+    "sigs": [
+      {
+        "alg": "ECDSA-P256",
+        "kid": "arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000002",
+        "sig": "MEQCIGZLWEZZDtb5f58KOvmNyMQkDj0Yhiewg7TVNtzs40x4AiBYSi-nopNaPnD6RTMq36h4ILdBC1bi47-eZ2j1CD7Ohw"
+      }
+    ],
+    "v": 1
+  },
+  "status": 200
+}

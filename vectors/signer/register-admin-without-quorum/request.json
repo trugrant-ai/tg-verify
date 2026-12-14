@@ -1,0 +1,25 @@
+{
+  "approvals": [
+    {
+      "person_id": "p_owner",
+      "statement": "{\"binding_hash\":\"aec4534cb9cffc140c15d0bb13ba60ca0e2910f79cd6c746c93609864da44589\",\"decision\":\"approve\",\"kind\":\"passkey_add\",\"person_id\":\"p_owner\",\"tenant\":\"lab1\",\"time\":\"2026-12-14T16:23:10.000Z\",\"v\":1}",
+      "webauthn": {
+        "authenticator_data": "1VD-x4vJyq4p25SvArrKBLKsnbs8gG_5Hxr9JkFc1zsFAAAAAA",
+        "client_data_json": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiLUZQSVdxVGJsQUJKRGgybTNWZGx4ZGozdGhESHNTQ0NhX2t3ZHR0WEdzRSIsIm9yaWdpbiI6Imh0dHBzOi8vYXBwLmV4YW1wbGUtdGcuY29tIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ",
+        "credential_id": "1w8DATnzwi85Ucip88iukg",
+        "signature": "MEUCIQDYaSHsj_tvKM2binEBGRbv31WFMilxou1bD844HqRlYQIgfF88lQJedA3axW6WiyrNvu12AGn0r8v16hWBNF2xQOM"
+      }
+    }
+  ],
+  "idp_id_token": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImlkcC0xIiwidHlwIjoiSldUIn0.eyJhdWQiOiJ0Zy1sYWIxIiwiZXhwIjoxNzk3MjY4ODgwLCJpYXQiOjE3OTcyNjUyODAsImlzcyI6Imh0dHBzOi8vbG9naW4uZXhhbXBsZS1pZHAuY29tL2xhYjEiLCJub25jZSI6Im5hcGpFLVh4aUM0R081ZzNwcVhkUTlPSTdrdG1iSkVWRDQ2bUtqanEzUlkiLCJzdWIiOiJzdWItcF9jYXJhIn0.97g-bdCDC6XDXkDMWqgFB5w-YHv8Q773IcBpg47wV92g4EE_Uqla6lZRrV7mxKy31dtrtulSyUrTVDpYNRerHg",
+  "person_id": "p_cara",
+  "registration": {
+    "attestation_object": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YViU1VD-x4vJyq4p25SvArrKBLKsnbs8gG_5Hxr9JkFc1ztFAAAAAAAAAAAAAAAAAAAAAAAAAAAAEE8lsSoVsl55Aym64roV6-ClAQIDJiABIVgggEpG9CGOTof_ghaHxabpmN1STBut2BgoPu_QjYCf4mIiWCDAmadR0D0zIJ0m3HYODTsqLGIgOX-VEelbjwAxOwYioQ",
+    "client_data_json": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiYjI1bExYUnBiV1VnWTJoaGJHeGxibWRsSUdaeWIyMGdUV0Z1WkdGMFpRIiwib3JpZ2luIjoiaHR0cHM6Ly9hcHAuZXhhbXBsZS10Zy5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9"
+  },
+  "roles": [
+    "admin"
+  ],
+  "tenant": "lab1",
+  "v": 1
+}

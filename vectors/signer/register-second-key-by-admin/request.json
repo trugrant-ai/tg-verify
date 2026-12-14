@@ -1,0 +1,35 @@
+{
+  "approvals": [
+    {
+      "person_id": "p_owner",
+      "statement": "{\"binding_hash\":\"56f41db6ab745058a5ce0fecc73a2d10abedcbaac62027792c080a7fda1e93df\",\"decision\":\"approve\",\"kind\":\"passkey_add\",\"person_id\":\"p_owner\",\"tenant\":\"lab1\",\"time\":\"2026-12-14T16:23:10.000Z\",\"v\":1}",
+      "webauthn": {
+        "authenticator_data": "1VD-x4vJyq4p25SvArrKBLKsnbs8gG_5Hxr9JkFc1zsFAAAAAA",
+        "client_data_json": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiTkhfUGJ4MEVYTEF4d3pwR1drdE1Sa2JIYkJaemJTdjVzY3hlYnFyQzNQUSIsIm9yaWdpbiI6Imh0dHBzOi8vYXBwLmV4YW1wbGUtdGcuY29tIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ",
+        "credential_id": "1w8DATnzwi85Ucip88iukg",
+        "signature": "MEYCIQCgEW75o0636pmoqqKBZFVnwpxxBblwIbmd0_n8PFFvJAIhAIealP52qVybyhoAeO9FTg-X8ed0a7MUxLjgA2HklB3I"
+      }
+    },
+    {
+      "person_id": "p_dee",
+      "statement": "{\"binding_hash\":\"56f41db6ab745058a5ce0fecc73a2d10abedcbaac62027792c080a7fda1e93df\",\"decision\":\"approve\",\"kind\":\"passkey_add\",\"person_id\":\"p_dee\",\"tenant\":\"lab1\",\"time\":\"2026-12-14T16:23:10.000Z\",\"v\":1}",
+      "webauthn": {
+        "authenticator_data": "1VD-x4vJyq4p25SvArrKBLKsnbs8gG_5Hxr9JkFc1zsFAAAAAA",
+        "client_data_json": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoidVFjU1pYT2E3N0xaaTk5VWV3TVh5MWZyR29KalFxcTBLM2tHaDJyXzhqQSIsIm9yaWdpbiI6Imh0dHBzOi8vYXBwLmV4YW1wbGUtdGcuY29tIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ",
+        "credential_id": "Lbq10Nm4KI-5BjB61gwrPg",
+        "signature": "MEUCICsBDOk3ZoWqUYAwH5iteUXMulwd_u8zyverNfszJJFTAiEAtPVdGHXK-eMfvMEznzseYZ9qHI3hPfnNe1tBWB1OOAQ"
+      }
+    }
+  ],
+  "idp_id_token": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImlkcC0xIiwidHlwIjoiSldUIn0.eyJhdWQiOiJ0Zy1sYWIxIiwiZXhwIjoxNzk3MjY4ODgwLCJpYXQiOjE3OTcyNjUyODAsImlzcyI6Imh0dHBzOi8vbG9naW4uZXhhbXBsZS1pZHAuY29tL2xhYjEiLCJub25jZSI6IjRTY3c2LUQtTXU2YUlmTFZwaDVEb2t5QTBYd1hWLUlQX3ZJalhibG5HdVEiLCJzdWIiOiJzdWItcF9vd25lciJ9.jX7CEOa6GJhl9E3In5hAt6Sergr2eETKygz7FVPLgEJh8WmXEtIUwrG-2xCqrL61MmeVLNVRVbLtrXSGldLN1w",
+  "person_id": "p_owner",
+  "registration": {
+    "attestation_object": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YViU1VD-x4vJyq4p25SvArrKBLKsnbs8gG_5Hxr9JkFc1ztFAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBbcYLaFwKqSdTZRAn01xo-lAQIDJiABIVggbP-8TxzmqzmdIjV6STLwNKhKFAPo377MbrUT-mDr7YMiWCALO5R29vYhT4iCCgIzdwdaevpV9u2gdNQ67sYEIht9qQ",
+    "client_data_json": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiYjI1bExYUnBiV1VnWTJoaGJHeGxibWRsSUdaeWIyMGdUV0Z1WkdGMFpRIiwib3JpZ2luIjoiaHR0cHM6Ly9hcHAuZXhhbXBsZS10Zy5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9"
+  },
+  "roles": [
+    "admin"
+  ],
+  "tenant": "lab1",
+  "v": 1
+}

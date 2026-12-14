@@ -1,0 +1,14 @@
+{
+  "approvals": [],
+  "idp_id_token": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImlkcC0xIiwidHlwIjoiSldUIn0.eyJhdWQiOiJhbm90aGVyLWNsaWVudCIsImV4cCI6MTc5NzI2ODg4MCwiaWF0IjoxNzk3MjY1MjgwLCJpc3MiOiJodHRwczovL2xvZ2luLmV4YW1wbGUtaWRwLmNvbS9sYWIxIiwibm9uY2UiOiJXelZZTzRKUHVJbzh0eHpCZzBFOTNBT1NlTlVhNVRlRXFBU01pakJVcDVjIiwic3ViIjoic3ViLXBfYW5hIn0.nkdF18rKpIFDXD_kYUfSTdVu6pUBsvD92RCFSB7bXxbQfL5ZLL3655vhadbHg3vTDyKBiuhcRRglZbrvfbzn7g",
+  "person_id": "p_ana",
+  "registration": {
+    "attestation_object": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YViU1VD-x4vJyq4p25SvArrKBLKsnbs8gG_5Hxr9JkFc1ztFAAAAAAAAAAAAAAAAAAAAAAAAAAAAEGYecZvhv3OJWaHkyFyItlylAQIDJiABIVgg_Og657kSvA7dh9yqqlFz5iiJnQhKtPtndMXZhrP4PLkiWCC_AjfUIx_7OQlKootZ6JYQkhAj3y_qaXPPICnqSWLqxw",
+    "client_data_json": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiYjI1bExYUnBiV1VnWTJoaGJHeGxibWRsSUdaeWIyMGdUV0Z1WkdGMFpRIiwib3JpZ2luIjoiaHR0cHM6Ly9hcHAuZXhhbXBsZS10Zy5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9"
+  },
+  "roles": [
+    "approver"
+  ],
+  "tenant": "lab1",
+  "v": 1
+}
