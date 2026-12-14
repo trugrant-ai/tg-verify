@@ -1,0 +1,16 @@
+{
+  "approver_set": null,
+  "autonomy_applied": "observe",
+  "hold_ttl_s": null,
+  "limit_ids": [],
+  "mode": "enforce",
+  "outcome": "deny",
+  "reason": "autonomy_ceiling",
+  "required": null,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-notify-comment"
+  ],
+  "suspend_agent": false
+}

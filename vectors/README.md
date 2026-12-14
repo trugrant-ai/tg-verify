@@ -22,6 +22,8 @@ section 15): every piece must give exactly the results in `expected.json`.
 | sqs | `message.json`, `expected.json` | entry message envelope (14, and the lab's direct path 19.6) |
 | signer | `state.json`, `request.json`, `expected.json` | checkpoint signing requests (8.1) against the signer's stored state |
 | chain, checkpoint, approval, passkey, export | `export.jsonl`, `public-keys.json`, `expected.json` | chains (6), checkpoints (7), approvals (4.3), passkey bindings (4.6), export (10) |
+| bundle | `current.json`, `trusted_keys.json`, `response.json`, `expected.json`; `secret-*` cases: `input.json`, `expected.json` | the Gate's checks on a new rules bundle (12.5) in the order of 20.8 s; Mandate's secret-value check (20.8 s) |
+| policy | `bundle.json`, `input.json`, `expected.json` | decide() (plan 8.1, 20.8): `expected.json` is the Decision without `trace`; every rule's `cedar` is the compiler's exact output |
 | verify | `<area>--<case>/` copies of every record case above | tg-verify end to end (11.7) |
 | samples | `samples.json` | the contract's samples, regenerated with the 15.2 keys |
 
@@ -32,3 +34,5 @@ For `signer`, `expected.json` holds `status` and either `response` and `state_af
 `error`, the contract 3.10 code. The rules are in `trugrant/docs/vector-rules.md` section 10.
 For `entries` and `sqs`, `code` is the error code an accepting service returns (contract 3.10).
 `verify_code` is what tg-verify reports for the same bytes.
+For `bundle`, `expected.json` is `{"ok": true, "hash"}` or `{"ok": false, "error"}`; response cases
+require signatures (the lab's unsigned path, 19.3, is a Gate test, not a vector).
