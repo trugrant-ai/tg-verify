@@ -1,0 +1,9 @@
+{
+  "check": "V1",
+  "code": "size_not_growing",
+  "exit": 1,
+  "line": null,
+  "result": "FAIL",
+  "seq": 9,
+  "stdout_prefix": "FAIL V1 seq=9 size_not_growing"
+}

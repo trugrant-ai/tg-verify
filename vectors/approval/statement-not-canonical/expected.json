@@ -1,0 +1,18 @@
+{
+  "acceptors": {
+    "code": "not_canonical",
+    "result": "refuse",
+    "who": "signer, Gate and Mandate"
+  },
+  "approvals_checked": 2,
+  "check": null,
+  "checkpoints_checked": 2,
+  "code": null,
+  "entries_checked": 14,
+  "exit": 0,
+  "line": null,
+  "notes": [],
+  "result": "PASS",
+  "seq": null,
+  "stdout": "PASS tenant=lab1 entries=0..13 checkpoints=2 approvals=2"
+}

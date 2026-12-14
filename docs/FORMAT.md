@@ -1,0 +1,543 @@
+# TruGrant record and export format
+
+This is the published format that tg-verify reads: an export file and a public-keys file. It is
+sections 3 to 7, 10 and 11 of the TruGrant interface contract, version 1.6, copied word for word,
+plus the lab note in 19.1. Section numbers inside the text, such as "plan 6.4" or "8.4", point to
+the TruGrant design plan and to other contract sections that are not published here. The
+samples use the published test keys (contract 15.2), which are also in `vectors/samples/samples.json`.
+
+Golden vectors: `vectors/`. It is a byte-exact copy of the vectors in the trugrant repo, and
+`vectors/MANIFEST.sha256` lists every file. See `vectors/README.md` for the layout.
+
+Rules that decide which check, seq and code a verifier reports, where the text below leaves
+it open, are proposed in "Verification details" at the end. They await Mo's approval as part
+of contract 1.7.
+
+```text
+======================================================================================
+3. ENCODING RULES (apply everywhere)
+======================================================================================
+3.1 JSON: UTF-8, no byte order mark.
+3.2 Canonical form (plan 5): anything hashed or signed is JCS, RFC 8785.
+  - Integers only. Every number must be an integer with absolute value <= 2^53 - 1 (larger
+    numbers cannot be written exactly in JCS). Floats, NaN, exponents: refuse.
+  - No duplicate keys; no lone UTF-16 surrogates. Refuse either.
+  - Rule E (PINNED HERE): when a hashed or signed object crosses a boundary (SQS message,
+    signer request, Witness request, bundle fetch, export file, approval), it travels as a
+    JSON string holding its exact JCS text (type JCS-str), never as a nested object. The
+    receiver hashes or checks the UTF-8 bytes of that string as given. The export file
+    already works this way (plan 6.6); this rule makes every boundary the same.
+  - Receivers that ACCEPT new objects into the record or sign them (the log assembler, the
+    signer, the Witness) check that the bytes are already JCS: parse, re-encode as JCS,
+    compare bytes; different = refuse with not_canonical. tg-verify never re-canonicalizes
+    (plan 6.6): it hashes what it is given.
+3.3 Time: RFC 3339, UTC, milliseconds, exactly "YYYY-MM-DDTHH:MM:SS.mmmZ" (24 chars),
+  e.g. "2026-12-14T15:00:04.217Z". Any other form: refuse.
+3.4 Binary: hashes are lowercase hex (hex32). Everything else is base64url without padding
+  (b64u): signatures, public keys, credential ids, WebAuthn fields, COSE keys.
+  - Public keys "spki": DER SubjectPublicKeyInfo, b64u. (Plan 6.7 writes "<b64>"; plan 5's
+    general rule makes it base64url without padding. Listed in 17.)
+  - ECDSA signatures: DER (ASN.1 SEQUENCE of r, s), exactly as AWS KMS returns them, strict
+    DER. Verifiers accept both high-S and low-S values (KMS does not normalize S).
+  - WebAuthn ES256 signatures: DER. EdDSA (Ed25519): raw 64 bytes.
+3.5 Prefixes (domain separation). Exact bytes, ASCII:
+    Used for            Bytes before the data                         Source
+    entry chain         "TG-ENTRY-V1" 0x00                             plan 6.1
+    key chain           "TG-KEY-V1" 0x00                               plan 6.1
+    checkpoint sig      "TG-CHECKPOINT-V1" 0x0A ("\n")                 plan 6.4
+    Witness cosig       "TG-COSIGN-V1" 0x0A                            plan 6.4, 5.7
+    rules bundle sig    "TG-BUNDLE-V1" 0x0A                            plan 5.3
+    resume/unsuspend    "TG-ORDER-V1" 0x0A                             PINNED HERE (17)
+    passkey binding     "TG-REGISTER-V1" 0x0A                          PINNED HERE (17)
+  No other prefixes exist. A signature made with one prefix never checks under another.
+3.6 Algorithm tags
+    "ECDSA-P256"   ECDSA on NIST P-256 with SHA-256 (KMS key spec ECC_NIST_P256, signing
+                   algorithm ECDSA_SHA_256). Lab build: the only one.
+    "ML-DSA-65"    FIPS 204, pure mode, empty context (plan 6.4). After the lab test.
+    WebAuthn passkeys use COSE numbers: -7 ES256, -8 EdDSA; -257 RS256 only if a pilot's
+    Windows Hello keys need it (plan Q9).
+3.7 Signature objects
+    sig   = {"kid": str, "alg": str, "sig": b64u}
+    cosig = {"wid": str, "kid": str, "alg": str, "sig": b64u}
+3.8 Identifiers (PINNED HERE): tenant, person_id, agent_id, session_id, hold_id, review_id,
+  rule ids, limit ids, approver set ids, wid: opaque ASCII strings, 1 to 64 chars from
+  [A-Za-z0-9._:-]. Customer kid = the full AWS KMS key ARN (<= 256 chars). Witness kid:
+  opaque, same charset, <= 64 chars. Gate instance ids: see 14.2.
+3.9 Entry reference (PINNED HERE, see 17 Q1): entry_ref = origin + "/" + origin_seq, e.g.
+  "gate:g1-4c9e/17". It names an entry before its seq is known (the assembler assigns seq
+  later). Mandate can always turn an entry_ref into a seq.
+3.10 Errors from every internal HTTP API (PINNED HERE): HTTP status + body
+  {"v":1,"error": str (stable code), "message": str (for people)}. Codes are listed per API.
+
+======================================================================================
+4. APPROVAL STATEMENTS AND WEBAUTHN ASSERTIONS
+======================================================================================
+4.1 Statement: the JCS object a person signs with a passkey. Challenge given to the
+  authenticator = SHA-256(statement bytes) (plan 9.2 F2); in client_data_json it appears as
+  b64u of those 32 bytes.
+  Common fields: {"v":1, "tenant": str, "kind": str, "decision": "approve"|"deny",
+                  "person_id": str, "time": time}
+  Kinds:
+    "hold"        + "hold_id": str, "action_hash": hex32                  (plan 9.2 F2)
+    "bundle"      + "version": int, "bundle_hash": hex32 (decision approve only) (plan 8.4)
+    "order"       + "order_hash": hex32 = SHA-256 of the order body (8.4)   PINNED HERE
+    "passkey_add" + "binding_hash": hex32 = SHA-256 of the binding (8.5)    PINNED HERE
+    "key_change"  + "change_hash": hex32 = SHA-256(JCS(change)) (5.3)       PINNED HERE
+    "suspend"     + "agent_id": str (emergency page, plan 5.8; decision approve only)
+                                                                          PINNED HERE
+  A suspend statement can be replayed harmlessly (it only tightens), so it has no expiry.
+4.2 Approval object (what travels and what is recorded):
+  {"statement": JCS-str,
+   "webauthn": {"credential_id": b64u, "authenticator_data": b64u,
+                "client_data_json": b64u (the exact bytes the browser produced),
+                "signature": b64u},
+   "person_id": str}
+4.3 Checks (tg-verify V4, the signer, the Gate re-check, Mandate):
+  a client_data_json parses; "type" = "webauthn.get"; "challenge" = b64u(SHA-256(statement
+    bytes)); "origin" is in genesis webauthn.origins.
+  b authenticator_data[0..32] = SHA-256(rp_id from genesis); flags: UP (bit 0) and UV (bit 2)
+    set.
+  c signature checks over authenticator_data || SHA-256(client_data_json) with the
+    credential's public key (COSE), algorithm from the key.
+  d the credential is registered (tg-verify: a passkey.add earlier in the log, not removed
+    by an earlier passkey.remove, whose binding checks per 4.6; signer and Gate: present in
+    the current bundle's people_keys).
+  e the person owns the credential: the statement's person_id and the approval object's
+    person_id both equal the person_id that registered that credential (tg-verify: from its
+    passkey.add; signer and Gate: from people_keys). Every reader checks this (17 Q8).
+  f (signer, Gate, Mandate) the statement's tenant is this tenant and its other fields
+    match what is being approved.
+  Sign count is not checked (passkeys often report 0).
+4.4 Sample (real hash; the action is the one in 5.4):
+  statement bytes:
+  {"action_hash":"b693d209eac043f9f31f912a67f1a8a1f550b9c465f88cd1785f6b7e02f3193c","decision":"approve","hold_id":"h_01","kind":"hold","person_id":"p_ana","tenant":"lab1","time":"2026-12-14T15:02:00.000Z","v":1}
+  challenge in client_data_json: "oUUbwmcZPJnhuuqqK8mzd0d02g3JOnrrqu8GDhw0muU"
+4.5 Vectors (vectors/approval/): valid-es256, valid-eddsa; bad: forged-signature,
+  challenge-mismatch, type-create (webauthn.create), wrong-origin, wrong-rp-id-hash,
+  uv-missing, up-missing, credential-unknown, credential-removed-before,
+  approval-before-passkey-add, owner-mismatch (statement person_id is not the
+  credential's owner), approval-person-mismatch, statement-not-canonical (signer/Mandate refuse; tg-verify
+  hashes as given and so fails the challenge check only if it differs).
+
+
+4.6 Passkey binding (17 Q7). The signer signs a binding (8.4) for every passkey it registers,
+  and the passkey.add entry carries the binding and its signatures. Checks (tg-verify V4;
+  Mandate before it writes the entry):
+  a binding is JCS, kind "passkey_binding", and its tenant, person_id, roles,
+    credential_id, public_key_cose and alg equal the passkey.add fields.
+  b every signature present checks over "TG-REGISTER-V1\n" || binding bytes.
+  c the signatures cover every customer key live at the passkey.add's seq s, or every key
+    live just before the last key.change below s (the signer may sign just before a
+    handover). "Live at x" = added by a key entry at seq < x and not retired by one at
+    seq < x. This uses key entries only, so a range export (with its key prelude) can
+    always check it.
+  The genesis first_admin has no binding: the first checkpoint's signatures cover it.
+  Vectors (vectors/passkey/): binding-valid, binding-valid-across-handover; bad:
+  binding-missing, binding-bad-signature, binding-field-mismatch (roles differ),
+  binding-signed-by-retired-key, binding-wrong-prefix.
+
+======================================================================================
+5. RECORD ENTRIES (plan 6.1 to 6.3)
+======================================================================================
+5.1 Body: one JCS object. Common fields, all required:
+  {"v":1, "tenant": str, "type": str, "time": time, "origin": str, ...type fields}
+  origin: "gate:<instance>" | "mandate:<instance>" | "signer:<instance>" (14.2, 17 Q12).
+  The body has no seq; the assembler assigns seq (0 = genesis).
+5.2 Entry types. "Lab" says whether the lab build writes it.
+  Key entries (also in the key chain, 6.2):
+  genesis (Lab: yes; always seq 0)
+    customer_keys: [{kid, alg, spki}], witnesses: [{wid, kid, alg, spki}],
+    witness_threshold: int, webauthn: {rp_id: str, origins: [str]},
+    first_admin: {person_id, roles: [str], credential_id: b64u, public_key_cose: b64u,
+                  alg: int (COSE), idp_proof_ref: str},
+    checkpoint_policy: {every_entries: int, every_seconds: int}
+    (field name first_admin: PINNED HERE; plan says "first admin passkey")
+  key.change (Lab: in vectors; not used in the lab tenant)   fields PINNED HERE (17 Q6)
+    change: {add_customer_keys: [{kid, alg, spki}], retire_customer_kids: [str],
+             add_witnesses: [{wid, kid, alg, spki}], retire_witness_kids: [str],
+             witness_threshold: int?}
+    approved_by: [entry_ref]   (approval entries of kind key_change naming
+                                change_hash = SHA-256(JCS(change)))
+    Mandate sends those approval objects to the signer with the checkpoint request that
+    covers the key.change (8.1, 17 Q6). Takes effect as 7.4 says.
+  passkey.add (Lab: yes)
+    person_id, roles: [str], credential_id: b64u, public_key_cose: b64u, alg: int,
+    idp_proof_ref: str, approved_by: [entry_ref] (admins only; empty otherwise),
+    binding: JCS-str (8.4), binding_sigs: [sig]       (17 Q7; checked per 4.6)
+  passkey.remove (Lab: yes)
+    person_id, credential_id: b64u, reason: str
+  Other entries:
+  action.decision (Lab: yes)
+    action: {..} (5.3, as an object inside the body) | null,
+    action_stored: {"ref": str, "bytes": int}? (only when action is null; 5.6),
+    action_hash: hex32,
+    outcome: "allow"|"deny"|"hold"|"notify", reason: str?, rule_ids: [str],
+    bundle_version: int, autonomy: "observe"|"advise"|"act_with_approval"|"act_on_own",
+    counters_used: {<limit_id>: int}, mode: "enforce"|"monitor", hold_id: str?,
+    review_id: str?
+    reason (PINNED HERE): a code from plan 5.1, or null when the outcome is allow, notify,
+    or a hold set by a matched rule (rule_ids then name the rules).
+    counters_used (PINNED HERE): per limit id, the running total BEFORE this call, so
+    Explain can replay decide() exactly.
+  action.result (Lab: yes)
+    action_hash, status: "ok"|"error"|"unknown", upstream_code: int?, records: int,
+    bytes_in: int, bytes_out: int, tokens_in: int, tokens_out: int, cost_micros: int,
+    decision_ref: entry_ref     (status values and decision_ref: PINNED HERE; "unknown"
+                                 is the assembler's "result unknown", plan 11.1)
+  Fields below are PINNED HERE (the plan names these types only):
+  hold.created (Lab: yes)   hold_id, action_hash, decision_ref: entry_ref,
+                            approver_set: str, required: int, expires_at: time
+  hold.released / hold.denied (Lab: yes)   hold_id, approval_refs: [entry_ref]
+  hold.expired (Lab: yes)   hold_id
+  approval (Lab: yes)       statement: JCS-str, webauthn: {..} (4.2), person_id
+  review.opened (Lab: yes)  review_id, decision_ref, reviewers: str (approver set id),
+                            window_ends: time
+  review.fine / review.flag (Lab: yes)   review_id, person_id
+  bundle.signed (Lab: yes)  version: int, hash: hex32, approval_refs: [entry_ref]
+  agent.suspend (Lab: yes)  agent_id, reason: str, by: str (person_id | "limit" |
+                            "review" | "emergency")
+  agent.unsuspend (Lab: yes)   agent_id, order_hash: hex32
+  account.halt / account.resume (after lab)   by / scope, order_hash
+  session.end, owner.lapsed, limit.trip, containment.auto (after lab)
+  seal.key (after lab; plan 6.2 lists kid, wrapped data key, key ARN, valid window)
+  admin.action (after lab; plan 6.2 lists actor, what, target, before_hash, after_hash)
+  Fields for the "after lab" types are fixed in a later contract version before those steps.
+5.3 Structured action (plan 6.3). action_hash = SHA-256(JCS(action)).
+  {"agent_id": str, "on_behalf_of": {"person_id": str, "idp_sub": str}?,
+   "session_id": str, "channel": "mcp"|"http"|"llm", "server_or_service": str,
+   "tool_or_operation": str, "access": "read"|"write", "target": str,
+   "params": {..} (sealed fields become {"sealed":{"kid","nonce","ct"}}, after lab),
+   "volume": {"records": int, "bytes": int}, "data_classes": [str],
+   "llm": {"provider","model","max_tokens": int,"est_cost_micros": int}?,
+   "chain": [] (Full), "trace": null (Full)}
+  All keys are present; absent values are null (so the hash never depends on a writer
+  leaving a key out). PINNED HERE.
+5.4 Samples (real bytes and hashes; produced by the step 0 generator's first draft):
+  seq 0, genesis (test keys from 15.2):
+  {"checkpoint_policy":{"every_entries":1000,"every_seconds":10},"customer_keys":[{"alg":"ECDSA-P256","kid":"arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000001","spki":"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEBXbMP9t5kEd5-IlxSDU5yKtkmdlYrYv1npPFhjpm4tYeHTC2k4M65KgboEETrAxKgIib645GCTjV6gMiMEdqXA"}],"first_admin":{"alg":-7,"credential_id":"1w8DATnzwi85Ucip88iukg","idp_proof_ref":"onboarding-invite","person_id":"p_owner","public_key_cose":"pQECAyYgASFYICSFDp068ysf8fiNBT21A46xkzKgQuoRcOUN5G4KSxtPIlggnz_uCy2Jgyy55t007CvQ4rrEnCq1PL7B6LbPa1j7ERw","roles":["admin"]},"origin":"mandate:m1-7b2d","tenant":"lab1","time":"2026-12-14T15:00:00.000Z","type":"genesis","v":1,"webauthn":{"origins":["https://app.example-tg.com"],"rp_id":"example-tg.com"},"witness_threshold":1,"witnesses":[{"alg":"ECDSA-P256","kid":"w1-k1","spki":"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEEzDzwMc8jPNH2BM2DQDS6_TctMonyBovhrho1FtSzyTPYAIBCQ6zxS_JgW_EJFCVdltT64UbxElag9PeWXoJjQ","wid":"w1"}]}
+    body_hash  97390c75aff27c38dd77b87d0ee9e5f9b7f940dfb70910b049436c82142422d3
+    entry_hash 544363aae39b0e74855b179f16b6ada8123ba6a661eff70a0c43737b4b781ddd
+  seq 1, action.decision:
+  {"action":{"access":"write","agent_id":"a_billing_bot","chain":[],"channel":"mcp","data_classes":[],"llm":null,"on_behalf_of":null,"params":{"title":"Refund job failed"},"server_or_service":"github","session_id":"s_7f3a","target":"acme/payments","tool_or_operation":"create_issue","trace":null,"volume":{"bytes":412,"records":1}},"action_hash":"b693d209eac043f9f31f912a67f1a8a1f550b9c465f88cd1785f6b7e02f3193c","autonomy":"act_on_own","bundle_version":2,"counters_used":{},"mode":"enforce","origin":"gate:g1-4c9e","outcome":"allow","reason":null,"rule_ids":["r-github-issues"],"tenant":"lab1","time":"2026-12-14T15:00:04.217Z","type":"action.decision","v":1}
+    body_hash  8f00f65acefb0cdf785454de0e4b3435a6cf9a96026e5dd6a14faef559e9cf34
+    entry_hash f132cefc974d0de8710e0573b6de6f0b77a9052104e9204932ae98ebbca07548
+  (The domain example-tg.com is a placeholder.)
+5.5 Vectors (vectors/entries/): one valid body per Lab type above (each with its
+  body_hash); bad: float-number, int-too-large, duplicate-key, lone-surrogate, bad-time,
+  missing-common-field, unknown-v (assembler refuses), not-canonical (assembler refuses).
+5.6 Size limit and stored actions (17 Q16)
+  - No entry body exceeds 200 KB (204,800 bytes of JCS). The assembler refuses a bigger one
+    (dead-letter and alert, 14.3); writers never send one.
+  - When an action.decision body would be bigger because of its action, the Gate stores the
+    action in full beside the record and the entry carries its hash and reference instead.
+    No call is refused because of size.
+      "action": null,
+      "action_stored": {"ref": "<tenant>/actions/<action_hash>.json", "bytes": int},
+      "action_hash": SHA-256 of the stored bytes, which are the action's JCS (so the hash
+                     is the same as if it were inline)
+    ref is the object key in the record's S3 Object Lock bucket (plan 6.5), with the same
+    retention as the log segments. The Gate's role may write only under that prefix.
+  - Order: the Gate writes the S3 object and waits for success, then sends the entry to SQS
+    and waits (plan 5.6), then forwards the call. S3 write fails -> deny
+    fail_closed_record (as for SQS, plan 11.1).
+  - Readers that need the action (Mandate: Explain, dry run, approval page) fetch the
+    object and check it is JCS and that SHA-256(bytes) = action_hash; a mismatch raises an
+    alert. tg-verify does not need it (V1-V4 never read the action).
+  - The hold request (13.3) carries action_stored instead of action in the same case.
+  - No other entry type comes near the limit; if one ever would, that is a contract change.
+  Sample (shortened):
+    {..., "action":null, "action_hash":"<hex32>", "action_stored":{"bytes":482113,
+     "ref":"lab1/actions/<hex32>.json"}, ..., "type":"action.decision", "v":1}
+  Vectors (vectors/entries/): action-stored-valid (with its stored object); bad:
+  oversize-inline (assembler refuses), stored-hash-mismatch, stored-not-canonical,
+  action-and-stored-both, neither-action-nor-stored.
+
+======================================================================================
+6. THE TWO CHAINS (plan 6.1)
+======================================================================================
+6.1 Entry chain, for every entry, seq n = 0, 1, 2 ...
+    body_hash(n)  = SHA-256(body bytes)
+    entry_hash(n) = SHA-256("TG-ENTRY-V1" || 0x00 || u64be(n) || entry_hash(n-1) || body_hash(n))
+    entry_hash(-1) = 32 zero bytes. u64be = 8-byte big-endian. Hash inputs are raw bytes,
+    not hex.
+6.2 Key chain, over key entries only (genesis, key.change, passkey.add, passkey.remove),
+  j = 0, 1, 2 ... in seq order, entry at seq n:
+    key_head(j) = SHA-256("TG-KEY-V1" || 0x00 || u64be(n) || key_head(j-1) || body_hash(n))
+    key_head(-1) = 32 zero bytes. key_count = number of key entries so far.
+6.3 Sample: the two entries in 5.4 give entry_hash(1) = f132cefc...a07548 and, with genesis
+  as the only key entry, key_head = 6e3943e07a6c8d2b690a7542133a47d0659b026f4c4e1be8dc4a1051c64035d0,
+  key_count = 1.
+6.4 Vectors (vectors/chain/): valid-2 (the sample), valid-2500 (crosses checkpoints),
+  valid-keys (genesis, passkey.add, passkey.remove, key.change spread through 300 entries);
+  bad: flipped-byte, dropped-entry, swapped-entries, extra-entry, wrong-prefix,
+  seq-big-endian-wrong (little-endian), key-entry-missing-from-key-chain,
+  key-count-wrong. Each bad vector's expected.json names the first bad seq.
+
+======================================================================================
+7. CHECKPOINTS (plan 6.4)
+======================================================================================
+7.1 Body (JCS):
+  {"v":1, "tenant": str, "size": int (entries covered: seq 0..size-1),
+   "head": hex32 (entry_hash(size-1)), "key_head": hex32, "key_count": int,
+   "time": time, "prev": hex32 (SHA-256 of the previous checkpoint body) | null}
+7.2 The first checkpoint covers only genesis: size 1, prev null (from plan 12 step 5:
+  "signer signs checkpoint 0 -> Witness registers the tenant"). No checkpoint has size 0.
+  Each later checkpoint has size > the previous one's.
+7.3 Signatures
+  Customer: sigs = [sig], each over "TG-CHECKPOINT-V1\n" || body. Lab: one ECDSA-P256.
+  Witness:  cosigs = [cosig], each over "TG-COSIGN-V1\n" || body. Lab: one ECDSA-P256.
+7.4 Keys in force (from plan 6.4, written as a rule):
+  - A key is added by a key entry at seq n (genesis: n = 0) and retired by a later
+    key.change at seq m.
+  - For the first checkpoint: the genesis keys are in force.
+  - For any later checkpoint C with previous checkpoint P: a key is in force for C when it
+    was added at n < P.size and not retired at m < P.size.
+  - So a key.change at seq n is covered by the first checkpoint with size > n, which is still
+    signed by the old keys (the handover), and the new keys sign from the next one on.
+  - C needs one valid signature from EVERY customer key in force (2.3), and at least
+    witness_threshold Witnesses each giving one valid cosignature from every one of its keys
+    in force. witness_threshold in force follows the same rule.
+7.5 Cadence: every 1,000 entries or every 10 s when there are new entries (tenant setting
+  checkpoint_policy). Not part of the format; tests do not depend on it.
+7.6 Sample (real; size 2 over the entries in 5.4, signed with the test keys in 15.2; ECDSA
+  is deterministic, RFC 6979, 15.2):
+  body:
+  {"head":"f132cefc974d0de8710e0573b6de6f0b77a9052104e9204932ae98ebbca07548","key_count":1,"key_head":"6e3943e07a6c8d2b690a7542133a47d0659b026f4c4e1be8dc4a1051c64035d0","prev":null,"size":2,"tenant":"lab1","time":"2026-12-14T15:00:10.000Z","v":1}
+  SHA-256(body) = d9d823bfa53bb83dfe880f25d653b337abd04106542751f9f5b1a4a074522c57
+  sigs:   [{"alg":"ECDSA-P256","kid":"arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000001","sig":"MEYCIQCg58v8rKtKZ6S7EhNWhdTFMBkYjQ6GAab5ml7D-vJ2PAIhALRXwM_gHg1MOynVIs3glcfOLNsG84vTyHmjRye5B-oj"}]
+  cosigs: [{"alg":"ECDSA-P256","kid":"w1-k1","sig":"MEUCIDUdOpLqXrAiMc3Zew-oRU2Gaz7qJKyWqzCqbRbn79Q0AiEA3o-8b5n23iMhjqRpFxwa9-90OkPgJzZVOjC-Z1W527I","wid":"w1"}]
+  (This sample is illustrative: a real first checkpoint has size 1, 7.2.)
+7.7 Vectors (vectors/checkpoint/): valid-genesis (size 1), valid-chain-of-5,
+  valid-key-change-handover; bad: bad-signature, missing-signature (key in force did not
+  sign), key-change-signed-by-new-key (plan AT), signed-by-retired-key, unknown-alg
+  (bad input), prev-broken, wrong-checkpoint-order (plan AT), size-not-growing,
+  head-mismatch, key-head-mismatch, removed-cosignature (plan AT), cosig-wrong-key,
+  below-threshold.
+
+======================================================================================
+10. EXPORT FILE AND PUBLIC-KEYS FILE (plan 6.6, 6.7; tg-verify/docs/FORMAT.md copies this)
+======================================================================================
+10.1 Export: one file, JSON Lines, UTF-8, "\n" line ends. Each line is a JSON object
+  (not necessarily JCS; only the "body" strings are hashed). Line types:
+    {"rec":"header","format":"trugrant-export","v":1,"tenant": str,"from": int,"to": int,
+     "created": time}
+    {"rec":"key","seq": int,"body": JCS-str}
+    {"rec":"checkpoint","body": JCS-str,"sigs":[sig],"cosigs":[cosig]}
+    {"rec":"entry","seq": int,"body": JCS-str}
+    {"rec":"hash","seq": int,"body_hash": hex32}     Full only; the MVP refuses it (bad input)
+  Order (plan 6.6, with the two fixes in 17 Q2 and Q3):
+    1 header
+    2 key prelude: every key entry from genesis up to "to", in seq order
+    3 the checkpoint before the start checkpoint, if there is one (17 Q3)
+    4 start checkpoint = the last checkpoint with size <= from (omitted when from = 0)
+    5 entries from..to, with every checkpoint inside the span placed right after the entry
+      at seq size-1
+    6 end checkpoint = the first checkpoint with size > to; "to" is raised to its size - 1
+  Fix Q2 (PINNED HERE): if the start checkpoint's size is below the requested "from", the
+  writer lowers "from" to that size, so the chain can be recomputed from the checkpoint's
+  head. The header carries the final from and to.
+  tg-verify hashes the UTF-8 bytes of each decoded "body" string as given (plan 6.6).
+10.2 Sample (the 5.4 entries; bodies shortened here with "..." for reading only; the vector
+  file has them in full):
+  {"rec":"header","format":"trugrant-export","v":1,"tenant":"lab1","from":0,"to":1,"created":"2026-12-14T15:05:00.000Z"}
+  {"rec":"key","seq":0,"body":"{\"checkpoint_policy\":{...},...,\"type\":\"genesis\",\"v\":1,...}"}
+  {"rec":"entry","seq":0,"body":"{\"checkpoint_policy\":{...},...,\"type\":\"genesis\",\"v\":1,...}"}
+  {"rec":"entry","seq":1,"body":"{\"action\":{...},...,\"type\":\"action.decision\",\"v\":1}"}
+  {"rec":"checkpoint","body":"{\"head\":\"9d41d5df...\",...,\"size\":2,...}","sigs":[...],"cosigs":[...]}
+10.3 Public-keys file (one JSON object):
+  {"format":"trugrant-public-keys","v":1,          ("format" and "v": PINNED HERE)
+   "tenant": str,
+   "customer_keys": [{"kid","alg":"ECDSA-P256"|"ML-DSA-65","spki": b64u,
+                      "valid_from_seq": int,"valid_from_time": time}],
+   "witness_keys":  [{"wid","kid","alg","spki","valid_from_seq","valid_from_time"}]}
+  valid_from_seq = seq of the key entry that added the key (genesis keys: 0). When a key is
+  in force is decided by 7.4 from the log; the file only has to agree with the log's key
+  entries (same kid, alg and spki). Retirement comes from the log only.
+10.4 Vectors (vectors/export/): full-from-0, mid-range (from > 0, with key prelude, previous
+  and start checkpoints), range-with-key-change, range-lowered-from (Q2);
+  bad: missing-header, header-not-first, key-prelude-missing-entry, key-prelude-extra,
+  end-checkpoint-missing, entry-after-end, hash-rec-in-mvp, not-jsonl,
+  public-keys-mismatch (file spki differs from log), public-keys-missing-key.
+
+======================================================================================
+11. TG-VERIFY INPUTS AND OUTPUTS (plan 6.8)
+======================================================================================
+11.1 Command (PINNED HERE): tg-verify <export.jsonl> <public-keys.json> [--report <path>]
+  No network, no config, no other input. Default report path: <export.jsonl>.report.json.
+11.2 Checks, in order, stopping at the first failure: V1 chains (6, 7.1), V2 checkpoint
+  signatures and prev links (7.3, 7.4, 10.3), V3 Witness threshold (7.4), V4 passkeys and
+  approvals (4.6 for each passkey.add, 4.3 a-e for each approval). Matches plan 6.8 v1.5.
+11.3 Exit codes (plan): 0 PASS, 1 FAIL, 2 bad input.
+11.4 Standard output: one line.
+  "PASS tenant=lab1 entries=0..1 checkpoints=1 approvals=0"
+  "FAIL V1 seq=812 hash_mismatch: ..."      "BAD_INPUT line=3 unknown_alg: ..."
+11.5 Report file (JSON, PINNED HERE):
+  {"format":"tg-verify-report","v":1,"tool_version": str,
+   "result":"PASS"|"FAIL"|"BAD_INPUT","tenant": str?,"from": int?,"to": int?,
+   "entries_checked": int,"checkpoints_checked": int,"approvals_checked": int,
+   "failure": {"check":"V1"|"V2"|"V3"|"V4"|"input","seq": int?,"line": int?,
+               "code": str,"message": str} | null}
+11.6 Failure codes (stable; vectors assert them; PINNED HERE):
+  V1: hash_mismatch, gap, out_of_order, extra_entry, checkpoint_head_mismatch,
+      key_head_mismatch, key_count_mismatch, size_not_growing
+  V2: bad_signature, missing_signature, key_not_in_force, key_mismatch, prev_mismatch
+  V3: bad_cosignature, below_threshold
+  V4: unknown_credential, credential_removed, challenge_mismatch, wrong_type,
+      wrong_origin, wrong_rp, flags_missing, bad_signature, wrong_owner,
+      binding_missing, bad_binding, binding_mismatch
+  input: not_jsonl, missing_header, bad_order, unknown_rec, unknown_alg,
+      unsupported_version, bad_encoding, hash_rec_not_supported
+11.7 Vectors (vectors/verify/): every export vector in 10.4 and every chain, checkpoint and
+  approval vector as a whole export, each with expected.json {exit, result, check, seq,
+  code}. The plan's AT list maps to: flipped-byte, dropped-entry, swapped-key
+  (public-keys-mismatch), removed-cosignature, forged-approval, key-change-signed-by-new-key,
+  wrong-checkpoint-order.
+
+19.1 No Witness in the lab. Lab genesis has "witnesses": [] and "witness_threshold": 0.
+  Section 9 is not built for the lab. tg-verify passes V3 when the threshold in force is 0
+  and prints "V3 not applicable: no Witness in force" in the report. V3 applies as written
+  from the first key.change that adds a Witness. Generator adds vector export/lab-no-witness.
+```
+
+# Verification details (PROPOSED for contract 1.7; awaiting Mo's approval)
+
+The same text as trugrant/docs/vector-rules.md, sections 1 to 7 and 9.
+
+## V-1. Order and stopping
+
+1. **Input pass** (exit 2, `check: "input"`), then **V1** over the whole export, then **V2**,
+   **V3**, **V4**, each over the whole export. The first failure stops everything (contract 11.2).
+2. `seq` in a FAIL names:
+   - V1 entry problems: the entry's seq (`gap`: the first missing seq).
+   - Checkpoint problems (V1 head, key head and size; V2; V3): `size - 1` of the failing
+     checkpoint, which is the last entry it covers. A changed entry cannot be found
+     from the export alone, only the first checkpoint that no longer matches, so
+     `flipped-byte` and `swapped-entries` report the covering checkpoint.
+   - V2 `key_mismatch`: the seq of the key entry that added the key.
+   - V4: the seq of the passkey.add or approval entry.
+3. BAD_INPUT reports `line` (1-based) and no `seq`. A problem with the public-keys file reports
+   `line: null`.
+
+## V-2. Input pass
+
+| Problem | Code |
+|---|---|
+| Not newline-terminated, a line that is not a JSON object | `not_jsonl` |
+| First line is not the header (also when the header is elsewhere) | `missing_header` |
+| Header `format`/`v`, body `v` ≠ 1, public-keys `format`/`v` | `unsupported_version` |
+| `rec: "hash"` | `hash_rec_not_supported` |
+| Unknown `rec` | `unknown_rec` |
+| A signature or cosignature `alg` other than `ECDSA-P256` (lab) | `unknown_alg` |
+| Strict-JSON failures inside a body (float, exponent, int out of range, duplicate key, lone surrogate), bad `created` time, bad signature encoding | `bad_encoding` |
+| Layout (below) | `bad_order` |
+
+Layout (`bad_order`):
+- Key records come straight after the header, their seqs rise and are ≤ `to`, and each is a
+  key entry type.
+- When `from` = 0, no checkpoint comes before the first entry. When `from` > 0, one or two
+  come first. The last of them is the start checkpoint, and its size equals `from`. If there
+  is only one, its `prev` is null.
+- The last line is a checkpoint (the end checkpoint). So `end-checkpoint-missing` and
+  `entry-after-end` are `bad_order`.
+- The prelude and the range agree: every key-type entry in from..to has a prelude record with
+  the same seq and identical body, and every prelude record with seq ≥ `from` has a matching
+  entry.
+
+## V-3. V1
+
+- The key chain is computed from the **prelude only**. Each checkpoint's `key_head` and
+  `key_count` must equal the key chain over prelude records with seq < size. A prelude record
+  missing below `from` therefore shows up as `key_head_mismatch` at the start checkpoint.
+- Entry chain: from `from` (head = 32 zero bytes when `from` = 0, else the start checkpoint's
+  `head`). For each entry, checks run in this order: seq > `to` gives `extra_entry`, seq <
+  expected gives `out_of_order`, and seq > expected gives `gap` (seq = expected).
+- Each checkpoint in the entry section, in this order: size ≤ previous size gives
+  `size_not_growing`. Size ≠ (last entry seq + 1) gives `out_of_order`. Then the `head`
+  check (`checkpoint_head_mismatch`), the `key_head` check (`key_head_mismatch`) and the
+  `key_count` check (`key_count_mismatch`).
+- At the end, if entries stop before `to`, the result is `gap`.
+- `hash_mismatch` is not used by any lab vector. It is kept for the Full product's `hash`
+  records. **Question for Mo:** the contract's stdout example
+  `FAIL V1 seq=812 hash_mismatch` suggests a changed entry might be reported as
+  `hash_mismatch`. The vectors use `checkpoint_head_mismatch` at the covering checkpoint.
+
+## V-4. V2
+
+- First, every customer and Witness key that a genesis or key.change adds must appear in the
+  public-keys file with the same `kid`, `alg` and `spki` (and `wid` for Witnesses). If not,
+  the result is `key_mismatch` at the seq that added it. A file for another tenant also gives
+  `key_mismatch`, seq 0.
+- Then every checkpoint is checked except the one before the start checkpoint (contract
+  17 Q3), in export order:
+  1. `prev`: null for the first checkpoint, otherwise SHA-256 of the checkpoint before it
+     in the export. If not, the result is `prev_mismatch`.
+  2. Keys in force follow contract 7.4, where the bound is the previous checkpoint's size,
+     or 1 for the first checkpoint.
+  3. For each signature: a `kid` not in force gives `key_not_in_force`. A signature that
+     does not check gives `bad_signature`.
+  4. Then, every key in force without a valid signature gives `missing_signature`.
+
+## V-5. V3
+
+- The checkpoints are the same as V2's, and the Witness keys and threshold in force follow
+  the same 7.4 rule.
+- Every cosignature present must come from a (wid, kid) in force and must check. If not, the
+  result is `bad_cosignature`.
+- A Witness counts when every one of its keys in force has a valid cosignature. Fewer than
+  `witness_threshold` Witnesses gives `below_threshold`. So `removed-cosignature` also gives
+  `below_threshold`.
+- If the threshold in force is 0, V3 passes for that checkpoint and the report gets the note
+  `V3 not applicable: no Witness in force` (contract 19.1). **Question for Mo:** the 11.5
+  report has no field for this. The vectors put it in `notes` (a list of strings).
+
+## V-6. V4
+
+V4 walks the prelude's key entries and the range's `approval` entries in seq order.
+
+**passkey.add** (contract 4.6), checked in this order:
+- No `binding` gives `binding_missing`.
+- A binding that is not JCS, or whose kind is not `passkey_binding`, gives `bad_binding`.
+- A field that differs from the entry gives `binding_mismatch`.
+- A signature by a key outside A ∪ B, or one that does not check, gives `bad_binding`.
+- The set of signing kids is neither exactly A nor exactly B: `bad_binding`.
+
+Here A = customer keys live at the passkey.add's seq, and B = keys live at the last key.change
+below it.
+
+**approval** (contract 4.3). Checks run in the order a, b, **d**, c, e, because the
+signature check needs the registered key:
+- a: `wrong_type`, `challenge_mismatch`, `wrong_origin`.
+- b: `wrong_rp`, `flags_missing`.
+- d: not registered by a key entry at a lower seq gives `unknown_credential`, which also
+  covers approval-before-passkey-add. Removed at a lower seq gives `credential_removed`.
+- c: `bad_signature`.
+- e: the statement's or the approval's `person_id` is not the credential's owner:
+  `wrong_owner`.
+
+Approvals named by passkey.add `approved_by` are not checked again by V4.
+
+## V-7. Results and expected.json
+
+- stdout for PASS is `PASS tenant=<t> entries=<from>..<to> checkpoints=<n> approvals=<n>`,
+  where `checkpoints` counts the checkpoints V2 checked.
+- For FAIL and BAD_INPUT, `expected.json` gives `stdout_prefix`, the line up to the colon.
+  The message after it is free text. For a public-keys problem the prefix is
+  `BAD_INPUT public-keys <code>`.
+
+## V-9. Names and test data the vectors pin
+
+- Test key names in use are customer-1, customer-2, witness-1, witness-2, admin-1 (first
+  admin, p_owner), admin-2 (p_dee), approver-1 (p_ana) and approver-2 (p_cy, ES256).
+  approver-ed-1 (p_ben) is an Ed25519 key and is **a new name**; contract 15.2 gives no
+  Ed25519 name. stranger-1 is an unregistered key.
+- `credential_id` = the first 16 bytes of SHA-256("tg-test-cred:" ‖ key name). **New**, as the
+  contract doesn't say how test credential ids are made.
+- client_data_json is `{"type":…,"challenge":…,"origin":…,"crossOrigin":false}` in that order.
+  authenticator_data is the rp_id hash, flags 0x05 and sign count 0.
+- Witness kids are `w<n>-k1`. Customer kids are KMS ARNs ending in the key number.
+- Export lines and public-keys files are written as JCS. The contract allows any JSON.
+- The 5.4 sample leaves out `hold_id` and `review_id` when they are absent (`str?`). The
+  generator does the same.
+- `tg-verify/vectors/` is `trugrant/vectors/` without `gen/`, the generator's source.
+  **Question for Mo:** contract 15.1 says "byte-exact copy"; leaving out the generator keeps
+  tg-verify free of trugrant code.

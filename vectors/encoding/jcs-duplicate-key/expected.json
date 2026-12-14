@@ -1,0 +1,5 @@
+{
+  "code": "bad_encoding",
+  "result": "refuse",
+  "why": "duplicate keys are refused"
+}

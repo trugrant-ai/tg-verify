@@ -1,0 +1,9 @@
+{
+  "check": "input",
+  "code": "not_jsonl",
+  "exit": 2,
+  "line": 6,
+  "result": "BAD_INPUT",
+  "seq": null,
+  "stdout_prefix": "BAD_INPUT line=6 not_jsonl"
+}

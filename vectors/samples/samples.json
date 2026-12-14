@@ -1,0 +1,72 @@
+{
+  "13.0a": {
+    "body": "{\"approved_by\":[\"mandate:m1-7b2d/41\",\"mandate:m1-7b2d/42\"],\"change\":{\"add_customer_keys\":[{\"alg\":\"ECDSA-P256\",\"kid\":\"arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000002\",\"spki\":\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEidXi9L6O-_OqoeIgF4sfNxbrHNeU9Vk9tOgOc5zwYS4rYZ7SKL86BHNhEvdpvxpTzlgLnugqkyquJ-W1aNGAaQ\"}],\"add_witnesses\":[],\"retire_customer_kids\":[\"arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000001\"],\"retire_witness_kids\":[]},\"origin\":\"mandate:m1-7b2d\",\"tenant\":\"lab1\",\"time\":\"2026-12-14T15:00:20.000Z\",\"type\":\"key.change\",\"v\":1}",
+    "body_hash": "de14f9dbe5eb676830e15553df10f4e3b7df1fdd574d970b4337173fee82b56c",
+    "change_hash": "5eb01265ba3df52c63538ab1db4024e7d0ad8e5c2a4509dd58f9bd57fbef4a2b",
+    "entry_hash_2": "582908110a15bd6b6d710c61f03b50edf9e82b7e83516ff8bb8ce11b365f2f36",
+    "key_count": 2,
+    "key_head": "665d9d9b748c962153b6bff891f3e9b26bb1f67b2a9e4d11275bed0fbcc2588d"
+  },
+  "4.4": {
+    "challenge": "oUUbwmcZPJnhuuqqK8mzd0d02g3JOnrrqu8GDhw0muU",
+    "statement": "{\"action_hash\":\"b693d209eac043f9f31f912a67f1a8a1f550b9c465f88cd1785f6b7e02f3193c\",\"decision\":\"approve\",\"hold_id\":\"h_01\",\"kind\":\"hold\",\"person_id\":\"p_ana\",\"tenant\":\"lab1\",\"time\":\"2026-12-14T15:02:00.000Z\",\"v\":1}"
+  },
+  "5.4": {
+    "decision": {
+      "action_hash": "b693d209eac043f9f31f912a67f1a8a1f550b9c465f88cd1785f6b7e02f3193c",
+      "body": "{\"action\":{\"access\":\"write\",\"agent_id\":\"a_billing_bot\",\"chain\":[],\"channel\":\"mcp\",\"data_classes\":[],\"llm\":null,\"on_behalf_of\":null,\"params\":{\"title\":\"Refund job failed\"},\"server_or_service\":\"github\",\"session_id\":\"s_7f3a\",\"target\":\"acme/payments\",\"tool_or_operation\":\"create_issue\",\"trace\":null,\"volume\":{\"bytes\":412,\"records\":1}},\"action_hash\":\"b693d209eac043f9f31f912a67f1a8a1f550b9c465f88cd1785f6b7e02f3193c\",\"autonomy\":\"act_on_own\",\"bundle_version\":2,\"counters_used\":{},\"mode\":\"enforce\",\"origin\":\"gate:g1-4c9e\",\"outcome\":\"allow\",\"reason\":null,\"rule_ids\":[\"r-github-issues\"],\"tenant\":\"lab1\",\"time\":\"2026-12-14T15:00:04.217Z\",\"type\":\"action.decision\",\"v\":1}",
+      "body_hash": "8f00f65acefb0cdf785454de0e4b3435a6cf9a96026e5dd6a14faef559e9cf34",
+      "entry_hash": "f132cefc974d0de8710e0573b6de6f0b77a9052104e9204932ae98ebbca07548"
+    },
+    "genesis": {
+      "body": "{\"checkpoint_policy\":{\"every_entries\":1000,\"every_seconds\":10},\"customer_keys\":[{\"alg\":\"ECDSA-P256\",\"kid\":\"arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000001\",\"spki\":\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEBXbMP9t5kEd5-IlxSDU5yKtkmdlYrYv1npPFhjpm4tYeHTC2k4M65KgboEETrAxKgIib645GCTjV6gMiMEdqXA\"}],\"first_admin\":{\"alg\":-7,\"credential_id\":\"1w8DATnzwi85Ucip88iukg\",\"idp_proof_ref\":\"onboarding-invite\",\"person_id\":\"p_owner\",\"public_key_cose\":\"pQECAyYgASFYICSFDp068ysf8fiNBT21A46xkzKgQuoRcOUN5G4KSxtPIlggnz_uCy2Jgyy55t007CvQ4rrEnCq1PL7B6LbPa1j7ERw\",\"roles\":[\"admin\"]},\"origin\":\"mandate:m1-7b2d\",\"tenant\":\"lab1\",\"time\":\"2026-12-14T15:00:00.000Z\",\"type\":\"genesis\",\"v\":1,\"webauthn\":{\"origins\":[\"https://app.example-tg.com\"],\"rp_id\":\"example-tg.com\"},\"witness_threshold\":1,\"witnesses\":[{\"alg\":\"ECDSA-P256\",\"kid\":\"w1-k1\",\"spki\":\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEEzDzwMc8jPNH2BM2DQDS6_TctMonyBovhrho1FtSzyTPYAIBCQ6zxS_JgW_EJFCVdltT64UbxElag9PeWXoJjQ\",\"wid\":\"w1\"}]}",
+      "body_hash": "97390c75aff27c38dd77b87d0ee9e5f9b7f940dfb70910b049436c82142422d3",
+      "entry_hash": "544363aae39b0e74855b179f16b6ada8123ba6a661eff70a0c43737b4b781ddd"
+    }
+  },
+  "6.3": {
+    "entry_hash_1": "f132cefc974d0de8710e0573b6de6f0b77a9052104e9204932ae98ebbca07548",
+    "key_count": 1,
+    "key_head": "6e3943e07a6c8d2b690a7542133a47d0659b026f4c4e1be8dc4a1051c64035d0"
+  },
+  "7.6": {
+    "body": "{\"head\":\"f132cefc974d0de8710e0573b6de6f0b77a9052104e9204932ae98ebbca07548\",\"key_count\":1,\"key_head\":\"6e3943e07a6c8d2b690a7542133a47d0659b026f4c4e1be8dc4a1051c64035d0\",\"prev\":null,\"size\":2,\"tenant\":\"lab1\",\"time\":\"2026-12-14T15:00:10.000Z\",\"v\":1}",
+    "body_hash": "d9d823bfa53bb83dfe880f25d653b337abd04106542751f9f5b1a4a074522c57",
+    "cosigs": [
+      {
+        "alg": "ECDSA-P256",
+        "kid": "w1-k1",
+        "sig": "MEUCIDUdOpLqXrAiMc3Zew-oRU2Gaz7qJKyWqzCqbRbn79Q0AiEA3o-8b5n23iMhjqRpFxwa9-90OkPgJzZVOjC-Z1W527I",
+        "wid": "w1"
+      }
+    ],
+    "sigs": [
+      {
+        "alg": "ECDSA-P256",
+        "kid": "arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000001",
+        "sig": "MEYCIQCg58v8rKtKZ6S7EhNWhdTFMBkYjQ6GAab5ml7D-vJ2PAIhALRXwM_gHg1MOynVIs3glcfOLNsG84vTyHmjRye5B-oj"
+      }
+    ]
+  },
+  "note": "Contract samples regenerated with the 15.2 test keys (replaces the first-draft samples, as 15.2 says).",
+  "test_keys": {
+    "customer-1": {
+      "kid": "arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000001",
+      "spki": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEBXbMP9t5kEd5-IlxSDU5yKtkmdlYrYv1npPFhjpm4tYeHTC2k4M65KgboEETrAxKgIib645GCTjV6gMiMEdqXA"
+    },
+    "customer-2": {
+      "kid": "arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000002",
+      "spki": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEidXi9L6O-_OqoeIgF4sfNxbrHNeU9Vk9tOgOc5zwYS4rYZ7SKL86BHNhEvdpvxpTzlgLnugqkyquJ-W1aNGAaQ"
+    },
+    "witness-1": {
+      "kid": "w1-k1",
+      "spki": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEEzDzwMc8jPNH2BM2DQDS6_TctMonyBovhrho1FtSzyTPYAIBCQ6zxS_JgW_EJFCVdltT64UbxElag9PeWXoJjQ",
+      "wid": "w1"
+    },
+    "witness-2": {
+      "kid": "w2-k1",
+      "spki": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEEpmWaIBb4r7cfY-s8eU-PQcNV5E6chbZkuB6owXyDtI99WJX8huLn1MVqyoqwDAnC_M90UyWZgnIdaynYRy5KA",
+      "wid": "w2"
+    }
+  }
+}

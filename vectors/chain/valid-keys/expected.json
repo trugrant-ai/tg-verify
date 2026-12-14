@@ -1,0 +1,17 @@
+{
+  "approvals_checked": 3,
+  "check": null,
+  "checkpoints_checked": 5,
+  "code": null,
+  "entries_checked": 300,
+  "exit": 0,
+  "head": "00691db331f8484da15898e033825a3183584f6945d28db8fdad237329a9cd79",
+  "key_count": 6,
+  "key_head": "d6b923b66f6eaab8317750ae28f9f02fd55c74940c04a795d5f3a401e4ceac5f",
+  "line": null,
+  "notes": [],
+  "result": "PASS",
+  "seq": null,
+  "size": 300,
+  "stdout": "PASS tenant=lab1 entries=0..299 checkpoints=5 approvals=3"
+}

@@ -1,0 +1,5 @@
+{
+  "code": "not_canonical",
+  "result": "refuse",
+  "why": "stored object is not JCS"
+}

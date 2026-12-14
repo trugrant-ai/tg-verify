@@ -1,0 +1,5 @@
+{
+  "code": "bad_encoding",
+  "result": "refuse",
+  "why": "integer above 2^53 - 1"
+}

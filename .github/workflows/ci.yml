@@ -1,0 +1,20 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  vectors:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every vector file matches MANIFEST.sha256, and nothing is unlisted
+        run: |
+          cd vectors
+          sha256sum --quiet -c MANIFEST.sha256
+          diff <(find . -type f -not -name MANIFEST.sha256 | sed 's|^\./||' | LC_ALL=C sort) \
+               <(awk '{print $2}' MANIFEST.sha256 | LC_ALL=C sort)
+      - name: Contract version is set
+        run: test "$(cat vectors/VERSION)" = "1.6"

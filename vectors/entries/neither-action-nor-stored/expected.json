@@ -1,0 +1,5 @@
+{
+  "code": "bad_input",
+  "result": "refuse",
+  "why": "neither action nor action_stored"
+}

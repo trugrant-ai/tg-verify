@@ -1,0 +1,9 @@
+{
+  "check": "V1",
+  "code": "gap",
+  "exit": 1,
+  "line": null,
+  "result": "FAIL",
+  "seq": 12,
+  "stdout_prefix": "FAIL V1 seq=12 gap"
+}

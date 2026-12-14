@@ -1,0 +1,6 @@
+{
+  "code": "bad_input",
+  "result": "refuse",
+  "verify_code": "bad_encoding",
+  "why": "duplicate key tenant"
+}

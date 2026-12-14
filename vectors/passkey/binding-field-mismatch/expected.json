@@ -1,0 +1,9 @@
+{
+  "check": "V4",
+  "code": "binding_mismatch",
+  "exit": 1,
+  "line": null,
+  "result": "FAIL",
+  "seq": 4,
+  "stdout_prefix": "FAIL V4 seq=4 binding_mismatch"
+}

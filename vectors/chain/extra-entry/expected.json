@@ -1,0 +1,9 @@
+{
+  "check": "V1",
+  "code": "extra_entry",
+  "exit": 1,
+  "line": null,
+  "result": "FAIL",
+  "seq": 30,
+  "stdout_prefix": "FAIL V1 seq=30 extra_entry"
+}

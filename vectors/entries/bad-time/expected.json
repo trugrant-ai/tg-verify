@@ -1,0 +1,6 @@
+{
+  "code": "bad_input",
+  "result": "refuse",
+  "verify_code": null,
+  "why": "time without milliseconds"
+}

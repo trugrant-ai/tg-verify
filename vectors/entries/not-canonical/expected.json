@@ -1,0 +1,6 @@
+{
+  "code": "not_canonical",
+  "result": "refuse",
+  "verify_code": null,
+  "why": "valid JSON, not JCS"
+}

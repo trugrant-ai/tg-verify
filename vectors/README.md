@@ -1,0 +1,31 @@
+# TruGrant golden test vectors
+
+Contract version: see `VERSION`. These files are the contract (TruGrant interface contract,
+section 15): every piece must give exactly the results in `expected.json`.
+
+- Source of truth: `trugrant/vectors/`. `tg-verify/vectors/` is a byte-exact copy, minus
+  `gen/`, the generator's source.
+- Made by `trugrant/vectors/gen` (`cargo run -p tg-vectors-gen -- vectors`). Never edit by
+  hand: a change to a vector is a change to the contract (contract 2.4).
+- `MANIFEST.sha256` lists the SHA-256 of every file here (except itself), in `sha256sum`
+  format. CI in both repos checks it.
+- Test keys are published software keys (contract 15.2). Never use them anywhere real.
+- How a verifier reaches each expected result (check order, `seq` and failure codes) is
+  in `trugrant/docs/vector-rules.md`.
+
+## Layout: `<area>/<case>/`
+
+| Area | Files | What it tests |
+|---|---|---|
+| encoding | `input.json`, `canonical.json`, `expected.json` (`times.json` for time-format) | JCS (contract 3.2), time format (3.3) |
+| entries | `body.json` (exact bytes), `stored.json` (5.6 cases), `expected.json` | entry bodies (5), as an accepting reader sees them |
+| sqs | `message.json`, `expected.json` | entry message envelope (14, and the lab's direct path 19.6) |
+| chain, checkpoint, approval, passkey, export | `export.jsonl`, `public-keys.json`, `expected.json` | chains (6), checkpoints (7), approvals (4.3), passkey bindings (4.6), export (10) |
+| verify | `<area>--<case>/` copies of every record case above | tg-verify end to end (11.7) |
+| samples | `samples.json` | the contract's samples, regenerated with the 15.2 keys |
+
+`expected.json` for record cases holds `exit`, `result`, `check`, `seq`, `line` and `code` (contract 11.7).
+For PASS it also holds `stdout`, the counts and `notes`. For other results it holds `stdout_prefix`.
+Chain cases that pass also give `size`, `head`, `key_head` and `key_count`.
+For `entries` and `sqs`, `code` is the error code an accepting service returns (contract 3.10).
+`verify_code` is what tg-verify reports for the same bytes.

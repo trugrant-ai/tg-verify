@@ -1,0 +1,9 @@
+{
+  "check": "V1",
+  "code": "key_count_mismatch",
+  "exit": 1,
+  "line": null,
+  "result": "FAIL",
+  "seq": 9,
+  "stdout_prefix": "FAIL V1 seq=9 key_count_mismatch"
+}

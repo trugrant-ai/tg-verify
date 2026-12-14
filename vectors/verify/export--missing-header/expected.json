@@ -1,0 +1,9 @@
+{
+  "check": "input",
+  "code": "missing_header",
+  "exit": 2,
+  "line": 1,
+  "result": "BAD_INPUT",
+  "seq": null,
+  "stdout_prefix": "BAD_INPUT line=1 missing_header"
+}
