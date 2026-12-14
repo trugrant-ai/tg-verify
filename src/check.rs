@@ -121,22 +121,36 @@ fn sigs(line: u64, rec: &J, k: &str, witness: bool) -> R<Vec<Sig>> {
 
 pub fn is_time(s: &str) -> bool {
     let b = s.as_bytes();
-    let digits = |r: std::ops::Range<usize>| b[r].iter().all(u8::is_ascii_digit);
-    b.len() == 24
-        && digits(0..4)
-        && b[4] == b'-'
-        && digits(5..7)
-        && b[7] == b'-'
-        && digits(8..10)
-        && b[10] == b'T'
-        && digits(11..13)
-        && b[13] == b':'
-        && digits(14..16)
-        && b[16] == b':'
-        && digits(17..19)
-        && b[19] == b'.'
-        && digits(20..23)
-        && b[23] == b'Z'
+    let n = |r: std::ops::Range<usize>| {
+        b[r].iter().try_fold(0u32, |a, c| c.is_ascii_digit().then(|| a * 10 + u32::from(c - b'0')))
+    };
+    let seps = [(4, b'-'), (7, b'-'), (10, b'T'), (13, b':'), (16, b':'), (19, b'.'), (23, b'Z')];
+    if b.len() != 24 || seps.iter().any(|(i, c)| b[*i] != *c) {
+        return false;
+    }
+    let (Some(y), Some(mo), Some(d), Some(h), Some(mi), Some(se), Some(_)) =
+        (n(0..4), n(5..7), n(8..10), n(11..13), n(14..16), n(17..19), n(20..23))
+    else {
+        return false;
+    };
+    let leap = (y % 4 == 0 && y % 100 != 0) || y % 400 == 0;
+    let days = [31, if leap { 29 } else { 28 }, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    (1..=12).contains(&mo) && (1..=days[mo as usize - 1]).contains(&d) && h < 24 && mi < 60 && se < 60
+}
+
+#[cfg(test)]
+#[test]
+fn time_format_vector() {
+    let t = std::fs::read_to_string(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/vectors/encoding/time-format/times.json"
+    ));
+    let v = crate::json::parse(&t.unwrap()).unwrap();
+    let all =
+        |k: &str| v.arr(k).unwrap().iter().map(|x| if let J::Str(s) = x { s.clone() } else { String::new() });
+    assert!(all("valid").all(|s| is_time(&s)));
+    assert!(all("invalid").all(|s| !is_time(&s)));
+    assert!(!is_time("2026-02-29T00:00:00.000Z"));
 }
 
 /// Input pass (exit 2): parse every line and check the layout.
