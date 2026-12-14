@@ -1,0 +1,29 @@
+{
+  "body": {
+    "checkpoint": "{\"head\":\"051b44670140c50c4ed4e9039def8263eac8cadf1789757c74b359f0d43657f7\",\"key_count\":3,\"key_head\":\"4d4355565d3df14f92d86da23288ddaf72b2eee7484a0ce5210dd8b06a5f8702\",\"prev\":\"87e613a9143fbcba60c57107b1a06757425c614fd74e261b7f7528e4f74684d3\",\"size\":12,\"tenant\":\"lab1\",\"time\":\"2026-12-14T15:00:06.000Z\",\"v\":1}",
+    "cosigs": [
+      {
+        "alg": "ECDSA-P256",
+        "kid": "w1-k1",
+        "sig": "MEUCIQCZPCCWRi5kJHNbDsjcirSutyt3bE8f7ZXJN2ATHejZsQIgK6e-HOngkcZtTN4WKdIeeTiWZ4ve21w0q1NPFG2K6pk",
+        "wid": "w1"
+      }
+    ],
+    "key_entries": [
+      {
+        "body": "{\"approved_by\":[\"mandate:m1-7b2d/121\",\"mandate:m1-7b2d/122\"],\"change\":{\"add_customer_keys\":[{\"alg\":\"ECDSA-P256\",\"kid\":\"arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000003\",\"spki\":\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEx0n8Unv35fsLnqMblddfNgkADPT2kHmfKp9Pe_4-UO0oNTQMp-KL8kKuXHPZt_CLBlmVWrcnFSeirXGE9eQjfQ\"}],\"add_witnesses\":[],\"retire_customer_kids\":[\"arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000002\"],\"retire_witness_kids\":[]},\"origin\":\"mandate:m1-7b2d\",\"tenant\":\"lab1\",\"time\":\"2026-12-14T15:00:05.000Z\",\"type\":\"key.change\",\"v\":1}",
+        "seq": 9
+      }
+    ],
+    "prev": "{\"head\":\"eee0ff509bf542d0713eac2d1ef7908cf70e0a6fbb96f23d9dfd5227e622c2e3\",\"key_count\":2,\"key_head\":\"e9bab43fbbe137a6c2c43c83e7d2e23afc4d5e267326676670e758cd221f7dc4\",\"prev\":\"066ebc9bda1bc2b8289e83db90195ae6a1331b14fd41876ac3c631664eb86d04\",\"size\":9,\"tenant\":\"lab1\",\"time\":\"2026-12-14T15:00:04.000Z\",\"v\":1}",
+    "sigs": [
+      {
+        "alg": "ECDSA-P256",
+        "kid": "arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000002",
+        "sig": "MEQCIAGy53H0qQMBg8yyUyve8kdHGbrDj6fg0g7OPyHwHVRbAiAZeo2xhqS1_Tm-kD5XOcoVxusSc3jQ1ZWHDhVf5Wnscw"
+      }
+    ],
+    "v": 1
+  },
+  "status": 200
+}

@@ -1,0 +1,20 @@
+{
+  "checkpoint": "{\"head\":\"8c4f6060566df4d7670d861a40c92818186e766f02bb27c452cb7b0d14140ac9\",\"key_count\":1,\"key_head\":\"365bbaa15d6d1e7418d208e1b3ee208fe839508349d9f5574e42d0d91a91eb57\",\"prev\":null,\"size\":1,\"tenant\":\"lab1\",\"time\":\"2026-12-14T15:00:00.010Z\",\"v\":1}",
+  "cosigs": [
+    {
+      "alg": "ECDSA-P256",
+      "kid": "w1-k1",
+      "sig": "MEUCIHZlADI7CuOSicisj_65Wl_yIaFMd8EfkejcxqhL-ouvAiEA2DKsh3cFQcUkJOep88YQuC_ZY8UubZ6xnqHLPoOiClY",
+      "wid": "w1"
+    }
+  ],
+  "genesis_body": "{\"checkpoint_policy\":{\"every_entries\":1000,\"every_seconds\":10},\"customer_keys\":[{\"alg\":\"ECDSA-P256\",\"kid\":\"arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000001\",\"spki\":\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEBXbMP9t5kEd5-IlxSDU5yKtkmdlYrYv1npPFhjpm4tYeHTC2k4M65KgboEETrAxKgIib645GCTjV6gMiMEdqXA\"}],\"first_admin\":{\"alg\":-7,\"credential_id\":\"1w8DATnzwi85Ucip88iukg\",\"idp_proof_ref\":\"onboarding-invite\",\"person_id\":\"p_owner\",\"public_key_cose\":\"pQECAyYgASFYICSFDp068ysf8fiNBT21A46xkzKgQuoRcOUN5G4KSxtPIlggnz_uCy2Jgyy55t007CvQ4rrEnCq1PL7B6LbPa1j7ERw\",\"roles\":[\"admin\"]},\"origin\":\"mandate:m1-7b2d\",\"tenant\":\"lab1\",\"time\":\"2026-12-14T15:00:00.000Z\",\"type\":\"genesis\",\"v\":1,\"webauthn\":{\"origins\":[\"https://app.example-tg.com\"],\"rp_id\":\"example-tg.com\"},\"witness_threshold\":1,\"witnesses\":[{\"alg\":\"ECDSA-P256\",\"kid\":\"w1-k1\",\"spki\":\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEEzDzwMc8jPNH2BM2DQDS6_TctMonyBovhrho1FtSzyTPYAIBCQ6zxS_JgW_EJFCVdltT64UbxElag9PeWXoJjQ\",\"wid\":\"w1\"}]}",
+  "sigs": [
+    {
+      "alg": "ECDSA-P256",
+      "kid": "arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000001",
+      "sig": "MEUCIQC411-t9K45Bf8SGh66lJRVR-7ShDLffhdacr1QVBdbFAIgZPTK1zLbEDTf4OodTERUDdcQM8LAU7UnkZCQFuD7DEA"
+    }
+  ],
+  "v": 1
+}

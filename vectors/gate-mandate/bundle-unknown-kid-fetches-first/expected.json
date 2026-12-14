@@ -1,0 +1,19 @@
+{
+  "bundle": {
+    "hash": "1428a2519e1a380f4548a092630ec20ad64613d38faa691ca24b963f9ea15c62",
+    "ok": true
+  },
+  "customer_kids": [
+    "arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000002"
+  ],
+  "key_count": 2,
+  "key_head": "e13b2bb692d454dbda37294e8f3b71d0c7ca69d3e3793e6ca3ef6f60f1bdfb34",
+  "ok": true,
+  "witness_threshold": 1,
+  "witnesses": [
+    [
+      "w1",
+      "w1-k1"
+    ]
+  ]
+}

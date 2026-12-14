@@ -1,0 +1,11 @@
+{
+  "data": {
+    "hash": "e131b38a475ef36516ae52a4c77c8d5edff9d363822ff32c2a6f0264dcbcb77e",
+    "seq": 7,
+    "tenant": "lab1",
+    "v": 1,
+    "version": 2
+  },
+  "ok": true,
+  "type": "BundleAvailable"
+}

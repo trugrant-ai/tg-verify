@@ -1,0 +1,16 @@
+{
+  "gate": "gate:g1-4c9e",
+  "health": {
+    "status": "ok"
+  },
+  "tenants": [
+    {
+      "bundle_version": 2,
+      "counters": {},
+      "key_count": 1,
+      "sessions": 2,
+      "tenant": "lab1"
+    }
+  ],
+  "v": 1
+}

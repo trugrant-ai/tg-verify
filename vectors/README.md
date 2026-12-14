@@ -24,6 +24,7 @@ section 15): every piece must give exactly the results in `expected.json`.
 | chain, checkpoint, approval, passkey, export | `export.jsonl`, `public-keys.json`, `expected.json` | chains (6), checkpoints (7), approvals (4.3), passkey bindings (4.6), export (10) |
 | bundle | `current.json`, `trusted_keys.json`, `response.json`, `expected.json`; `secret-*` cases: `input.json`, `expected.json` | the Gate's checks on a new rules bundle (12.5) in the order of 20.8 s; Mandate's secret-value check (20.8 s) |
 | policy | `bundle.json`, `input.json`, `expected.json` | decide() (plan 8.1, 20.8): `expected.json` is the Decision without `trace`; every rule's `cedar` is the compiler's exact output |
+| gate-mandate | `witness_keys.json`, `genesis.json`, `keys-<n>.json`, `bundle.json`, `expected.json`; samples: `event.txt` or `request.json` | the Gate's genesis check (13.0), key-change walk (13.0a), bundle check with the keys it trusts (12.5), control-stream framing (13.1) and heartbeat (13.2) |
 | verify | `<area>--<case>/` copies of every record case above | tg-verify end to end (11.7) |
 | samples | `samples.json` | the contract's samples, regenerated with the 15.2 keys |
 

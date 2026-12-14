@@ -1,0 +1,15 @@
+{
+  "customer_kids": [
+    "arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000001"
+  ],
+  "key_count": 2,
+  "key_head": "cb89863a7039a93f6002d7f4c54295814f97f5c77f5c6b1d6024a87063c4bb7b",
+  "ok": true,
+  "witness_threshold": 1,
+  "witnesses": [
+    [
+      "w2",
+      "w2-k1"
+    ]
+  ]
+}
