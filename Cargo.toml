@@ -1,0 +1,20 @@
+[package]
+name = "tg-verify"
+version = "1.7.0"
+edition = "2021"
+rust-version = "1.99"
+publish = false
+description = "Checks a TruGrant export file offline: chains, checkpoint signatures, Witness cosignatures, passkey approvals"
+
+[dependencies]
+sha2 = "0.11"
+p256 = { version = "0.14", default-features = false, features = ["ecdsa"] }
+ed25519-dalek = { version = "3", default-features = false }
+base64 = "0.23"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[profile.release]
+lto = true
+codegen-units = 1

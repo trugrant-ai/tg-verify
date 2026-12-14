@@ -15,8 +15,16 @@ approvals. Exit codes: 0 PASS, 1 FAIL, 2 bad input.
 - Golden test vectors: [`vectors/`](vectors/README.md). They are a byte-exact copy of the
   TruGrant contract's vectors, and `vectors/MANIFEST.sha256` lists every file.
 
-Status: step 0. The format and vectors are in place; the program itself is written next (plan
-step 2), in Rust, as one static binary with one dependency set, under about 1,500 lines. It
-depends on nothing in the trugrant repo.
+Build: `cargo build --release` gives `target/release/tg-verify`. `cargo test --release` runs
+every vector in `vectors/verify/` and compares the exit code, stdout and report with its
+`expected.json`.
+
+The program is in `src/` (Rust, under about 1,500 lines): `json.rs` strict JSON and JCS,
+`crypto.rs` hashes and signature checks, `check.rs` the input pass and V1 to V4, `main.rs`
+the command line and report. Its only dependencies are `sha2`, `p256`, `ed25519-dalek` and
+`base64`. It depends on nothing in the trugrant repo.
+
+The report (`<export.jsonl>.report.json` unless `--report` names another path) is described in
+FORMAT.md 11.5.
 
 Licence: to be chosen by Mo before the repo goes public.

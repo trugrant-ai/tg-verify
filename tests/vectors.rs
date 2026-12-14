@@ -1,0 +1,80 @@
+//! Runs the built tg-verify on every vector in vectors/verify and compares with expected.json.
+
+use std::path::Path;
+use std::process::Command;
+
+fn field<'a>(json: &'a str, key: &str) -> Option<&'a str> {
+    // expected.json is pretty-printed: top-level members sit on their own line, indented 2.
+    let pat = format!("  \"{key}\": ");
+    json.lines().find_map(|l| l.strip_prefix(&pat)).map(|v| v.trim_end_matches(','))
+}
+
+#[test]
+fn every_verify_vector() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("vectors/verify");
+    let tmp = std::env::temp_dir().join(format!("tg-verify-test-{}", std::process::id()));
+    std::fs::create_dir_all(&tmp).unwrap();
+    let mut dirs: Vec<_> = std::fs::read_dir(&root).unwrap().map(|e| e.unwrap().path()).collect();
+    dirs.sort();
+    assert!(dirs.len() >= 60, "found only {} vectors", dirs.len());
+    let mut bad = vec![];
+    for d in &dirs {
+        let name = d.file_name().unwrap().to_string_lossy().to_string();
+        let exp = std::fs::read_to_string(d.join("expected.json")).unwrap();
+        let report = tmp.join(format!("{name}.report.json"));
+        let o = Command::new(env!("CARGO_BIN_EXE_tg-verify"))
+            .arg(d.join("export.jsonl"))
+            .arg(d.join("public-keys.json"))
+            .arg("--report")
+            .arg(&report)
+            .output()
+            .unwrap();
+        let stdout = String::from_utf8_lossy(&o.stdout).trim_end().to_string();
+        let rep = std::fs::read_to_string(&report).unwrap_or_default();
+        let mut why = vec![];
+        let exit = o.status.code().unwrap_or(-1).to_string();
+        if Some(exit.as_str()) != field(&exp, "exit") {
+            why.push(format!("exit {exit}"));
+        }
+        if let Some(s) = field(&exp, "stdout") {
+            if format!("\"{stdout}\"") != s {
+                why.push("stdout".to_string());
+            }
+        }
+        if let Some(p) = field(&exp, "stdout_prefix") {
+            let p = p.trim_matches('"');
+            if !stdout.starts_with(&format!("{p}:")) {
+                why.push("stdout_prefix".to_string());
+            }
+        }
+        // The report must agree with expected.json on the failure fields and counts.
+        let rv = |k: &str| {
+            let pat = format!("\"{k}\":");
+            rep.find(&pat).map(|i| {
+                let rest = &rep[i + pat.len()..];
+                let end = rest.find([',', '}']).unwrap_or(rest.len());
+                rest[..end].to_string()
+            })
+        };
+        for k in
+            ["seq", "line", "code", "check", "entries_checked", "checkpoints_checked", "approvals_checked"]
+        {
+            if let Some(want) = field(&exp, k) {
+                let got = rv(k).unwrap_or_else(|| "null".into());
+                // A PASS report has failure null, so seq/line/code/check are absent there.
+                if !(want == "null" && rv("failure").as_deref() == Some("null")) && got != want {
+                    why.push(format!("{k}: got {got}, want {want}"));
+                }
+            }
+        }
+        let note = "V3 not applicable: no Witness in force";
+        if exp.contains(note) != rep.contains(note) {
+            why.push("notes".to_string());
+        }
+        if !why.is_empty() {
+            bad.push(format!("{name}: {} | {stdout}", why.join("; ")));
+        }
+    }
+    let _ = std::fs::remove_dir_all(&tmp);
+    assert!(bad.is_empty(), "{} of {} vectors differ:\n{}", bad.len(), dirs.len(), bad.join("\n"));
+}
