@@ -66,44 +66,55 @@ fn p256_point_verify(sec1: &[u8], msg: &[u8], sig_der: &[u8]) -> bool {
     vk.verify(msg, &sig).is_ok()
 }
 
-/// A passkey public key from its COSE_Key bytes (RFC 9052): ES256 (-7) or EdDSA (-8).
+/// A passkey public key from its COSE_Key bytes (RFC 9052): ES256 (-7), EdDSA (-8) or
+/// RS256 (-257; FORMAT.md 3.6: modulus 2048 to 4096 bits, e = 65537 only).
 pub enum Cose {
     Es256(Vec<u8>),
     Ed25519([u8; 32]),
+    Rs256(Vec<u8>),
 }
 
 pub fn cose_key(b: &[u8]) -> Option<Cose> {
     let mut r = Cbor { b, i: 0 };
     let n = r.head(5)?;
-    let (mut kty, mut alg, mut crv, mut x, mut y) = (None, None, None, None, None);
+    let (mut ints, mut bytes) = ([None; 3], [None; 3]); // labels 1, 3, -1 / -1, -2, -3
     for _ in 0..n {
         let k = r.int()?;
-        match k {
-            1 => kty = Some(r.int()?),
-            3 => alg = Some(r.int()?),
-            -1 => crv = Some(r.int()?),
-            -2 => x = Some(r.bytes()?),
-            -3 => y = Some(r.bytes()?),
+        let at = r.i;
+        let major = r.raw_head()?.0;
+        r.i = at;
+        match (k, major) {
+            (1 | 3 | -1, 0 | 1) => ints[[1, 3, -1].iter().position(|x| *x == k)?] = Some(r.int()?),
+            (-3..=-1, 2) => bytes[usize::try_from(-1 - k).ok()?] = Some(r.bytes()?),
+            (1 | 3 | -3..=-1, _) => return None,
             _ => r.skip()?,
         }
     }
     if r.i != b.len() {
         return None;
     }
-    match (kty?, alg?, crv?) {
-        (2, -7, 1) => {
-            let (x, y) = (x?, y?);
-            if x.len() != 32 || y.len() != 32 {
-                return None;
-            }
+    match (ints[0]?, ints[1]?, ints[2], bytes) {
+        (2, -7, Some(1), [None, Some(x), Some(y)]) if x.len() == 32 && y.len() == 32 => {
             Some(Cose::Es256([&[4u8][..], x, y].concat()))
         }
-        (1, -8, 6) => Some(Cose::Ed25519(x?.try_into().ok()?)),
+        (1, -8, Some(6), [None, Some(x), _]) => Some(Cose::Ed25519(x.try_into().ok()?)),
+        (3, -257, None, [Some(n), Some(&[1, 0, 1]), None]) => {
+            let bits = n.len() * 8 - n.first()?.leading_zeros() as usize;
+            (n[0] != 0 && (2048..=4096).contains(&bits)).then(|| Cose::Rs256(n.to_vec()))
+        }
         _ => None,
     }
 }
 
 impl Cose {
+    pub fn alg(&self) -> i64 {
+        match self {
+            Cose::Es256(_) => -7,
+            Cose::Ed25519(_) => -8,
+            Cose::Rs256(_) => -257,
+        }
+    }
+
     pub fn verify(&self, msg: &[u8], sig: &[u8]) -> bool {
         match self {
             Cose::Es256(point) => p256_point_verify(point, msg, sig),
@@ -115,8 +126,41 @@ impl Cose {
                 };
                 vk.verify_strict(msg, &ed25519_dalek::Signature::from_bytes(&s)).is_ok()
             }
+            Cose::Rs256(n) => rs256_verify(n, msg, sig),
         }
     }
+}
+
+/// RSASSA-PKCS1-v1_5 with SHA-256, e = 65537 (FORMAT.md 3.4, 3.6). Construct-and-compare:
+/// build the expected encoding of SHA-256(msg) and compare it with sig^e mod n. The
+/// signature must be exactly the modulus length; nothing in the decoded block is parsed.
+/// Public data only, so variable time is fine.
+pub fn rs256_verify(n: &[u8], msg: &[u8], sig: &[u8]) -> bool {
+    use crypto_bigint::modular::{BoxedMontyForm, BoxedMontyParams};
+    use crypto_bigint::{BoxedUint, Odd};
+    const DIGEST_INFO: [u8; 19] = [48, 49, 48, 13, 6, 9, 96, 134, 72, 1, 101, 3, 4, 2, 1, 5, 0, 4, 32];
+    let k = n.len();
+    if sig.len() != k || k < 256 {
+        return false;
+    }
+    let mut em = vec![0x00, 0x01];
+    em.resize(k - DIGEST_INFO.len() - 33, 0xff);
+    em.push(0x00);
+    em.extend_from_slice(&DIGEST_INFO);
+    em.extend_from_slice(&sha256(&[msg]));
+    let bits = u32::try_from(k * 8).unwrap_or(0).next_multiple_of(64);
+    let (Ok(nn), Ok(s)) = (BoxedUint::from_be_slice(n, bits), BoxedUint::from_be_slice(sig, bits)) else {
+        return false;
+    };
+    if s.cmp_vartime(&nn).is_ge() {
+        return false;
+    }
+    let Some(odd) = Odd::new(nn).into_option() else {
+        return false;
+    };
+    let e = BoxedUint::from_be_slice_vartime(&[1, 0, 1]);
+    let m = BoxedMontyForm::new(s, &BoxedMontyParams::new(odd)).pow(&e).retrieve().to_be_bytes();
+    m.len() >= k && m[m.len() - k..] == em[..]
 }
 
 /// Just enough CBOR for a COSE_Key: definite-length maps, integers, byte and text strings.

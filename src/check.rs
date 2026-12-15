@@ -649,7 +649,16 @@ fn v4(ex: &Export, out: &mut Outcome) -> R<()> {
 
 fn register(creds: &mut BTreeMap<String, Cred>, v: &J) {
     if let (Some(id), Some(owner)) = (v.str("credential_id"), v.str("person_id")) {
-        let key = v.str("public_key_cose").and_then(unb64u).and_then(|k| cose_key(&k));
+        // The key counts only under the alg its entry states (FORMAT.md 3.6).
+        let alg = match v.get("alg") {
+            Some(J::Int(a)) => Some(*a),
+            _ => None,
+        };
+        let key = v
+            .str("public_key_cose")
+            .and_then(unb64u)
+            .and_then(|k| cose_key(&k))
+            .filter(|k| Some(k.alg()) == alg);
         creds.insert(id.to_string(), Cred { owner: owner.to_string(), key, removed: false });
     }
 }

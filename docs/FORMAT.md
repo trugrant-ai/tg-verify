@@ -2,7 +2,8 @@
 
 This is the published format that tg-verify reads: an export file and a public-keys file. It is
 sections 3 to 7, 10 and 11 of the TruGrant interface contract, version 1.7, copied word for word,
-plus the lab note in 19.1 and the report rules in 20.1 and 20.2. Section numbers inside the text, such as "plan 6.4" or "8.4", point to
+plus the lab note in 19.1, the report rules in 20.1 and 20.2, and the RS256 passkey rules of
+version 1.9 (20.20, in 3.4 and 3.6 below). Section numbers inside the text, such as "plan 6.4" or "8.4", point to
 the TruGrant design plan and to other contract sections that are not published here. The
 samples use the published test keys (contract 15.2), which are also in `vectors/samples/samples.json`.
 
@@ -38,7 +39,8 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
     general rule makes it base64url without padding. Listed in 17.)
   - ECDSA signatures: DER (ASN.1 SEQUENCE of r, s), exactly as AWS KMS returns them, strict
     DER. Verifiers accept both high-S and low-S values (KMS does not normalize S).
-  - WebAuthn ES256 signatures: DER. EdDSA (Ed25519): raw 64 bytes.
+  - WebAuthn ES256 signatures: DER. EdDSA (Ed25519): raw 64 bytes. RS256: raw, exactly
+    the key's modulus length in bytes (20.20).
 3.5 Prefixes (domain separation). Exact bytes, ASCII:
     Used for            Bytes before the data                         Source
     entry chain         "TG-ENTRY-V1" 0x00                             plan 6.1
@@ -53,8 +55,13 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
     "ECDSA-P256"   ECDSA on NIST P-256 with SHA-256 (KMS key spec ECC_NIST_P256, signing
                    algorithm ECDSA_SHA_256). Lab build: the only one.
     "ML-DSA-65"    FIPS 204, pure mode, empty context (plan 6.4). After the lab test.
-    WebAuthn passkeys use COSE numbers: -7 ES256, -8 EdDSA; -257 RS256 only if a pilot's
-    Windows Hello keys need it (plan Q9).
+    WebAuthn passkeys use COSE numbers: -7 ES256, -8 EdDSA, -257 RS256 (RSASSA-PKCS1-v1_5
+    with SHA-256). Mandate offers them in that order of preference (20.20).
+    RS256 keys (20.20): modulus 2048 to 4096 bits inclusive, public exponent 65537 only.
+    Verification is construct-and-compare: build the expected PKCS#1 v1.5 encoding of
+    SHA-256(authenticator_data || SHA-256(client_data_json)) and compare it to the
+    signature raised to e mod n; no parsing of the decoded block. A key outside these
+    rules, or whose COSE alg differs from its entry's "alg", fails 4.3 c.
 3.7 Signature objects
     sig   = {"kid": str, "alg": str, "sig": b64u}
     cosig = {"wid": str, "kid": str, "alg": str, "sig": b64u}

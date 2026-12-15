@@ -10,6 +10,10 @@ section 15): every piece must give exactly the results in `expected.json`.
 - `MANIFEST.sha256` lists the SHA-256 of every file here (except itself), in `sha256sum`
   format. CI in both repos checks it.
 - Test keys are published software keys (contract 15.2). Never use them anywhere real.
+- `keys/` holds the fixed RSA test keys for RS256 passkeys (contract 20.20 K4): approver-rsa-1
+  (2048 bits, e = 65537, the valid one), approver-rsa-short (1024 bits) and approver-rsa-e3
+  (e = 3), both made to be refused. RSA keys cannot come from a seed, so the generator reads
+  these files and copies them here unchanged.
 - How a verifier reaches each expected result (check order, `seq` and failure codes) is
   in `trugrant/docs/vector-rules.md`.
 
