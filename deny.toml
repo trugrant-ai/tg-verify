@@ -1,0 +1,35 @@
+# cargo deny: licences, advisories, bans and sources for every crate tg-verify uses (the
+# same policy as the trugrant repo, Dec 14). No exceptions.
+[graph]
+all-features = true
+
+[advisories]
+version = 2
+yanked = "deny"
+# Explicit: every advisory kind fails the check, for every crate in the build. No ignores.
+unmaintained = "all"
+unsound = "all"
+
+[licenses]
+version = 2
+confidence-threshold = 0.93
+allow = ["MIT", "Apache-2.0", "Apache-2.0 WITH LLVM-exception", "BSD-2-Clause", "BSD-3-Clause", "ISC", "Unicode-3.0", "Zlib", "CC0-1.0"]
+
+[licenses.private]
+# tg-verify itself is never published (publish = false).
+ignore = true
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+allow-wildcard-paths = true
+deny = []
+# Hard rule (repo setup file): no crate from the old repos, under any name. Sources are
+# limited to crates.io below, so a git dependency on an old repo fails here; path
+# dependencies outside this repo are caught in review.
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

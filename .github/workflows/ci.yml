@@ -28,8 +28,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - run: cargo install --locked cargo-audit
-      - run: cargo audit --deny warnings
+      - run: cargo install --locked cargo-deny
+      - run: cargo deny --locked check
 
   vectors:
     runs-on: ubuntu-24.04
