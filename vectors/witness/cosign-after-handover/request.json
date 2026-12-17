@@ -1,0 +1,28 @@
+{
+  "checkpoint_body": "{\"head\":\"adc011cca02ea20ac3c8391f27e93eff1b1c8af085c90e3671e53ffe4b759049\",\"key_count\":2,\"key_head\":\"d28937be6ecf63df35ee3e8db54970861509340c098d6044fcb0a6dbd6cc43ea\",\"prev\":\"438f170d1c7d9c01b54e9ace28fa993f52659b2e8fd50ec8f7d58ae05ae567c7\",\"size\":12,\"tenant\":\"lab1\",\"time\":\"2026-12-14T15:00:00.050Z\",\"v\":1}",
+  "entries": [
+    {
+      "body_hash": "6bb0eda3bc50d8ced55d946437475f44614db2f951c49143b95604ff8fca0a3f",
+      "is_key": false,
+      "seq": 11
+    }
+  ],
+  "key_bodies": [],
+  "key_change_approvals": [],
+  "prev_checkpoint": {
+    "body_hash": "438f170d1c7d9c01b54e9ace28fa993f52659b2e8fd50ec8f7d58ae05ae567c7",
+    "head": "6c57e2eef4d849f35bb304b3344c69120d75bf8b28a1b1ab5e0cc3dbafddf575",
+    "key_count": 2,
+    "key_head": "d28937be6ecf63df35ee3e8db54970861509340c098d6044fcb0a6dbd6cc43ea",
+    "size": 11
+  },
+  "sigs": [
+    {
+      "alg": "ECDSA-P256",
+      "kid": "arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000002",
+      "sig": "MEUCIQDRujaG5mDnaLFSv_UI1YItqMuiqHOGMCG0i82P3ONXkwIgdACoQsQlftXxRtbkcn5DbsSMA7MJcPMs6CWEb2UEFwk"
+    }
+  ],
+  "tenant": "lab1",
+  "v": 1
+}
