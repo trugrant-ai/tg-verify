@@ -9,6 +9,11 @@ fn field<'a>(json: &'a str, key: &str) -> Option<&'a str> {
     json.lines().find_map(|l| l.strip_prefix(&pat)).map(|v| v.trim_end_matches(','))
 }
 
+/// Every "V3 not applicable..." string in a JSON text, in order.
+fn v3_notes(json: &str) -> Vec<&str> {
+    json.split('"').filter(|t| t.starts_with("V3 not applicable")).collect()
+}
+
 #[test]
 fn every_verify_vector() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("vectors/verify");
@@ -67,10 +72,10 @@ fn every_verify_vector() {
                 }
             }
         }
-        // expected.json pins notes for PASS only.
-        let note = "V3 not applicable: no Witness in force";
-        if field(&exp, "notes").is_some() && exp.contains(note) != rep.contains(note) {
-            why.push("notes".to_string());
+        // expected.json pins notes for PASS only; the V3 note must match word for word
+        // (contract 20.23: with or without "before checkpoint N").
+        if field(&exp, "notes").is_some() && v3_notes(&exp) != v3_notes(&rep) {
+            why.push(format!("notes: got {:?}, want {:?}", v3_notes(&rep), v3_notes(&exp)));
         }
         if !why.is_empty() {
             bad.push(format!("{name}: {} | {stdout}", why.join("; ")));

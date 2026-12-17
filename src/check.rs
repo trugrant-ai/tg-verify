@@ -546,7 +546,35 @@ fn v2(ex: &Export, pk: &J, out: &mut Outcome) -> R<()> {
     Ok(())
 }
 
+/// The V3 note (contract 19.1, 20.23): which checkpoints had no Witness in force.
+#[derive(Default)]
+struct NoWitness {
+    first_in_force: Option<u64>,
+    before: bool,
+    after: bool,
+}
+
+impl NoWitness {
+    fn none(&mut self) {
+        if self.first_in_force.is_some() {
+            self.after = true;
+        } else {
+            self.before = true;
+        }
+    }
+    fn note(&self) -> Option<String> {
+        match self.first_in_force {
+            _ if !self.before && !self.after => None,
+            Some(n) if !self.after => {
+                Some(format!("V3 not applicable before checkpoint {n} (no Witness in force)"))
+            }
+            _ => Some("V3 not applicable: no Witness in force".to_string()),
+        }
+    }
+}
+
 fn v3(ex: &Export, out: &mut Outcome) -> R<()> {
+    let mut nw = NoWitness::default();
     for (c, p) in checked(ex) {
         let s = c.size.saturating_sub(1);
         let keys = keys_at(&ex.prelude, p.map_or(1, |p| p.size));
@@ -572,12 +600,10 @@ fn v3(ex: &Export, out: &mut Outcome) -> R<()> {
         // Every cosignature present is checked first, threshold 0 included: one from a
         // Witness not in force is bad_cosignature (vector rules 5).
         if keys.threshold <= 0 {
-            let note = "V3 not applicable: no Witness in force".to_string();
-            if !out.notes.contains(&note) {
-                out.notes.push(note);
-            }
+            nw.none();
             continue;
         }
+        nw.first_in_force.get_or_insert(c.size);
         let wids: BTreeSet<&str> = keys.witness.iter().map(|(w, _, _)| w.as_str()).collect();
         let full = wids
             .iter()
@@ -597,6 +623,7 @@ fn v3(ex: &Export, out: &mut Outcome) -> R<()> {
             ));
         }
     }
+    out.notes.extend(nw.note());
     Ok(())
 }
 

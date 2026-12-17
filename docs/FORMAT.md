@@ -9,7 +9,7 @@
 
 This is the published format that tg-verify reads: an export file and a public-keys file. It is
 sections 3 to 7, 10 and 11 of the TruGrant interface contract, version 1.7, copied word for word,
-plus the lab note in 19.1, the report rules in 20.1 and 20.2, and the RS256 passkey rules of
+plus the lab note in 19.1, the report rules in 20.1, 20.2 and 20.23, and the RS256 passkey rules of
 version 1.9 (20.20, in 3.4 and 3.6 below). Section numbers inside the text, such as "plan 6.4" or "8.4", point to
 the TruGrant design plan and to other contract sections that are not published here. The
 samples use the published test keys (contract 15.2), which are also in `vectors/samples/samples.json`.
@@ -409,7 +409,7 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
 
 19.1 No Witness in the lab. Lab genesis has "witnesses": [] and "witness_threshold": 0.
   Section 9 is not built for the lab. tg-verify passes V3 when the threshold in force is 0
-  and prints "V3 not applicable: no Witness in force" in the report. V3 applies as written
+  and prints the V3 note of 20.23 in the report. V3 applies as written
   from the first key.change that adds a Witness. Generator adds vector export/lab-no-witness.
 
 20.1 Which failure tg-verify reports
@@ -426,6 +426,13 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
   - Every other rule in docs/vector-rules.md (which check, which seq) stands as written.
 20.2 Report notes. The report (11.5) gains "notes": [str], for facts that are not failures,
   such as the lab's "V3 not applicable: no Witness" (19.1). Readers of v1 reports ignore it.
+20.23 V3 note wording (Mo, Dec 17; vectors 1.11). tg-verify prints at most one V3 note.
+  N is the size of the first checkpoint in the export with a Witness in force (threshold
+  above 0). If some checkpoints have no Witness in force and all of them come before N:
+  "V3 not applicable before checkpoint N (no Witness in force)". If no checkpoint has a
+  Witness in force, or one without comes after one with: "V3 not applicable: no Witness in
+  force". If every checkpoint has a Witness in force: no note. Vectors:
+  checkpoint/witness-added-by-key-change (before checkpoint 18), export/lab-no-witness.
 ```
 
 # Verification details (contract 1.7)
@@ -516,8 +523,12 @@ Layout (`bad_order`):
 - A Witness counts when every one of its keys in force has a valid cosignature. Fewer than
   `witness_threshold` Witnesses gives `below_threshold`. So `removed-cosignature` also gives
   `below_threshold`.
-- If the threshold in force is 0, V3 passes for that checkpoint and the report gets the note
-  `V3 not applicable: no Witness in force` (contract 19.1) in its `notes` list (20.2).
+- If the threshold in force is 0, V3 passes for that checkpoint. The report then gets one V3
+  note in its `notes` list (contract 19.1, 20.2, 20.23): `V3 not applicable before
+  checkpoint N (no Witness in force)` when every such checkpoint comes before the first
+  checkpoint with a Witness in force, N being that checkpoint's size; otherwise
+  `V3 not applicable: no Witness in force`. No note when every checkpoint has a Witness in
+  force.
 
 ## V-6. V4
 

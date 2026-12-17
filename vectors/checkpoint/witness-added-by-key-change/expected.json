@@ -7,7 +7,7 @@
   "exit": 0,
   "line": null,
   "notes": [
-    "V3 not applicable: no Witness in force"
+    "V3 not applicable before checkpoint 18 (no Witness in force)"
   ],
   "result": "PASS",
   "seq": null,
