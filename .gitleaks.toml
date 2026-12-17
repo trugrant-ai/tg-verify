@@ -1,0 +1,18 @@
+# gitleaks configuration. The default rules apply everywhere, except to the published test
+# material below: the golden vectors hold test keys, test JWTs and public hashes on purpose
+# (vectors/README.md, SECURITY.md "Not in scope"), and docs/FORMAT.md quotes the same hashes
+# in its samples.
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Golden test vectors: published test keys, test tokens and public hashes"
+paths = ['''(^|/)vectors/''']
+
+[[allowlists]]
+description = "Public chain and key hashes quoted in the format's samples"
+condition = "AND"
+paths = ['''(^|/)docs/FORMAT\.md$''']
+regexTarget = "line"
+regexes = ['''"key_head"\s*:\s*"[0-9a-f]{64}"''']

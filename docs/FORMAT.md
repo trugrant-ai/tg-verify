@@ -1,5 +1,12 @@
 # TruGrant record and export format
 
+> **This document is the public specification of the TruGrant record and export format.**
+> Everything a verifier needs is here and in `vectors/`. It is taken from TruGrant's internal
+> interface contract, so it keeps that contract's section numbers ("contract 15.2", "8.4"
+> and so on). Where a number points outside this document, the section is internal and is not
+> needed to verify a record; if this document and the golden vectors ever disagree, please
+> report it (see [SECURITY.md](../SECURITY.md)).
+
 This is the published format that tg-verify reads: an export file and a public-keys file. It is
 sections 3 to 7, 10 and 11 of the TruGrant interface contract, version 1.7, copied word for word,
 plus the lab note in 19.1, the report rules in 20.1 and 20.2, and the RS256 passkey rules of
@@ -7,7 +14,7 @@ version 1.9 (20.20, in 3.4 and 3.6 below). Section numbers inside the text, such
 the TruGrant design plan and to other contract sections that are not published here. The
 samples use the published test keys (contract 15.2), which are also in `vectors/samples/samples.json`.
 
-Golden vectors: `vectors/`. It is a byte-exact copy of the vectors in the trugrant repo, and
+Golden vectors: `vectors/` (it cites the same internal section numbers). It is a byte-exact copy of the vectors in the trugrant repo, and
 `vectors/MANIFEST.sha256` lists every file. See `vectors/README.md` for the layout.
 
 Rules that decide which check, seq and code a verifier reports are in "Verification details"

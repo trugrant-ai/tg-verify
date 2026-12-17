@@ -4,6 +4,7 @@ version = "1.7.0"
 edition = "2021"
 rust-version = "1.99"
 publish = false
+license = "Apache-2.0 OR MIT"
 description = "Checks a TruGrant export file offline: chains, checkpoint signatures, Witness cosignatures, passkey approvals"
 
 [dependencies]
