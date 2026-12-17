@@ -1,0 +1,9 @@
+{
+  "check": "V3",
+  "code": "bad_cosignature",
+  "exit": 1,
+  "line": null,
+  "result": "FAIL",
+  "seq": 0,
+  "stdout_prefix": "FAIL V3 seq=0 bad_cosignature"
+}

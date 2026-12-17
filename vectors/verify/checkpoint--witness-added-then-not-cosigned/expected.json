@@ -1,0 +1,9 @@
+{
+  "check": "V3",
+  "code": "below_threshold",
+  "exit": 1,
+  "line": null,
+  "result": "FAIL",
+  "seq": 17,
+  "stdout_prefix": "FAIL V3 seq=17 below_threshold"
+}

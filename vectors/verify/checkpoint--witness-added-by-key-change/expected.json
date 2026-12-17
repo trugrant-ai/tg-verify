@@ -1,0 +1,15 @@
+{
+  "approvals_checked": 3,
+  "check": null,
+  "checkpoints_checked": 4,
+  "code": null,
+  "entries_checked": 18,
+  "exit": 0,
+  "line": null,
+  "notes": [
+    "V3 not applicable: no Witness in force"
+  ],
+  "result": "PASS",
+  "seq": null,
+  "stdout": "PASS tenant=lab1 entries=0..17 checkpoints=4 approvals=3"
+}

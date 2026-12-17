@@ -67,8 +67,9 @@ fn every_verify_vector() {
                 }
             }
         }
+        // expected.json pins notes for PASS only.
         let note = "V3 not applicable: no Witness in force";
-        if exp.contains(note) != rep.contains(note) {
+        if field(&exp, "notes").is_some() && exp.contains(note) != rep.contains(note) {
             why.push("notes".to_string());
         }
         if !why.is_empty() {

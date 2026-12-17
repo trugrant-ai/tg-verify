@@ -550,13 +550,6 @@ fn v3(ex: &Export, out: &mut Outcome) -> R<()> {
     for (c, p) in checked(ex) {
         let s = c.size.saturating_sub(1);
         let keys = keys_at(&ex.prelude, p.map_or(1, |p| p.size));
-        if keys.threshold <= 0 {
-            let note = "V3 not applicable: no Witness in force".to_string();
-            if !out.notes.contains(&note) {
-                out.notes.push(note);
-            }
-            continue;
-        }
         let msg = [b"TG-COSIGN-V1\n".as_slice(), c.text.as_bytes()].concat();
         let mut good = BTreeSet::new();
         for g in &c.cosigs {
@@ -575,6 +568,15 @@ fn v3(ex: &Export, out: &mut Outcome) -> R<()> {
                 ));
             }
             good.insert((wid, g.kid.as_str()));
+        }
+        // Every cosignature present is checked first, threshold 0 included: one from a
+        // Witness not in force is bad_cosignature (vector rules 5).
+        if keys.threshold <= 0 {
+            let note = "V3 not applicable: no Witness in force".to_string();
+            if !out.notes.contains(&note) {
+                out.notes.push(note);
+            }
+            continue;
         }
         let wids: BTreeSet<&str> = keys.witness.iter().map(|(w, _, _)| w.as_str()).collect();
         let full = wids
