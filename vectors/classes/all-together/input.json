@@ -1,0 +1,44 @@
+{
+  "own": [
+    "payment",
+    "customer"
+  ],
+  "params": {
+    "customer_id": "C-9"
+  },
+  "params_tags": {
+    "customer_id": {
+      "data_classes": [
+        "customer"
+      ]
+    },
+    "note": {
+      "data_classes": [
+        "free_text"
+      ],
+      "seal": true
+    }
+  },
+  "target": "acme/payments",
+  "target_classes": [
+    {
+      "data_classes": [
+        "pci"
+      ],
+      "target": "acme/payments"
+    },
+    {
+      "data_classes": [
+        "hr",
+        "pii"
+      ],
+      "target": "hr/*"
+    },
+    {
+      "data_classes": [
+        "secret"
+      ],
+      "target": "*/secrets/*"
+    }
+  ]
+}

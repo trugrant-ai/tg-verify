@@ -1,0 +1,12 @@
+{
+  "aad": "TG-SEAL-V1\nlab1\nsk_3e6c2982a0cba6a3bcb69427ef9363fb\nparams.card",
+  "sealed": {
+    "class": "card_number",
+    "length": 19,
+    "sealed": {
+      "ct": "ow298fdh0O3WzpQuqziwwXIUno6ZkoN8FsPSufd_BQyZcOX03A",
+      "kid": "sk_3e6c2982a0cba6a3bcb69427ef9363fb",
+      "nonce": "AQEBAQEBAQEBAQEB"
+    }
+  }
+}

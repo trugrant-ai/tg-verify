@@ -225,6 +225,10 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
    "chain": [] (Full), "trace": null (Full)}
   All keys are present; absent values are null (so the hash never depends on a writer
   leaving a key out). PINNED HERE.
+  1.20 (contract 20.33): a sealed param is {"sealed": {"kid", "nonce", "ct"} | null,
+  "class": str|null, "length": int}; seal.key entries carry kid, key_arn, wrapped_key,
+  encryption_context, valid_from and valid_until. A verifier hashes the sealed form as
+  recorded and needs no key (vectors verify/export--sealed-fields).
 5.4 Samples (real bytes and hashes; produced by the step 0 generator's first draft):
   seq 0, genesis (test keys from 15.2):
   {"checkpoint_policy":{"every_entries":1000,"every_seconds":10},"customer_keys":[{"alg":"ECDSA-P256","kid":"arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000001","spki":"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEBXbMP9t5kEd5-IlxSDU5yKtkmdlYrYv1npPFhjpm4tYeHTC2k4M65KgboEETrAxKgIib645GCTjV6gMiMEdqXA"}],"first_admin":{"alg":-7,"credential_id":"1w8DATnzwi85Ucip88iukg","idp_proof_ref":"onboarding-invite","person_id":"p_owner","public_key_cose":"pQECAyYgASFYICSFDp068ysf8fiNBT21A46xkzKgQuoRcOUN5G4KSxtPIlggnz_uCy2Jgyy55t007CvQ4rrEnCq1PL7B6LbPa1j7ERw","roles":["admin"]},"origin":"mandate:m1-7b2d","tenant":"lab1","time":"2026-12-14T15:00:00.000Z","type":"genesis","v":1,"webauthn":{"origins":["https://app.example-tg.com"],"rp_id":"example-tg.com"},"witness_threshold":1,"witnesses":[{"alg":"ECDSA-P256","kid":"w1-k1","spki":"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEEzDzwMc8jPNH2BM2DQDS6_TctMonyBovhrho1FtSzyTPYAIBCQ6zxS_JgW_EJFCVdltT64UbxElag9PeWXoJjQ","wid":"w1"}]}

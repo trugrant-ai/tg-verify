@@ -1,0 +1,14 @@
+{
+  "own": [],
+  "params": {},
+  "params_tags": null,
+  "target": "",
+  "target_classes": [
+    {
+      "data_classes": [
+        "all"
+      ],
+      "target": "*"
+    }
+  ]
+}

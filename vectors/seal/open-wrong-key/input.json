@@ -1,0 +1,16 @@
+{
+  "open_with": {
+    "data_key": "686fa9456573d6d8d098bfb60db3ca9999e208f95a5f375fd6f527a8df48ef4f",
+    "name": "to",
+    "tenant": "lab1"
+  },
+  "sealed": {
+    "class": "email",
+    "length": 24,
+    "sealed": {
+      "ct": "TO8WRpcMuMGEVt9hoxyaTxkPnNRfqtNklktmjj3JgvoCOBFknyGLLlGu",
+      "kid": "sk_3e6c2982a0cba6a3bcb69427ef9363fb",
+      "nonce": "WlpaWlpaWlpaWlpa"
+    }
+  }
+}

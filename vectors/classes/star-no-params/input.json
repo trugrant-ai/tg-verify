@@ -1,0 +1,13 @@
+{
+  "own": [],
+  "params": {},
+  "params_tags": {
+    "*": {
+      "data_classes": [
+        "customer"
+      ]
+    }
+  },
+  "target": "",
+  "target_classes": []
+}

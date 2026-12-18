@@ -1,0 +1,11 @@
+{
+  "own": [
+    "payment"
+  ],
+  "params": {
+    "amount": 4000
+  },
+  "params_tags": null,
+  "target": "",
+  "target_classes": []
+}

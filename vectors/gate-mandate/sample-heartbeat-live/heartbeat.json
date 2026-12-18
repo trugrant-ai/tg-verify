@@ -1,0 +1,63 @@
+{
+  "gate": "g1-4c9e",
+  "health": {
+    "status": "ok"
+  },
+  "tenants": [
+    {
+      "bundle_version": 2,
+      "counters": {},
+      "key_count": 1,
+      "live": {
+        "sessions": [
+          {
+            "agent_id": "a_billing_bot",
+            "bytes_out": 1880,
+            "calls": 2,
+            "channel": "mcp",
+            "cost_micros": 0,
+            "first_call": "2026-12-14T15:00:04.217Z",
+            "last_call": "2026-12-14T15:00:08.100Z",
+            "outcomes": {
+              "allow": 1,
+              "deny": 1,
+              "hold": 0,
+              "notify": 0
+            },
+            "recent": [
+              {
+                "entry_ref": "gate:g1-4c9e/21",
+                "hold_id": null,
+                "outcome": "deny",
+                "reason": "no_rule_allows",
+                "rule_ids": [],
+                "server_or_service": "mailer",
+                "time": "2026-12-14T15:00:08.100Z",
+                "tool_or_operation": "send_email"
+              },
+              {
+                "entry_ref": "gate:g1-4c9e/17",
+                "hold_id": null,
+                "outcome": "allow",
+                "reason": null,
+                "rule_ids": [
+                  "r-github-issues"
+                ],
+                "server_or_service": "github",
+                "time": "2026-12-14T15:00:04.217Z",
+                "tool_or_operation": "create_issue"
+              }
+            ],
+            "records": 1,
+            "session_id": "s_7f3a",
+            "tokens": 0
+          }
+        ],
+        "since": "2026-12-14T15:00:00.000Z"
+      },
+      "sessions": 1,
+      "tenant": "lab1"
+    }
+  ],
+  "v": 1
+}
