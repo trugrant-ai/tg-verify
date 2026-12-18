@@ -43,6 +43,7 @@ fn main() -> ExitCode {
 pub fn run(export: &[u8], keys: &[u8]) -> (String, u8, String) {
     let mut o = check::Outcome::default();
     let res = check::verify(export, keys, &mut o);
+    let opt = |n: Option<u64>| n.map_or(J::Null, |n| J::Int(n as i64));
     let (line, code, result, failure) = match &res {
         Ok(()) => {
             let line = format!(
@@ -61,7 +62,6 @@ pub fn run(export: &[u8], keys: &[u8]) -> (String, u8, String) {
                 ("input", false) => ("BAD_INPUT", 2, format!("line={}", f.line.unwrap_or(0))),
                 (c, _) => ("FAIL", 1, format!("{c} seq={}", f.seq.unwrap_or(0))),
             };
-            let opt = |n: Option<u64>| n.map_or(J::Null, |n| J::Int(n as i64));
             let failure = J::Obj(vec![
                 ("check".into(), J::Str(f.check.into())),
                 ("seq".into(), opt(f.seq)),
@@ -72,7 +72,6 @@ pub fn run(export: &[u8], keys: &[u8]) -> (String, u8, String) {
             (format!("{result} {at} {}: {}", f.code, f.message), code, result, failure)
         }
     };
-    let opt = |n: Option<u64>| n.map_or(J::Null, |n| J::Int(n as i64));
     let report = J::Obj(vec![
         ("format".into(), J::Str("tg-verify-report".into())),
         ("v".into(), J::Int(1)),

@@ -1,0 +1,42 @@
+{
+  "checkpoint_body": "{\"head\":\"e48fc8284abf041bf2946d181aae02dcdfe2884bc5930382b4760f83268fcdfe\",\"key_count\":4,\"key_head\":\"6b8e47e6d4bec4ac2b75860075e19b4785a1dc40ae43966c022778cf7d684ba2\",\"prev\":\"dfe17251c11753996d2d276576bf586affd1412478b5ef7413d14d1739ba8331\",\"size\":4,\"tenant\":\"lab1\",\"time\":\"2026-12-14T16:00:01.000Z\",\"v\":1}",
+  "entries": [
+    {
+      "body_hash": "be4fdf6bfdd5a591990b5c1662a828fa654503bc5cf5a4d00f9876968a957b81",
+      "is_key": true,
+      "seq": 2
+    },
+    {
+      "body_hash": "456bcc4170557ed3f844bd85f73d34ef713e9b34b8af099a0ecd18ba02f11959",
+      "is_key": true,
+      "seq": 3
+    }
+  ],
+  "key_bodies": [
+    {
+      "body": "{\"approval\":{\"person_id\":\"s_ops1\",\"statement\":\"{\\\"case_id\\\":\\\"rc_w1\\\",\\\"check_ref\\\":\\\"ticket-rc_w1\\\",\\\"decision\\\":\\\"approve\\\",\\\"kind\\\":\\\"recovery_verify\\\",\\\"person_id\\\":\\\"s_ops1\\\",\\\"tenant\\\":\\\"lab1\\\",\\\"time\\\":\\\"2026-12-14T16:00:00.000Z\\\",\\\"v\\\":1}\",\"webauthn\":{\"authenticator_data\":\"FvT3hj9lqDXAvSCsUx1QAGNIePC3ym6YIhobD4_iu5UFAAAAAA\",\"client_data_json\":\"eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiYS1iWVVtZk9lTVNEMXVqTTd1MEpGeHIxTWJablEwdVBram5BR19BZk0xVSIsIm9yaWdpbiI6Imh0dHBzOi8vb3BlcmF0b3IuZXhhbXBsZS10Zy5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9\",\"credential_id\":\"vPXQli37bw1_NUR8VuSjrg\",\"signature\":\"MEQCIBafqcP2QjBiC4HTKeB0UjF8GcULQJCcl_TFcO_Z03svAiB3EaZkYFXUeGuXQee7bQ6n65Ep7ZJCiCXRohIga1DyEw\"}},\"case_id\":\"rc_w1\",\"check_ref\":\"ticket-rc_w1\",\"origin\":\"mandate:m1-7b2d\",\"person_id\":\"p_owner\",\"staff_id\":\"s_ops1\",\"tenant\":\"lab1\",\"time\":\"2026-12-14T16:00:00.000Z\",\"type\":\"recovery.verified\",\"v\":1}",
+      "seq": 2
+    },
+    {
+      "body": "{\"alg\":-7,\"binding\":\"{\\\"alg\\\":-7,\\\"case_id\\\":\\\"rc_w1\\\",\\\"credential_id\\\":\\\"oaRTyvT_nzYFkXEPZTUjdQ\\\",\\\"idp_iss\\\":\\\"https://login.example-idp.com/lab1\\\",\\\"idp_sub\\\":\\\"sub-p_owner\\\",\\\"kind\\\":\\\"passkey_recover\\\",\\\"person_id\\\":\\\"p_owner\\\",\\\"public_key_cose\\\":\\\"pQECAyYgASFYINEFCi-pm9azV230l8fh6Q4eNuu6R2O3-Lo2yGImP_s-IlggWdzV9qnBfwGOgLJG3FBBSPGBvdJq4Y34vOHfFpRpryc\\\",\\\"removed\\\":[\\\"1w8DATnzwi85Ucip88iukg\\\"],\\\"roles\\\":[\\\"admin\\\"],\\\"tenant\\\":\\\"lab1\\\",\\\"time\\\":\\\"2026-12-14T16:00:00.500Z\\\",\\\"v\\\":1}\",\"binding_sigs\":[{\"alg\":\"ECDSA-P256\",\"kid\":\"arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000001\",\"sig\":\"MEQCIGZoiLvze8MntlpWhYPNtXqG7EzB-ejPSbh8OJHvNdncAiAiu5UrXFIOEscustM5A1xbxfm-JrTO9WIqq_EQL__i1A\"}],\"case_id\":\"rc_w1\",\"credential_id\":\"oaRTyvT_nzYFkXEPZTUjdQ\",\"idp_proof_ref\":\"id_token:sha256:f5f013f96fcca691ded01c70b220f039bd6ddc9ff5429e604efe4dd54868f28f\",\"origin\":\"mandate:m1-7b2d\",\"person_id\":\"p_owner\",\"public_key_cose\":\"pQECAyYgASFYINEFCi-pm9azV230l8fh6Q4eNuu6R2O3-Lo2yGImP_s-IlggWdzV9qnBfwGOgLJG3FBBSPGBvdJq4Y34vOHfFpRpryc\",\"removed\":[\"1w8DATnzwi85Ucip88iukg\"],\"roles\":[\"admin\"],\"tenant\":\"lab1\",\"time\":\"2026-12-14T16:00:00.500Z\",\"type\":\"passkey.recover\",\"v\":1}",
+      "seq": 3
+    }
+  ],
+  "key_change_approvals": [],
+  "prev_checkpoint": {
+    "body_hash": "dfe17251c11753996d2d276576bf586affd1412478b5ef7413d14d1739ba8331",
+    "head": "abaaabab7fe3693f9ed86c96f1a54686d21739bafbcf0b3a0dea4298183fc83e",
+    "key_count": 2,
+    "key_head": "691ec44751820a029f87846b96e7d6b35610eb1ac66bfebd97c78e0e0be30bbe",
+    "size": 2
+  },
+  "sigs": [
+    {
+      "alg": "ECDSA-P256",
+      "kid": "arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000001",
+      "sig": "MEUCIQCiQJLvgiBr17jUyFbDBNCf0j6nyDG7vkd-t-y5hT3VpQIgXF4RsYNL4Dhc7wBonTdGWU9EviaGT_qKkBWA8kuTRpw"
+    }
+  ],
+  "tenant": "lab1",
+  "v": 1
+}

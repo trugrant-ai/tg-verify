@@ -1,0 +1,26 @@
+{
+  "checkpoint_body": "{\"head\":\"c4f2f726e998e34cef5f3e2bca7f7a7b52f11216ff8a124d2910a7473d6dc0d6\",\"key_count\":2,\"key_head\":\"107e244ea66cd1a6003bb4714b6f0e7df04bbd27af400eb33eb1d7e71cc44999\",\"prev\":\"066ebc9bda1bc2b8289e83db90195ae6a1331b14fd41876ac3c631664eb86d04\",\"size\":2,\"tenant\":\"lab1\",\"time\":\"2026-12-14T15:01:01.000Z\",\"v\":1}",
+  "entries": [
+    {
+      "body_hash": "d78ad1f45ba49bc983f9e078cedc0e5e4b2b4720f4ab97b9d12783ce04fbc165",
+      "is_key": true,
+      "seq": 1
+    }
+  ],
+  "key_bodies": [
+    {
+      "body": "{\"alg\":-7,\"case_id\":\"rc_s1\",\"credential_id\":\"oaRTyvT_nzYFkXEPZTUjdQ\",\"idp_proof_ref\":\"id_token:sha256:dec96403f9d23110a242d15530e62822cd2c50db0d644a4765625f2b8006e3a7\",\"origin\":\"mandate:m1-7b2d\",\"person_id\":\"p_dee\",\"public_key_cose\":\"pQECAyYgASFYINEFCi-pm9azV230l8fh6Q4eNuu6R2O3-Lo2yGImP_s-IlggWdzV9qnBfwGOgLJG3FBBSPGBvdJq4Y34vOHfFpRpryc\",\"replaces\":[\"1w8DATnzwi85Ucip88iukg\"],\"roles\":[\"admin\"],\"tenant\":\"lab1\",\"time\":\"2026-12-14T15:01:00.000Z\",\"type\":\"recovery.start\",\"v\":1,\"wait_s\":86400}",
+      "seq": 1
+    }
+  ],
+  "key_change_approvals": [],
+  "prev_checkpoint": {
+    "body_hash": "066ebc9bda1bc2b8289e83db90195ae6a1331b14fd41876ac3c631664eb86d04",
+    "head": "544363aae39b0e74855b179f16b6ada8123ba6a661eff70a0c43737b4b781ddd",
+    "key_count": 1,
+    "key_head": "6e3943e07a6c8d2b690a7542133a47d0659b026f4c4e1be8dc4a1051c64035d0",
+    "size": 1
+  },
+  "tenant": "lab1",
+  "v": 1
+}

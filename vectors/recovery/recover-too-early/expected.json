@@ -1,0 +1,9 @@
+{
+  "check": "V4",
+  "code": "recovery_too_early",
+  "exit": 1,
+  "line": null,
+  "result": "FAIL",
+  "seq": 5,
+  "stdout_prefix": "FAIL V4 seq=5 recovery_too_early"
+}

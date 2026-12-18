@@ -1,0 +1,9 @@
+{
+  "check": "V4",
+  "code": "removal_unapproved",
+  "exit": 1,
+  "line": null,
+  "result": "FAIL",
+  "seq": 6,
+  "stdout_prefix": "FAIL V4 seq=6 removal_unapproved"
+}

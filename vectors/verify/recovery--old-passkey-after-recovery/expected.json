@@ -1,0 +1,9 @@
+{
+  "check": "V4",
+  "code": "credential_removed",
+  "exit": 1,
+  "line": null,
+  "result": "FAIL",
+  "seq": 7,
+  "stdout_prefix": "FAIL V4 seq=7 credential_removed"
+}

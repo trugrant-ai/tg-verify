@@ -273,7 +273,8 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
     entry_hash(n) = SHA-256("TG-ENTRY-V1" || 0x00 || u64be(n) || entry_hash(n-1) || body_hash(n))
     entry_hash(-1) = 32 zero bytes. u64be = 8-byte big-endian. Hash inputs are raw bytes,
     not hex.
-6.2 Key chain, over key entries only (genesis, key.change, passkey.add, passkey.remove),
+6.2 Key chain, over key entries only (genesis, key.change, passkey.add, passkey.remove,
+  and from 1.17 recovery.start, recovery.verified, recovery.cancel, passkey.recover),
   j = 0, 1, 2 ... in seq order, entry at seq n:
     key_head(j) = SHA-256("TG-KEY-V1" || 0x00 || u64be(n) || key_head(j-1) || body_hash(n))
     key_head(-1) = 32 zero bytes. key_count = number of key entries so far.
@@ -398,7 +399,9 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
   V3: bad_cosignature, below_threshold
   V4: unknown_credential, credential_removed, challenge_mismatch, wrong_type,
       wrong_origin, wrong_rp, flags_missing, bad_signature, wrong_owner,
-      binding_missing, bad_binding, binding_mismatch
+      binding_missing, bad_binding, binding_mismatch, removal_unapproved,
+      recovery_bad_case, recovery_too_early, recovery_not_witnessed, unknown_staff,
+      bad_staff_approval (1.17)
   input: not_jsonl, missing_header, bad_order, unknown_rec, unknown_alg,
       unsupported_version, bad_encoding, hash_rec_not_supported, entry_too_large (1.7)
 11.7 Vectors (vectors/verify/): every export vector in 10.4 and every chain, checkpoint and
@@ -452,7 +455,7 @@ The same text as trugrant/docs/vector-rules.md, sections 1 to 7 and 9.
    - Checkpoint problems (V1 head, key head and size; V2; V3): `size - 1` of the failing
      checkpoint, which is the last entry it covers.
    - V2 `key_mismatch`: the seq of the key entry that added the key.
-   - V4: the seq of the passkey.add or approval entry.
+   - V4: the seq of the passkey.add, approval, passkey.remove or recovery entry.
 3. BAD_INPUT reports `line` (1-based) and no `seq`. A problem with the public-keys file reports
    `line: null`.
 
@@ -536,6 +539,7 @@ Layout (`bad_order`):
 ## V-6. V4
 
 V4 walks the prelude's key entries and the range's `approval` entries in seq order.
+A `passkey.recover` counts as a passkey.add of its credential (contract 20.45 j).
 
 **passkey.add** (contract 4.6), checked in this order:
 - No `binding` gives `binding_missing`.
@@ -564,6 +568,33 @@ failure): `V4 seq=S: UV=u BE=b BS=s`, S the approval's seq and u, b, s the 0 or 
 authenticator data's UV (0x04), BE (0x08) and BS (0x10) flags. BE=1 means a synced
 passkey, which a device-bound approver set refuses.
 
+**passkey.remove** (contract 20.45 g): `approved_by` missing, empty or not all strings gives
+`removal_unapproved`. Entry refs cannot be resolved from an export, so V4 checks only that
+approvals are named; the signer counts them.
+
+**Recovery entries** (contract 20.45, vectors 1.17), in the same walk:
+- `recovery.start`: a missing field, a `person_id` other than genesis `first_admin`, a case
+  already open, or `wait_s` below 86400 gives `recovery_bad_case`.
+- `recovery.verified`: no open, unverified case with this `case_id` gives
+  `recovery_bad_case`. Its `approval` is then checked against the public-keys file's
+  `staff_keys`: no entry with this `staff_id` and credential gives `unknown_staff`; a
+  statement that is not v 1, kind `recovery_verify`, decision `approve` with this tenant,
+  `case_id`, `check_ref` and `person_id` = `staff_id`, or an assertion that fails 4.3 a to
+  c under the staff key's own `rp_id` and `origins`, gives `bad_staff_approval`.
+- `recovery.cancel`: no open case, a reason other than admin, owner or expired, reason
+  admin with no `approved_by`, or owner/expired with a non-empty one, gives
+  `recovery_bad_case`. The case closes.
+- `passkey.recover`, in this order: no open case, an unverified case, or a field that
+  differs from the start (`removed` against `replaces`) gives `recovery_bad_case`; its
+  `time` before the `recovery.verified` entry's `time` + `wait_s` gives
+  `recovery_too_early`; the checkpoint covering it with Witness threshold 0 in force gives
+  `recovery_not_witnessed`; then its binding as passkey.add, with kind `passkey_recover`
+  and `case_id`, `removed` compared too. It then registers its credential and removes the
+  ones in `removed`; an approval by a removed one gives `credential_removed`.
+- Each completed recovery adds a note, after any V3 note:
+  `Recoveries: person=<p> case=<c> started=<start time> verified_by=<staff_id>
+  completed=<passkey.recover time>` (one line).
+
 ## V-7. Results and expected.json
 
 - stdout for PASS is `PASS tenant=<t> entries=<from>..<to> checkpoints=<n> approvals=<n>`,
@@ -577,7 +608,8 @@ passkey, which a device-bound approver set refuses.
 - Test key names in use are customer-1, customer-2, witness-1, witness-2, admin-1 (first
   admin, p_owner), admin-2 (p_dee), approver-1 (p_ana) and approver-2 (p_cy, ES256).
   approver-ed-1 (p_ben) is the Ed25519 passkey (contract 20.4). stranger-1 is an
-  unregistered key.
+  unregistered key. admin-1-recovered is p_owner's passkey after a recovery and staff-1 is
+  the staff key s_ops1 (rp_id operator.example-tg.com), both from 1.17.
 - `credential_id` = the first 16 bytes of SHA-256("tg-test-cred:" ‖ key name) (20.4).
 - client_data_json is `{"type":…,"challenge":…,"origin":…,"crossOrigin":false}` in that order.
   authenticator_data is the rp_id hash, flags 0x05 and sign count 0.

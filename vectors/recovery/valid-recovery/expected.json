@@ -1,0 +1,15 @@
+{
+  "approvals_checked": 1,
+  "check": null,
+  "checkpoints_checked": 2,
+  "code": null,
+  "entries_checked": 7,
+  "exit": 0,
+  "line": null,
+  "notes": [
+    "Recoveries: person=p_owner case=rc_1 started=2026-12-14T15:01:00.000Z verified_by=s_ops1 completed=2026-12-15T16:00:00.000Z"
+  ],
+  "result": "PASS",
+  "seq": null,
+  "stdout": "PASS tenant=lab1 entries=0..6 checkpoints=2 approvals=1"
+}

@@ -1,0 +1,26 @@
+{
+  "checkpoint_body": "{\"head\":\"c8bfbbfcc21062fa9c3fb155379577a693d2f59b790a063b22157bc6cd7b640f\",\"key_count\":3,\"key_head\":\"5f7f69c4cc7f0eec395746f8128319b6c4b02b6a5ff55eee2fdbddba3946184e\",\"prev\":\"12a7afdac9dd0b9587dc5bd3e0d5bc7c57a114b69af267a3131e86a9d9fa74a7\",\"size\":3,\"tenant\":\"lab1\",\"time\":\"2026-12-14T16:00:01.000Z\",\"v\":1}",
+  "entries": [
+    {
+      "body_hash": "ebc208524dd4653c03d4d3b8accae67c782b0325a4be2d9baf74050cb79a636d",
+      "is_key": true,
+      "seq": 2
+    }
+  ],
+  "key_bodies": [
+    {
+      "body": "{\"approval\":{\"person_id\":\"s_ops1\",\"statement\":\"{\\\"case_id\\\":\\\"rc_s1\\\",\\\"check_ref\\\":\\\"ticket-rc_s1\\\",\\\"decision\\\":\\\"approve\\\",\\\"kind\\\":\\\"recovery_verify\\\",\\\"person_id\\\":\\\"s_ops1\\\",\\\"tenant\\\":\\\"lab1\\\",\\\"time\\\":\\\"2026-12-14T16:00:00.000Z\\\",\\\"v\\\":1}\",\"webauthn\":{\"authenticator_data\":\"FvT3hj9lqDXAvSCsUx1QAGNIePC3ym6YIhobD4_iu5UFAAAAAA\",\"client_data_json\":\"eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiMHZnWlJXaGdZUUxHMFlEZG1uZXA1cDd5OFdSMFB1dkhocW5VN01TUTZZUSIsIm9yaWdpbiI6Imh0dHBzOi8vb3BlcmF0b3IuZXhhbXBsZS10Zy5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9\",\"credential_id\":\"vPXQli37bw1_NUR8VuSjrg\",\"signature\":\"MEQCIFedb7SJUZ8wDUm3Iuf4ojUvRRkGqzwROIiWBHYp0iA0AiAPxxyitI_u6_sYU9mxCdeqFiePIFyvnm14uxi7XdCviA\"}},\"case_id\":\"rc_s1\",\"check_ref\":\"ticket-rc_s1\",\"origin\":\"mandate:m1-7b2d\",\"person_id\":\"p_owner\",\"staff_id\":\"s_ops1\",\"tenant\":\"lab1\",\"time\":\"2026-12-14T16:00:00.000Z\",\"type\":\"recovery.verified\",\"v\":1}",
+      "seq": 2
+    }
+  ],
+  "key_change_approvals": [],
+  "prev_checkpoint": {
+    "body_hash": "12a7afdac9dd0b9587dc5bd3e0d5bc7c57a114b69af267a3131e86a9d9fa74a7",
+    "head": "5de4a9e62b0f2b2e8bdbda688669602a6682da1f5fcd452f30f2b8cfcc1b1e72",
+    "key_count": 2,
+    "key_head": "be411e645565c1cffbc1fa1bc3abb3a489ec241fb32657ebc26e333c319d6bc1",
+    "size": 2
+  },
+  "tenant": "lab1",
+  "v": 1
+}

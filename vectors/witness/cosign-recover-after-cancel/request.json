@@ -1,0 +1,42 @@
+{
+  "checkpoint_body": "{\"head\":\"7042b8b47837bcf2591e1cd71d65e1c65381227cd86e7381ccf6564ca32a0932\",\"key_count\":5,\"key_head\":\"376db84054f0117f35c0faeafd2e75f7b96a84a31e9c8a25bcb6f7078e570be7\",\"prev\":\"c59a67084f786c51bf1d093f52cda697f924e57d4d468cd70e13369d434247c6\",\"size\":5,\"tenant\":\"lab1\",\"time\":\"2026-12-15T16:01:40.000Z\",\"v\":1}",
+  "entries": [
+    {
+      "body_hash": "43d15edd860c85f7706cc64bcf17629e0225714fbaa16b32c4d70e61701bd99c",
+      "is_key": true,
+      "seq": 3
+    },
+    {
+      "body_hash": "11c467eb14007068bc7c315560a80bce7f7a9590413fd739177fbcbfb0f651dc",
+      "is_key": true,
+      "seq": 4
+    }
+  ],
+  "key_bodies": [
+    {
+      "body": "{\"approved_by\":[],\"case_id\":\"rc_w1\",\"origin\":\"mandate:m1-7b2d\",\"person_id\":\"p_owner\",\"reason\":\"owner\",\"tenant\":\"lab1\",\"time\":\"2026-12-14T16:00:50.000Z\",\"type\":\"recovery.cancel\",\"v\":1}",
+      "seq": 3
+    },
+    {
+      "body": "{\"alg\":-7,\"binding\":\"{\\\"alg\\\":-7,\\\"case_id\\\":\\\"rc_w1\\\",\\\"credential_id\\\":\\\"oaRTyvT_nzYFkXEPZTUjdQ\\\",\\\"idp_iss\\\":\\\"https://login.example-idp.com/lab1\\\",\\\"idp_sub\\\":\\\"sub-p_owner\\\",\\\"kind\\\":\\\"passkey_recover\\\",\\\"person_id\\\":\\\"p_owner\\\",\\\"public_key_cose\\\":\\\"pQECAyYgASFYINEFCi-pm9azV230l8fh6Q4eNuu6R2O3-Lo2yGImP_s-IlggWdzV9qnBfwGOgLJG3FBBSPGBvdJq4Y34vOHfFpRpryc\\\",\\\"removed\\\":[\\\"1w8DATnzwi85Ucip88iukg\\\"],\\\"roles\\\":[\\\"admin\\\"],\\\"tenant\\\":\\\"lab1\\\",\\\"time\\\":\\\"2026-12-15T16:01:40.000Z\\\",\\\"v\\\":1}\",\"binding_sigs\":[{\"alg\":\"ECDSA-P256\",\"kid\":\"arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000001\",\"sig\":\"MEQCIE_u1l1IjC_ELtw3_9xxBoDOPbMyOM1I_rIgBVg5VvIaAiA3xjmqZL0H46GJMryG3119JGM4d8Mv5idrVqWtdUWGkA\"}],\"case_id\":\"rc_w1\",\"credential_id\":\"oaRTyvT_nzYFkXEPZTUjdQ\",\"idp_proof_ref\":\"id_token:sha256:f5f013f96fcca691ded01c70b220f039bd6ddc9ff5429e604efe4dd54868f28f\",\"origin\":\"mandate:m1-7b2d\",\"person_id\":\"p_owner\",\"public_key_cose\":\"pQECAyYgASFYINEFCi-pm9azV230l8fh6Q4eNuu6R2O3-Lo2yGImP_s-IlggWdzV9qnBfwGOgLJG3FBBSPGBvdJq4Y34vOHfFpRpryc\",\"removed\":[\"1w8DATnzwi85Ucip88iukg\"],\"roles\":[\"admin\"],\"tenant\":\"lab1\",\"time\":\"2026-12-15T16:01:40.000Z\",\"type\":\"passkey.recover\",\"v\":1}",
+      "seq": 4
+    }
+  ],
+  "key_change_approvals": [],
+  "prev_checkpoint": {
+    "body_hash": "c59a67084f786c51bf1d093f52cda697f924e57d4d468cd70e13369d434247c6",
+    "head": "703659ec00e4bba6cb2d1fd89f44686ceef9cdb7735d634bba688ceb78f31b5d",
+    "key_count": 3,
+    "key_head": "25b958348979048102829f95df64065679cb33ae8887e47dc343ea696e829c0b",
+    "size": 3
+  },
+  "sigs": [
+    {
+      "alg": "ECDSA-P256",
+      "kid": "arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000001",
+      "sig": "MEUCIBkCioDK3e8C91ljQOvY2EEjjgwTuHLY8sWoK9oquAe7AiEA0YX4wNLPZXQHhbiYqiXFWZjOo0VsZ7h14gO1NsIxLBo"
+    }
+  ],
+  "tenant": "lab1",
+  "v": 1
+}

@@ -9,9 +9,9 @@ fn field<'a>(json: &'a str, key: &str) -> Option<&'a str> {
     json.lines().find_map(|l| l.strip_prefix(&pat)).map(|v| v.trim_end_matches(','))
 }
 
-/// Every "V3 not applicable..." string in a JSON text, in order.
+/// Every "V3 not applicable..." and "Recoveries: ..." string in a JSON text, in order.
 fn v3_notes(json: &str) -> Vec<&str> {
-    json.split('"').filter(|t| t.starts_with("V3 not applicable")).collect()
+    json.split('"').filter(|t| t.starts_with("V3 not applicable") || t.starts_with("Recoveries: ")).collect()
 }
 
 #[test]
@@ -73,7 +73,8 @@ fn every_verify_vector() {
             }
         }
         // expected.json pins notes for PASS only; the V3 note must match word for word
-        // (contract 20.23: with or without "before checkpoint N").
+        // (contract 20.23: with or without "before checkpoint N"), and so must each
+        // recovery note (20.45 j).
         if field(&exp, "notes").is_some() && v3_notes(&exp) != v3_notes(&rep) {
             why.push(format!("notes: got {:?}, want {:?}", v3_notes(&rep), v3_notes(&exp)));
         }
