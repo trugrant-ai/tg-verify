@@ -1,0 +1,31 @@
+{
+  "fail_closed_*": "TruGrant could not check this call, so nothing was sent",
+  "messages": {
+    "account_halted": "the account is halted",
+    "agent_bad_source": "this agent may not call from where this call came from",
+    "agent_suspended": "this agent is suspended",
+    "autonomy_ceiling": "the agent's autonomy does not allow this call",
+    "bad_credential": "the credential for this call is not valid",
+    "credential_expired": "the credential for this call has expired",
+    "credential_replayed": "the credential for this call was used already",
+    "data_flow_new_destination": "this call sends to a new destination after a sensitive read and needs an approval",
+    "egress_denied": "the agent may not reach this server",
+    "gate_restart": "the Gate restarted while the call waited; call again with the hold id",
+    "hold_denied": "the approvers denied this call",
+    "hold_expired": "nobody approved this call in time",
+    "hold_unavailable": "this call needs an approval, which is not available yet",
+    "hold_used": "this approval was used already; call again for a new one",
+    "limit_deny_rate": "too many calls of this agent were denied; this session needs an approval",
+    "limit_rate": "a rate limit for this agent is reached",
+    "limit_session": "a limit for this session is reached",
+    "limit_volume": "a volume limit for this agent is reached",
+    "no_rule_allows": "no rule allows this call",
+    "owner_lapsed": "the agent's owner is no longer active",
+    "rate_limited": "too many failed attempts; try again later",
+    "rule_denied": "a rule denies this call",
+    "session_ended": "this session was ended; open a new one",
+    "spend_cap": "a spending cap for this agent is reached",
+    "unknown_agent": "this agent is not registered"
+  },
+  "other": "the call was denied and nothing was sent"
+}

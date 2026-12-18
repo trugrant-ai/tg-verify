@@ -1,0 +1,32 @@
+{
+  "bodies": {
+    "account_halted": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the account is halted\",\"reason\":\"account_halted\",\"tg_outcome\":\"deny\"}",
+    "agent_bad_source": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this agent may not call from where this call came from\",\"reason\":\"agent_bad_source\",\"tg_outcome\":\"deny\"}",
+    "agent_suspended": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this agent is suspended\",\"reason\":\"agent_suspended\",\"tg_outcome\":\"deny\"}",
+    "autonomy_ceiling": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the agent's autonomy does not allow this call\",\"reason\":\"autonomy_ceiling\",\"tg_outcome\":\"deny\"}",
+    "bad_credential": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the credential for this call is not valid\",\"reason\":\"bad_credential\",\"tg_outcome\":\"deny\"}",
+    "credential_expired": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the credential for this call has expired\",\"reason\":\"credential_expired\",\"tg_outcome\":\"deny\"}",
+    "credential_replayed": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the credential for this call was used already\",\"reason\":\"credential_replayed\",\"tg_outcome\":\"deny\"}",
+    "data_flow_new_destination": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this call sends to a new destination after a sensitive read and needs an approval\",\"reason\":\"data_flow_new_destination\",\"tg_outcome\":\"deny\"}",
+    "egress_denied": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the agent may not reach this server\",\"reason\":\"egress_denied\",\"tg_outcome\":\"deny\"}",
+    "fail_closed_counters": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"TruGrant could not check this call, so nothing was sent\",\"reason\":\"fail_closed_counters\",\"tg_outcome\":\"deny\"}",
+    "fail_closed_record": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"TruGrant could not check this call, so nothing was sent\",\"reason\":\"fail_closed_record\",\"tg_outcome\":\"deny\"}",
+    "gate_restart": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the Gate restarted while the call waited; call again with the hold id\",\"reason\":\"gate_restart\",\"tg_outcome\":\"deny\"}",
+    "hold_denied": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the approvers denied this call\",\"reason\":\"hold_denied\",\"tg_outcome\":\"deny\"}",
+    "hold_expired": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"nobody approved this call in time\",\"reason\":\"hold_expired\",\"tg_outcome\":\"deny\"}",
+    "hold_unavailable": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this call needs an approval, which is not available yet\",\"reason\":\"hold_unavailable\",\"tg_outcome\":\"deny\"}",
+    "hold_used": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this approval was used already; call again for a new one\",\"reason\":\"hold_used\",\"tg_outcome\":\"deny\"}",
+    "limit_deny_rate": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"too many calls of this agent were denied; this session needs an approval\",\"reason\":\"limit_deny_rate\",\"tg_outcome\":\"deny\"}",
+    "limit_rate": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"a rate limit for this agent is reached\",\"reason\":\"limit_rate\",\"tg_outcome\":\"deny\"}",
+    "limit_session": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"a limit for this session is reached\",\"reason\":\"limit_session\",\"tg_outcome\":\"deny\"}",
+    "limit_volume": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"a volume limit for this agent is reached\",\"reason\":\"limit_volume\",\"tg_outcome\":\"deny\"}",
+    "no_rule_allows": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"no rule allows this call\",\"reason\":\"no_rule_allows\",\"tg_outcome\":\"deny\"}",
+    "owner_lapsed": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the agent's owner is no longer active\",\"reason\":\"owner_lapsed\",\"tg_outcome\":\"deny\"}",
+    "rate_limited": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"too many failed attempts; try again later\",\"reason\":\"rate_limited\",\"tg_outcome\":\"deny\"}",
+    "rule_denied": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"a rule denies this call\",\"reason\":\"rule_denied\",\"tg_outcome\":\"deny\"}",
+    "session_ended": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this session was ended; open a new one\",\"reason\":\"session_ended\",\"tg_outcome\":\"deny\"}",
+    "spend_cap": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"a spending cap for this agent is reached\",\"reason\":\"spend_cap\",\"tg_outcome\":\"deny\"}",
+    "unknown_agent": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this agent is not registered\",\"reason\":\"unknown_agent\",\"tg_outcome\":\"deny\"}"
+  },
+  "entry": "gate:g1-4c9e/7"
+}
