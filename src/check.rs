@@ -5,7 +5,18 @@ use crate::json::{is_jcs, parse, J};
 use std::collections::{BTreeMap, BTreeSet};
 
 pub const MAX_BODY: usize = 204_800;
-const KEY_TYPES: [&str; 4] = ["genesis", "key.change", "passkey.add", "passkey.remove"];
+const KEY_TYPES: [&str; 8] = [
+    "genesis",
+    "key.change",
+    "passkey.add",
+    "passkey.remove",
+    "recovery.start",
+    "recovery.verified",
+    "recovery.cancel",
+    "passkey.recover",
+];
+/// FORMAT.md 20.45: the shortest recovery wait, in seconds.
+const MIN_WAIT_S: i64 = 86_400;
 const ALG: &str = "ECDSA-P256";
 
 #[derive(Debug)]
@@ -633,7 +644,111 @@ struct Cred {
     removed: bool,
 }
 
-fn v4(ex: &Export, out: &mut Outcome) -> R<()> {
+/// Milliseconds since 1970 of a FORMAT.md 3.3 time (already checked by is_time).
+fn time_ms(t: &str) -> i64 {
+    let n = |r: std::ops::Range<usize>| t.get(r).and_then(|x| x.parse::<i64>().ok()).unwrap_or(0);
+    let (y, m, d) = (n(0..4), n(5..7), n(8..10));
+    let y2 = if m <= 2 { y - 1 } else { y };
+    let era = y2.div_euclid(400);
+    let yoe = y2 - era * 400;
+    let mp = (m + 9) % 12;
+    let doy = (153 * mp + 2) / 5 + d - 1;
+    let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+    let days = era * 146_097 + doe - 719_468;
+    ((days * 24 + n(11..13)) * 60 + n(14..16)) * 60_000 + n(17..19) * 1000 + n(20..23)
+}
+
+/// An open recovery case (20.45 c).
+struct Case<'a> {
+    start: &'a J,
+    verified: Option<(i64, String)>,
+}
+
+/// The Witness threshold in force for the checkpoint that covers seq (None: not covered).
+fn threshold_covering(ex: &Export, seq: u64) -> Option<i64> {
+    checked(ex)
+        .into_iter()
+        .find(|(c, _)| c.size > seq)
+        .map(|(_, p)| keys_at(&ex.prelude, p.map_or(1, |p| p.size)).threshold)
+}
+
+fn strings(v: Option<&J>) -> Option<Vec<&str>> {
+    v.and_then(|x| if let J::Arr(a) = x { Some(a) } else { None })
+        .and_then(|a| a.iter().map(|x| if let J::Str(s) = x { Some(s.as_str()) } else { None }).collect())
+}
+
+/// 20.45 d, h: the staff approval on a recovery.verified, against the public-keys file.
+fn staff_approval(v: &J, s: u64, staff: &[J]) -> R<()> {
+    let staff_id = v.str("staff_id").unwrap_or("");
+    let a = v.get("approval").unwrap_or(&J::Null);
+    let cred = a.get("webauthn").and_then(|w| w.str("credential_id")).unwrap_or("");
+    let Some(k) =
+        staff.iter().find(|k| k.str("staff_id") == Some(staff_id) && k.str("credential_id") == Some(cred))
+    else {
+        return Err(fail("V4", s, "unknown_staff", format!("no staff key {staff_id}/{cred}")));
+    };
+    let st = parse(a.str("statement").unwrap_or("")).unwrap_or(J::Null);
+    let names = st.int("v") == Some(1)
+        && st.str("kind") == Some("recovery_verify")
+        && st.str("decision") == Some("approve")
+        && st.get("tenant").is_some()
+        && st.get("tenant") == v.get("tenant")
+        && st.str("person_id") == Some(staff_id)
+        && st.str("case_id").is_some()
+        && st.get("case_id") == v.get("case_id")
+        && st.str("check_ref").is_some_and(|c| !c.is_empty())
+        && st.get("check_ref") == v.get("check_ref");
+    if !names {
+        return Err(fail("V4", s, "bad_staff_approval", "statement does not name this case"));
+    }
+    let mut creds = BTreeMap::new();
+    register(
+        &mut creds,
+        &J::Obj(vec![
+            ("credential_id".into(), J::Str(cred.into())),
+            ("person_id".into(), J::Str(staff_id.into())),
+            ("public_key_cose".into(), k.get("public_key_cose").cloned().unwrap_or(J::Null)),
+            ("alg".into(), k.get("alg").cloned().unwrap_or(J::Null)),
+        ]),
+    );
+    let origins: Vec<&J> = k.arr("origins").unwrap_or(&[]).iter().collect();
+    approval(a, s, k.str("rp_id").unwrap_or(""), &origins, &creds)
+        .map_err(|e| fail("V4", s, "bad_staff_approval", format!("staff assertion: {}", e.message)))
+}
+
+/// 20.45 j: passkey.recover against its case, before its binding is checked.
+fn recover_case(ex: &Export, v: &J, s: u64, cases: &BTreeMap<String, Case>) -> R<()> {
+    let bad_case = |m: &str| Err(fail("V4", s, "recovery_bad_case", m.to_string()));
+    let Some(c) = v.str("case_id").and_then(|id| cases.get(id)) else {
+        return bad_case("passkey.recover names no open case");
+    };
+    let Some((vt, _)) = &c.verified else {
+        return bad_case("the case was never verified");
+    };
+    let st = c.start;
+    let same = ["person_id", "roles", "credential_id", "public_key_cose", "alg", "idp_proof_ref"]
+        .iter()
+        .all(|f| v.get(f) == st.get(f))
+        && v.get("removed").is_some()
+        && v.get("removed") == st.get("replaces");
+    if !same {
+        return bad_case("passkey.recover differs from its recovery.start");
+    }
+    if time_ms(v.str("time").unwrap_or("")) < vt + st.int("wait_s").unwrap_or(0) * 1000 {
+        return Err(fail("V4", s, "recovery_too_early", "before the wait from recovery.verified ended"));
+    }
+    if threshold_covering(ex, s).is_some_and(|t| t <= 0) {
+        return Err(fail(
+            "V4",
+            s,
+            "recovery_not_witnessed",
+            "no Witness in force for the covering checkpoint",
+        ));
+    }
+    Ok(())
+}
+
+fn v4(ex: &Export, pk: &J, out: &mut Outcome) -> R<()> {
     let genesis = ex.prelude.first().filter(|g| g.v.str("type") == Some("genesis"));
     let wa = genesis.and_then(|g| g.v.get("webauthn"));
     let rp_id = wa.and_then(|w| w.str("rp_id")).unwrap_or("");
@@ -648,6 +763,9 @@ fn v4(ex: &Export, out: &mut Outcome) -> R<()> {
     }
     walk.sort_by_key(|b| b.seq);
     let mut creds: BTreeMap<String, Cred> = BTreeMap::new();
+    let owner = genesis.and_then(|g| g.v.get("first_admin")).and_then(|a| a.str("person_id")).unwrap_or("");
+    let staff = pk.arr("staff_keys").unwrap_or(&[]);
+    let mut cases: BTreeMap<String, Case> = BTreeMap::new();
     for b in walk {
         let v = &b.v;
         let s = b.seq;
@@ -662,9 +780,81 @@ fn v4(ex: &Export, out: &mut Outcome) -> R<()> {
                 register(&mut creds, v);
             }
             "passkey.remove" => {
+                // 20.45 g: the admins' approvals are named (the count is the signer's check).
+                if !strings(v.get("approved_by")).is_some_and(|r| !r.is_empty()) {
+                    return Err(fail("V4", s, "removal_unapproved", "passkey.remove names no approvals"));
+                }
                 if let Some(c) = v.str("credential_id").and_then(|id| creds.get_mut(id)) {
                     c.removed = true;
                 }
+            }
+            "recovery.start" => {
+                let id = v.str("case_id").unwrap_or("");
+                let fields = !id.is_empty()
+                    && v.str("person_id").is_some()
+                    && v.arr("roles").is_some()
+                    && v.str("credential_id").is_some()
+                    && v.str("public_key_cose").is_some()
+                    && v.int("alg").is_some()
+                    && v.arr("replaces").is_some()
+                    && v.str("idp_proof_ref").is_some();
+                if !fields
+                    || v.str("person_id") != Some(owner)
+                    || !cases.is_empty()
+                    || v.int("wait_s").is_none_or(|w| w < MIN_WAIT_S)
+                {
+                    return Err(fail(
+                        "V4",
+                        s,
+                        "recovery_bad_case",
+                        "recovery.start: fields, owner, an open case or the wait",
+                    ));
+                }
+                cases.insert(id.to_string(), Case { start: v, verified: None });
+            }
+            "recovery.verified" => {
+                let id = v.str("case_id").unwrap_or("");
+                let Some(c) = cases.get_mut(id).filter(|c| c.verified.is_none()) else {
+                    return Err(fail(
+                        "V4",
+                        s,
+                        "recovery_bad_case",
+                        "recovery.verified names no open, unverified case",
+                    ));
+                };
+                staff_approval(v, s, staff)?;
+                c.verified =
+                    Some((time_ms(v.str("time").unwrap_or("")), v.str("staff_id").unwrap_or("").to_string()));
+            }
+            "recovery.cancel" => {
+                let refs = strings(v.get("approved_by"));
+                let ok = match v.str("reason") {
+                    Some("admin") => refs.is_some_and(|r| !r.is_empty()),
+                    Some("owner" | "expired") => refs.is_some_and(|r| r.is_empty()),
+                    _ => false,
+                };
+                if !ok || v.str("case_id").and_then(|id| cases.remove(id)).is_none() {
+                    return Err(fail("V4", s, "recovery_bad_case", "recovery.cancel: case or reason"));
+                }
+            }
+            "passkey.recover" => {
+                recover_case(ex, v, s, &cases)?;
+                binding(ex, b)?;
+                for r in strings(v.get("removed")).unwrap_or_default() {
+                    if let Some(c) = creds.get_mut(r) {
+                        c.removed = true;
+                    }
+                }
+                register(&mut creds, v);
+                let id = v.str("case_id").unwrap_or("");
+                let c = cases.remove(id).expect("checked above");
+                out.notes.push(format!(
+                    "Recoveries: person={} case={id} started={} verified_by={} completed={}",
+                    c.start.str("person_id").unwrap_or(""),
+                    c.start.str("time").unwrap_or(""),
+                    c.verified.map(|x| x.1).unwrap_or_default(),
+                    v.str("time").unwrap_or("")
+                ));
             }
             "approval" => {
                 let f = approval(v, s, rp_id, &origins, &creds)?;
@@ -703,11 +893,15 @@ fn binding(ex: &Export, b: &Body) -> R<()> {
         None | Some(J::Null) => return Err(fail("V4", s, "binding_missing", "passkey.add has no binding")),
         Some(_) => return Err(fail("V4", s, "bad_binding", "binding is not a string")),
     };
+    // 20.45 e: a passkey.recover carries kind passkey_recover and two more fields.
+    let recover = b.v.str("type") == Some("passkey.recover");
+    let kind = if recover { "passkey_recover" } else { "passkey_binding" };
     let bv = match parse(text) {
-        Ok(v) if is_jcs(text) && v.str("kind") == Some("passkey_binding") => v,
-        _ => return Err(fail("V4", s, "bad_binding", "binding is not JCS of kind passkey_binding")),
+        Ok(v) if is_jcs(text) && v.str("kind") == Some(kind) => v,
+        _ => return Err(fail("V4", s, "bad_binding", format!("binding is not JCS of kind {kind}"))),
     };
-    for f in ["tenant", "person_id", "roles", "credential_id", "public_key_cose", "alg"] {
+    let extra: &[&str] = if recover { &["case_id", "removed"] } else { &[] };
+    for f in ["tenant", "person_id", "roles", "credential_id", "public_key_cose", "alg"].iter().chain(extra) {
         if bv.get(f).is_none() || bv.get(f) != b.v.get(f) {
             return Err(fail("V4", s, "binding_mismatch", format!("binding {f} differs from the entry")));
         }
@@ -811,5 +1005,5 @@ pub fn verify(export: &[u8], keys: &[u8], out: &mut Outcome) -> R<()> {
     v1(&ex, out)?;
     v2(&ex, &pk, out)?;
     v3(&ex, out)?;
-    v4(&ex, out)
+    v4(&ex, &pk, out)
 }

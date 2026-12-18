@@ -1,0 +1,14 @@
+{
+  "response": {
+    "binding": "{\"alg\":-7,\"case_id\":\"rc_s1\",\"credential_id\":\"oaRTyvT_nzYFkXEPZTUjdQ\",\"idp_iss\":\"https://login.example-idp.com/lab1\",\"idp_sub\":\"sub-p_owner\",\"kind\":\"passkey_recover\",\"person_id\":\"p_owner\",\"public_key_cose\":\"pQECAyYgASFYINEFCi-pm9azV230l8fh6Q4eNuu6R2O3-Lo2yGImP_s-IlggWdzV9qnBfwGOgLJG3FBBSPGBvdJq4Y34vOHfFpRpryc\",\"removed\":[\"1w8DATnzwi85Ucip88iukg\"],\"roles\":[\"admin\"],\"tenant\":\"lab1\",\"time\":\"2026-12-15T16:00:01.000Z\",\"v\":1}",
+    "sigs": [
+      {
+        "alg": "ECDSA-P256",
+        "kid": "arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000001",
+        "sig": "MEQCIFLhCkV17rE0DV1gNccOZd5RtMG32_xrVS7cRC-eIQJIAiB-GSIdcQW493PlUkMZmilDEzsjQyf80j5PqKwddAE3AA"
+      }
+    ],
+    "v": 1
+  },
+  "status": 200
+}

@@ -1,0 +1,10 @@
+{
+  "case_id": "rc_s1",
+  "idp_id_token": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImlkcC0xIiwidHlwIjoiSldUIn0.eyJhdWQiOiJjaWQtbGFiMSIsImV4cCI6MTc5NzI2MDY5OSwiaWF0IjoxNzk3MjYwMzk5LCJpc3MiOiJodHRwczovL2xvZ2luLmV4YW1wbGUtaWRwLmNvbS9sYWIxIiwibm9uY2UiOiJOTV9lNXBJUTJXVzNPNUN6TWR2VGI5emgwdjR3MXBtbVFPX2JBR0F4cGZFIiwic3ViIjoic3ViLXBfb3duZXIifQ.FJ4YFhdtaB51mAcSoKg5XuY5_VZuID8zcPdg6KCaneSadQG9XRLCr_pIEbNTo4zRN4x6D5TQFpcPCCwo-nj94Q",
+  "registration": {
+    "attestation_object": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YViU1VD-x4vJyq4p25SvArrKBLKsnbs8gG_5Hxr9JkFc1ztFAAAAAAAAAAAAAAAAAAAAAAAAAAAAEKGkU8r0_582BZFxD2U1I3WlAQIDJiABIVgg0QUKL6mb1rNXbfSXx-HpDh4267pHY7f4ujbIYiY_-z4iWCBZ3NX2qcF_AY6AskbcUEFI8YG90mrhjfi84d8WlGmvJw",
+    "client_data_json": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiYjI1bExYUnBiV1VnWTJoaGJHeGxibWRsSUdaeWIyMGdUV0Z1WkdGMFpRIiwib3JpZ2luIjoiaHR0cHM6Ly9hcHAuZXhhbXBsZS10Zy5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9"
+  },
+  "tenant": "lab1",
+  "v": 1
+}

@@ -4,6 +4,6 @@
   "exit": 1,
   "line": null,
   "result": "FAIL",
-  "seq": 10,
-  "stdout_prefix": "FAIL V4 seq=10 credential_removed"
+  "seq": 12,
+  "stdout_prefix": "FAIL V4 seq=12 credential_removed"
 }

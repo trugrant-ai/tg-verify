@@ -1,0 +1,85 @@
+{
+  "response": {
+    "sigs": [
+      {
+        "alg": "ECDSA-P256",
+        "kid": "arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000001",
+        "sig": "MEQCIGWEmm8hXrb6Lf-IzAkqKemfa9xJPVCsTXI5n-3s0w1RAiBAXj16FZEERoFlt2xHnZv4Rz7FMPw8KH9WuTLDymVAaA"
+      }
+    ],
+    "v": 1
+  },
+  "state_after": {
+    "admin_quorum": {
+      "admins": 2,
+      "keys": 2,
+      "resume": 1,
+      "rules": 1
+    },
+    "key_bodies": [
+      {
+        "body": "{\"checkpoint_policy\":{\"every_entries\":1000,\"every_seconds\":10},\"customer_keys\":[{\"alg\":\"ECDSA-P256\",\"kid\":\"arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000001\",\"spki\":\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEBXbMP9t5kEd5-IlxSDU5yKtkmdlYrYv1npPFhjpm4tYeHTC2k4M65KgboEETrAxKgIib645GCTjV6gMiMEdqXA\"}],\"first_admin\":{\"alg\":-7,\"credential_id\":\"1w8DATnzwi85Ucip88iukg\",\"idp_proof_ref\":\"onboarding-invite\",\"person_id\":\"p_owner\",\"public_key_cose\":\"pQECAyYgASFYICSFDp068ysf8fiNBT21A46xkzKgQuoRcOUN5G4KSxtPIlggnz_uCy2Jgyy55t007CvQ4rrEnCq1PL7B6LbPa1j7ERw\",\"roles\":[\"admin\"]},\"origin\":\"mandate:m1-7b2d\",\"tenant\":\"lab1\",\"time\":\"2026-12-14T15:00:00.000Z\",\"type\":\"genesis\",\"v\":1,\"webauthn\":{\"origins\":[\"https://app.example-tg.com\"],\"rp_id\":\"example-tg.com\"},\"witness_threshold\":1,\"witnesses\":[{\"alg\":\"ECDSA-P256\",\"kid\":\"w1-k1\",\"spki\":\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEEzDzwMc8jPNH2BM2DQDS6_TctMonyBovhrho1FtSzyTPYAIBCQ6zxS_JgW_EJFCVdltT64UbxElag9PeWXoJjQ\",\"wid\":\"w1\"}]}",
+        "seq": 0
+      }
+    ],
+    "last": {
+      "body_hash": "d63ae8f137eda876d0e34fcd25674197fccf8bcece0416123b1c31e3917b38b8",
+      "head": "c8bfbbfcc21062fa9c3fb155379577a693d2f59b790a063b22157bc6cd7b640f",
+      "key_count": 3,
+      "key_head": "5f7f69c4cc7f0eec395746f8128319b6c4b02b6a5ff55eee2fdbddba3946184e",
+      "size": 3
+    },
+    "people_keys": [
+      {
+        "credential_id": "1w8DATnzwi85Ucip88iukg",
+        "person_id": "p_owner",
+        "public_key_cose": "pQECAyYgASFYICSFDp068ysf8fiNBT21A46xkzKgQuoRcOUN5G4KSxtPIlggnz_uCy2Jgyy55t007CvQ4rrEnCq1PL7B6LbPa1j7ERw",
+        "roles": [
+          "admin"
+        ]
+      },
+      {
+        "credential_id": "Lbq10Nm4KI-5BjB61gwrPg",
+        "person_id": "p_dee",
+        "public_key_cose": "pQECAyYgASFYIMo-CUoYrZ8MHpl5fM5vky84z3vK-AUoPk8FUqeCGEhdIlggb6bFX7KlinrQtu3T63PzQQzpJw3FjuFCF4uRZYyfhiU",
+        "roles": [
+          "admin"
+        ]
+      },
+      {
+        "credential_id": "-n52cICde29Z9G02dQ4XLw",
+        "person_id": "p_ana",
+        "public_key_cose": "pQECAyYgASFYIF6afdCP-0nC_g6gvhKAS4jsoeDacpu64pDvwvWyR3h9IlggOD7H8mSuUGFjKMK8C5f8VUBVPNxEXJXHh9XUtPWYXZM",
+        "roles": [
+          "approver"
+        ]
+      }
+    ],
+    "recoveries": [
+      {
+        "start": {
+          "alg": -7,
+          "case_id": "rc_s1",
+          "credential_id": "oaRTyvT_nzYFkXEPZTUjdQ",
+          "idp_proof_ref": "id_token:sha256:dec96403f9d23110a242d15530e62822cd2c50db0d644a4765625f2b8006e3a7",
+          "person_id": "p_owner",
+          "public_key_cose": "pQECAyYgASFYINEFCi-pm9azV230l8fh6Q4eNuu6R2O3-Lo2yGImP_s-IlggWdzV9qnBfwGOgLJG3FBBSPGBvdJq4Y34vOHfFpRpryc",
+          "replaces": [
+            "1w8DATnzwi85Ucip88iukg"
+          ],
+          "roles": [
+            "admin"
+          ],
+          "time": "2026-12-14T15:01:00.000Z",
+          "wait_s": 86400
+        },
+        "start_seq": 1,
+        "verified_seq": 2,
+        "verified_time": "2026-12-14T16:00:01.000Z"
+      }
+    ],
+    "tenant": "lab1",
+    "v": 1
+  },
+  "status": 200
+}

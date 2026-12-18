@@ -1,0 +1,33 @@
+{
+  "checkpoint_body": "{\"head\":\"b0dcaed0f4d2dfbb278ea039926949b696840416a016283abc32939b519a5544\",\"key_count\":4,\"key_head\":\"11bf869cbdf1e627496ba1f632b6c470e256d3f0e4ab1ed20c94d39e1813fb84\",\"prev\":\"c59a67084f786c51bf1d093f52cda697f924e57d4d468cd70e13369d434247c6\",\"size\":4,\"tenant\":\"lab1\",\"time\":\"2026-12-15T16:01:40.000Z\",\"v\":1}",
+  "entries": [
+    {
+      "body_hash": "11c467eb14007068bc7c315560a80bce7f7a9590413fd739177fbcbfb0f651dc",
+      "is_key": true,
+      "seq": 3
+    }
+  ],
+  "key_bodies": [
+    {
+      "body": "{\"alg\":-7,\"binding\":\"{\\\"alg\\\":-7,\\\"case_id\\\":\\\"rc_w1\\\",\\\"credential_id\\\":\\\"oaRTyvT_nzYFkXEPZTUjdQ\\\",\\\"idp_iss\\\":\\\"https://login.example-idp.com/lab1\\\",\\\"idp_sub\\\":\\\"sub-p_owner\\\",\\\"kind\\\":\\\"passkey_recover\\\",\\\"person_id\\\":\\\"p_owner\\\",\\\"public_key_cose\\\":\\\"pQECAyYgASFYINEFCi-pm9azV230l8fh6Q4eNuu6R2O3-Lo2yGImP_s-IlggWdzV9qnBfwGOgLJG3FBBSPGBvdJq4Y34vOHfFpRpryc\\\",\\\"removed\\\":[\\\"1w8DATnzwi85Ucip88iukg\\\"],\\\"roles\\\":[\\\"admin\\\"],\\\"tenant\\\":\\\"lab1\\\",\\\"time\\\":\\\"2026-12-15T16:01:40.000Z\\\",\\\"v\\\":1}\",\"binding_sigs\":[{\"alg\":\"ECDSA-P256\",\"kid\":\"arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000001\",\"sig\":\"MEQCIE_u1l1IjC_ELtw3_9xxBoDOPbMyOM1I_rIgBVg5VvIaAiA3xjmqZL0H46GJMryG3119JGM4d8Mv5idrVqWtdUWGkA\"}],\"case_id\":\"rc_w1\",\"credential_id\":\"oaRTyvT_nzYFkXEPZTUjdQ\",\"idp_proof_ref\":\"id_token:sha256:f5f013f96fcca691ded01c70b220f039bd6ddc9ff5429e604efe4dd54868f28f\",\"origin\":\"mandate:m1-7b2d\",\"person_id\":\"p_owner\",\"public_key_cose\":\"pQECAyYgASFYINEFCi-pm9azV230l8fh6Q4eNuu6R2O3-Lo2yGImP_s-IlggWdzV9qnBfwGOgLJG3FBBSPGBvdJq4Y34vOHfFpRpryc\",\"removed\":[\"1w8DATnzwi85Ucip88iukg\"],\"roles\":[\"admin\"],\"tenant\":\"lab1\",\"time\":\"2026-12-15T16:01:40.000Z\",\"type\":\"passkey.recover\",\"v\":1}",
+      "seq": 3
+    }
+  ],
+  "key_change_approvals": [],
+  "prev_checkpoint": {
+    "body_hash": "c59a67084f786c51bf1d093f52cda697f924e57d4d468cd70e13369d434247c6",
+    "head": "703659ec00e4bba6cb2d1fd89f44686ceef9cdb7735d634bba688ceb78f31b5d",
+    "key_count": 3,
+    "key_head": "25b958348979048102829f95df64065679cb33ae8887e47dc343ea696e829c0b",
+    "size": 3
+  },
+  "sigs": [
+    {
+      "alg": "ECDSA-P256",
+      "kid": "arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000001",
+      "sig": "MEUCIQDGynSKewZiXr3UuOCVYV5L0wkhh2GtufifK_jt0-EDLQIgYFPwBWBM8gGBEqsfpjfl4IuKkjs4KyhjW_Hc_tsaDmE"
+    }
+  ],
+  "tenant": "lab1",
+  "v": 1
+}
