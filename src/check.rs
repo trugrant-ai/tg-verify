@@ -714,6 +714,7 @@ fn staff_approval(v: &J, s: u64, staff: &[J]) -> R<()> {
     let origins: Vec<&J> = k.arr("origins").unwrap_or(&[]).iter().collect();
     approval(a, s, k.str("rp_id").unwrap_or(""), &origins, &creds)
         .map_err(|e| fail("V4", s, "bad_staff_approval", format!("staff assertion: {}", e.message)))
+        .map(|_flags| ())
 }
 
 /// 20.45 j: passkey.recover against its case, before its binding is checked.
