@@ -1,0 +1,14 @@
+{
+  "ok": {
+    "endpoint": "messages",
+    "max_tokens": 500,
+    "model": "model-b",
+    "provider_tools": [
+      {
+        "target": "https://mcp.example.test/acme",
+        "type": "mcp"
+      }
+    ],
+    "stream": false
+  }
+}

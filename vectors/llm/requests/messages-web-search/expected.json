@@ -1,0 +1,14 @@
+{
+  "ok": {
+    "endpoint": "messages",
+    "max_tokens": 500,
+    "model": "model-b",
+    "provider_tools": [
+      {
+        "target": null,
+        "type": "web_search_20250305"
+      }
+    ],
+    "stream": false
+  }
+}

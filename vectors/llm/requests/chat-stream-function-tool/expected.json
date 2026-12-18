@@ -1,0 +1,9 @@
+{
+  "ok": {
+    "endpoint": "chat.completions",
+    "max_tokens": 200,
+    "model": "model-a",
+    "provider_tools": [],
+    "stream": true
+  }
+}

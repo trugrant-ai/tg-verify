@@ -1,0 +1,6 @@
+{
+  "refused": {
+    "detail": "missing:max_tokens",
+    "unknown_endpoint": false
+  }
+}

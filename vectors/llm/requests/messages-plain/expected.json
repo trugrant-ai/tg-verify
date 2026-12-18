@@ -1,0 +1,9 @@
+{
+  "ok": {
+    "endpoint": "messages",
+    "max_tokens": 500,
+    "model": "model-b",
+    "provider_tools": [],
+    "stream": true
+  }
+}

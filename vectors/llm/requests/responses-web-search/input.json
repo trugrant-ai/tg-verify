@@ -1,0 +1,6 @@
+{
+  "body": "{\"input\":\"hi\",\"max_output_tokens\":300,\"model\":\"model-a\",\"tools\":[{\"type\":\"web_search\"},{\"name\":\"f\",\"parameters\":{},\"type\":\"function\"}]}",
+  "kind": "openai_compatible",
+  "method": "POST",
+  "path": "/v1/responses"
+}

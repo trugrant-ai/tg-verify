@@ -1,0 +1,6 @@
+{
+  "body": "{\"max_tokens\":64,\"messages\":[{\"content\":\"Where is order O-5001?\",\"role\":\"user\"}],\"model\":\"model-a\"}",
+  "kind": "openai_compatible",
+  "method": "POST",
+  "path": "/v1/chat/completions"
+}

@@ -1,0 +1,7 @@
+{
+  "body": {
+    "u": "https://acme.blob.core.windows.net/c/b?sig=abc"
+  },
+  "count": 0,
+  "hosts": []
+}

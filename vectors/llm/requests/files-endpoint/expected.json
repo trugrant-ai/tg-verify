@@ -1,0 +1,6 @@
+{
+  "refused": {
+    "detail": "endpoint:POST /v1/files",
+    "unknown_endpoint": true
+  }
+}

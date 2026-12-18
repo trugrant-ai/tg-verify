@@ -1,0 +1,134 @@
+{
+  "bytes_per_input_token": 4,
+  "default_max_tokens": 4096,
+  "endpoints": [
+    {
+      "fields": [
+        "max_tokens",
+        "mcp_servers",
+        "messages",
+        "metadata",
+        "model",
+        "service_tier",
+        "stop_sequences",
+        "stream",
+        "system",
+        "temperature",
+        "thinking",
+        "tool_choice",
+        "tools",
+        "top_k",
+        "top_p"
+      ],
+      "hosted": [
+        "bash_",
+        "code_execution_",
+        "computer_",
+        "mcp",
+        "memory_",
+        "text_editor_",
+        "web_fetch_",
+        "web_search_"
+      ],
+      "kind": "anthropic",
+      "max_tokens_field": "max_tokens",
+      "method": "POST",
+      "name": "messages",
+      "path": "/v1/messages",
+      "required": [
+        "max_tokens",
+        "messages",
+        "model"
+      ]
+    },
+    {
+      "fields": [
+        "frequency_penalty",
+        "logit_bias",
+        "logprobs",
+        "max_completion_tokens",
+        "max_tokens",
+        "messages",
+        "metadata",
+        "model",
+        "n",
+        "parallel_tool_calls",
+        "presence_penalty",
+        "prompt_cache_key",
+        "reasoning_effort",
+        "response_format",
+        "safety_identifier",
+        "seed",
+        "service_tier",
+        "stop",
+        "store",
+        "stream",
+        "stream_options",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_logprobs",
+        "top_p",
+        "user",
+        "verbosity"
+      ],
+      "hosted": [],
+      "kind": "openai_compatible",
+      "max_tokens_field": "max_completion_tokens",
+      "method": "POST",
+      "name": "chat.completions",
+      "path": "/v1/chat/completions",
+      "required": [
+        "messages",
+        "model"
+      ]
+    },
+    {
+      "fields": [
+        "include",
+        "input",
+        "instructions",
+        "max_output_tokens",
+        "max_tool_calls",
+        "metadata",
+        "model",
+        "parallel_tool_calls",
+        "previous_response_id",
+        "prompt_cache_key",
+        "reasoning",
+        "safety_identifier",
+        "service_tier",
+        "store",
+        "stream",
+        "stream_options",
+        "temperature",
+        "text",
+        "tool_choice",
+        "tools",
+        "top_logprobs",
+        "top_p",
+        "truncation",
+        "user"
+      ],
+      "hosted": [
+        "code_interpreter",
+        "computer_use_preview",
+        "file_search",
+        "image_generation",
+        "mcp",
+        "web_search",
+        "web_search_preview",
+        "web_search_preview_"
+      ],
+      "kind": "openai_compatible",
+      "max_tokens_field": "max_output_tokens",
+      "method": "POST",
+      "name": "responses",
+      "path": "/v1/responses",
+      "required": [
+        "model"
+      ]
+    }
+  ],
+  "version": "2026-12-18.1"
+}

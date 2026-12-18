@@ -1,0 +1,10 @@
+{
+  "body": "{\"content\":[{\"text\":\"ok\",\"type\":\"text\"}],\"type\":\"message\",\"usage\":{\"cache_creation_input_tokens\":50,\"cache_read_input_tokens\":10,\"input_tokens\":100,\"output_tokens\":20}}",
+  "content_type": "application/json",
+  "kind": "anthropic",
+  "path": "/v1/messages",
+  "prices": [
+    3000000,
+    15000000
+  ]
+}

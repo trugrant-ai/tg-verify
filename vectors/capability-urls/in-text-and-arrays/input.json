@@ -1,0 +1,11 @@
+{
+  "body": {
+    "links": [
+      "https://acme.blob.core.windows.net/exports/r.csv?sv=2022-11-02&se=2026-12-18T01%3A00%3A00Z&sr=b&sp=r&sig=abc123",
+      "https://storage.googleapis.com/acme/r.csv?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Signature=0a1b",
+      "https://example.test/help"
+    ],
+    "note": "Download: https://acme-exports.s3.us-east-2.amazonaws.com/r/2026-12.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20261218%2Fus-east-2%2Fs3%2Faws4_request&X-Amz-Date=20261218T000000Z&X-Amz-Expires=600&X-Amz-SignedHeaders=host&X-Amz-Signature=5d672d79c15b13162d9279b0855cfba6789a8edb4c82c400e06b5924a6f2b5d7. It expires in 10 minutes."
+  },
+  "patterns": []
+}

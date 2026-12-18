@@ -1,0 +1,10 @@
+{
+  "body": {
+    "u": "[link removed by TruGrant]",
+    "v": "https://files.acme.example/d/43?token=short"
+  },
+  "count": 1,
+  "hosts": [
+    "files.acme.example"
+  ]
+}

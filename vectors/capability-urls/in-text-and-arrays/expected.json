@@ -1,0 +1,16 @@
+{
+  "body": {
+    "links": [
+      "[link removed by TruGrant]",
+      "[link removed by TruGrant]",
+      "https://example.test/help"
+    ],
+    "note": "Download: [link removed by TruGrant]. It expires in 10 minutes."
+  },
+  "count": 3,
+  "hosts": [
+    "acme-exports.s3.us-east-2.amazonaws.com",
+    "acme.blob.core.windows.net",
+    "storage.googleapis.com"
+  ]
+}

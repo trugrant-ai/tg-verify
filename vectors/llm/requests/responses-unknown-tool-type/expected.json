@@ -1,0 +1,6 @@
+{
+  "refused": {
+    "detail": "tool_type:local_shell",
+    "unknown_endpoint": false
+  }
+}

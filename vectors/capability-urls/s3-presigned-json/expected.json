@@ -1,0 +1,12 @@
+{
+  "body": {
+    "report": {
+      "download": "[link removed by TruGrant]",
+      "status": "done"
+    }
+  },
+  "count": 1,
+  "hosts": [
+    "acme-exports.s3.us-east-2.amazonaws.com"
+  ]
+}

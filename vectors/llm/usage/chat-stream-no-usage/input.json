@@ -1,0 +1,10 @@
+{
+  "body": "data: {\"choices\":[{\"delta\":{\"content\":\"o\"}}]}\n\n",
+  "content_type": "text/event-stream",
+  "kind": "openai_compatible",
+  "path": "/v1/chat/completions",
+  "prices": [
+    3000000,
+    15000000
+  ]
+}
