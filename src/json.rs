@@ -17,6 +17,9 @@ pub enum J {
 
 const MAX_INT: i64 = (1 << 53) - 1;
 const MAX_DEPTH: usize = 64;
+/// The two-character escapes other than `\/`: `\` then ESC_IN[i] stands for ESC_OUT[i].
+const ESC_IN: &[u8; 7] = b"\"\\bfnrt";
+const ESC_OUT: [char; 7] = ['"', '\\', '\u{8}', '\u{c}', '\n', '\r', '\t'];
 
 impl J {
     pub fn get(&self, k: &str) -> Option<&J> {
@@ -97,57 +100,39 @@ impl P<'_> {
             return Err("nested too deeply".into());
         }
         match self.peek() {
-            Some(b'{') => {
+            Some(open @ (b'{' | b'[')) => {
+                let (obj, close) = (open == b'{', if open == b'{' { b'}' } else { b']' });
+                let (mut m, mut a) = (vec![], vec![]);
                 self.i += 1;
-                let mut m: Vec<(String, J)> = vec![];
                 self.ws();
-                if self.peek() == Some(b'}') {
-                    self.i += 1;
-                    return Ok(J::Obj(m));
-                }
-                loop {
-                    self.ws();
-                    let k = self.string()?;
-                    if m.iter().any(|(n, _)| *n == k) {
-                        return Err(format!("duplicate key {k:?}"));
-                    }
-                    self.ws();
-                    self.eat(b':')?;
-                    self.ws();
-                    let v = self.value(depth + 1)?;
-                    m.push((k, v));
-                    self.ws();
-                    match self.peek() {
-                        Some(b',') => self.i += 1,
-                        Some(b'}') => {
-                            self.i += 1;
-                            return Ok(J::Obj(m));
+                if self.peek() != Some(close) {
+                    loop {
+                        self.ws();
+                        if obj {
+                            let k = self.string()?;
+                            if m.iter().any(|(n, _)| *n == k) {
+                                return Err(format!("duplicate key {k:?}"));
+                            }
+                            self.ws();
+                            self.eat(b':')?;
+                            self.ws();
+                            m.push((k, self.value(depth + 1)?));
+                        } else {
+                            a.push(self.value(depth + 1)?);
                         }
-                        _ => return Err(format!("bad object at byte {}", self.i)),
+                        self.ws();
+                        match self.peek() {
+                            Some(b',') => self.i += 1,
+                            Some(c) if c == close => break,
+                            _ => {
+                                let what = if obj { "object" } else { "array" };
+                                return Err(format!("bad {what} at byte {}", self.i));
+                            }
+                        }
                     }
                 }
-            }
-            Some(b'[') => {
                 self.i += 1;
-                let mut a = vec![];
-                self.ws();
-                if self.peek() == Some(b']') {
-                    self.i += 1;
-                    return Ok(J::Arr(a));
-                }
-                loop {
-                    self.ws();
-                    a.push(self.value(depth + 1)?);
-                    self.ws();
-                    match self.peek() {
-                        Some(b',') => self.i += 1,
-                        Some(b']') => {
-                            self.i += 1;
-                            return Ok(J::Arr(a));
-                        }
-                        _ => return Err(format!("bad array at byte {}", self.i)),
-                    }
-                }
+                Ok(if obj { J::Obj(m) } else { J::Arr(a) })
             }
             Some(b'"') => Ok(J::Str(self.string()?)),
             Some(b't') => self.lit("true", J::Bool(true)),
@@ -207,14 +192,7 @@ impl P<'_> {
                     let e = self.peek().ok_or("unterminated string")?;
                     self.i += 1;
                     match e {
-                        b'"' => out.push('"'),
-                        b'\\' => out.push('\\'),
                         b'/' => out.push('/'),
-                        b'b' => out.push('\u{8}'),
-                        b'f' => out.push('\u{c}'),
-                        b'n' => out.push('\n'),
-                        b'r' => out.push('\r'),
-                        b't' => out.push('\t'),
                         b'u' => {
                             let hi = self.hex4()?;
                             let cp = if (0xD800..0xDC00).contains(&hi) {
@@ -234,7 +212,7 @@ impl P<'_> {
                             };
                             out.push(char::from_u32(cp).ok_or("bad code point")?);
                         }
-                        _ => return Err("bad escape".into()),
+                        _ => out.push(ESC_OUT[ESC_IN.iter().position(|x| *x == e).ok_or("bad escape")?]),
                     }
                 }
                 _ => return Err("bad string".into()),
@@ -288,18 +266,15 @@ fn write_jcs(v: &J, o: &mut String) {
 fn write_str(s: &str, o: &mut String) {
     o.push('"');
     for c in s.chars() {
-        match c {
-            '"' => o.push_str("\\\""),
-            '\\' => o.push_str("\\\\"),
-            '\u{8}' => o.push_str("\\b"),
-            '\u{c}' => o.push_str("\\f"),
-            '\n' => o.push_str("\\n"),
-            '\r' => o.push_str("\\r"),
-            '\t' => o.push_str("\\t"),
-            c if (c as u32) < 0x20 => {
+        match ESC_OUT.iter().position(|x| *x == c) {
+            Some(i) => {
+                o.push('\\');
+                o.push(char::from(ESC_IN[i]));
+            }
+            None if (c as u32) < 0x20 => {
                 let _ = write!(o, "\\u{:04x}", c as u32);
             }
-            c => o.push(c),
+            None => o.push(c),
         }
     }
     o.push('"');
