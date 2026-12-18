@@ -1,0 +1,21 @@
+{
+  "own": [],
+  "params": {
+    "customer_id": "C-201"
+  },
+  "params_tags": {
+    "customer_id": {
+      "data_classes": [
+        "customer"
+      ]
+    },
+    "note": {
+      "data_classes": [
+        "free_text"
+      ],
+      "seal": true
+    }
+  },
+  "target": "",
+  "target_classes": []
+}

@@ -1,0 +1,27 @@
+{
+  "own": [],
+  "params": {},
+  "params_tags": null,
+  "target": "acme/secrets/db",
+  "target_classes": [
+    {
+      "data_classes": [
+        "pci"
+      ],
+      "target": "acme/payments"
+    },
+    {
+      "data_classes": [
+        "hr",
+        "pii"
+      ],
+      "target": "hr/*"
+    },
+    {
+      "data_classes": [
+        "secret"
+      ],
+      "target": "*/secrets/*"
+    }
+  ]
+}

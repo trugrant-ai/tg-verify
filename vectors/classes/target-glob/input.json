@@ -1,0 +1,29 @@
+{
+  "own": [
+    "payment"
+  ],
+  "params": {},
+  "params_tags": null,
+  "target": "hr/salaries/2026",
+  "target_classes": [
+    {
+      "data_classes": [
+        "pci"
+      ],
+      "target": "acme/payments"
+    },
+    {
+      "data_classes": [
+        "hr",
+        "pii"
+      ],
+      "target": "hr/*"
+    },
+    {
+      "data_classes": [
+        "secret"
+      ],
+      "target": "*/secrets/*"
+    }
+  ]
+}

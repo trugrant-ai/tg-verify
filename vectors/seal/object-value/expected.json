@@ -1,0 +1,12 @@
+{
+  "aad": "TG-SEAL-V1\nlab1\nsk_3e6c2982a0cba6a3bcb69427ef9363fb\nparams.customer",
+  "sealed": {
+    "class": "email",
+    "length": 30,
+    "sealed": {
+      "ct": "iBDydod0e4EeDHn08oxnkpT4Yl7nBTCcmgQKgscZomsu0ckIdlpAfzhhLJj4ng",
+      "kid": "sk_3e6c2982a0cba6a3bcb69427ef9363fb",
+      "nonce": "AwMDAwMDAwMDAwMD"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "own": [
+    "zeta"
+  ],
+  "params": {
+    "customer_id": "C-1",
+    "note": "hi"
+  },
+  "params_tags": {
+    "customer_id": {
+      "data_classes": [
+        "customer"
+      ]
+    },
+    "note": {
+      "data_classes": [
+        "free_text"
+      ],
+      "seal": true
+    }
+  },
+  "target": "",
+  "target_classes": []
+}
