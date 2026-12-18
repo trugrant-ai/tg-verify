@@ -1,0 +1,10 @@
+{
+  "body": "event: response.created\ndata: {\"response\":{\"usage\":null},\"type\":\"response.created\"}\n\nevent: response.output_text.delta\ndata: {\"delta\":\"o\",\"type\":\"response.output_text.delta\"}\n\nevent: response.completed\ndata: {\"response\":{\"usage\":{\"input_tokens\":1000000,\"output_tokens\":1000}},\"type\":\"response.completed\"}\n\n",
+  "content_type": "text/event-stream",
+  "kind": "openai_compatible",
+  "path": "/v1/responses",
+  "prices": [
+    3000000,
+    15000000
+  ]
+}

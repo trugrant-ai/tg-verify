@@ -1,0 +1,14 @@
+{
+  "ok": {
+    "endpoint": "responses",
+    "max_tokens": 300,
+    "model": "model-a",
+    "provider_tools": [
+      {
+        "target": null,
+        "type": "web_search"
+      }
+    ],
+    "stream": false
+  }
+}

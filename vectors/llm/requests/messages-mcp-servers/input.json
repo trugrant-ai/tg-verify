@@ -1,0 +1,6 @@
+{
+  "body": "{\"max_tokens\":500,\"mcp_servers\":[{\"name\":\"acme\",\"type\":\"url\",\"url\":\"https://mcp.example.test/acme\"}],\"messages\":[{\"content\":\"Where is order O-5001?\",\"role\":\"user\"}],\"model\":\"model-b\"}",
+  "kind": "anthropic",
+  "method": "POST",
+  "path": "/v1/messages"
+}

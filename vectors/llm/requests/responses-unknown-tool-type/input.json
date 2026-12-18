@@ -1,0 +1,6 @@
+{
+  "body": "{\"input\":\"hi\",\"model\":\"model-a\",\"tools\":[{\"type\":\"local_shell\"}]}",
+  "kind": "openai_compatible",
+  "method": "POST",
+  "path": "/v1/responses"
+}

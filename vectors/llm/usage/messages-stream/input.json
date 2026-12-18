@@ -1,0 +1,10 @@
+{
+  "body": "event: message_start\ndata: {\"message\":{\"usage\":{\"input_tokens\":33,\"output_tokens\":1}},\"type\":\"message_start\"}\n\nevent: content_block_delta\ndata: {\"delta\":{\"text\":\"o\"},\"type\":\"content_block_delta\"}\n\nevent: message_delta\ndata: {\"type\":\"message_delta\",\"usage\":{\"output_tokens\":9}}\n\nevent: message_stop\ndata: {\"type\":\"message_stop\"}\n\n",
+  "content_type": "text/event-stream",
+  "kind": "anthropic",
+  "path": "/v1/messages",
+  "prices": [
+    3000000,
+    15000000
+  ]
+}

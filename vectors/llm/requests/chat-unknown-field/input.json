@@ -1,0 +1,6 @@
+{
+  "body": "{\"messages\":[{\"content\":\"Where is order O-5001?\",\"role\":\"user\"}],\"model\":\"model-a\",\"web_search_options\":{}}",
+  "kind": "openai_compatible",
+  "method": "POST",
+  "path": "/v1/chat/completions"
+}

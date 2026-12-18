@@ -1,0 +1,6 @@
+{
+  "body": {
+    "u": "https://acme.blob.core.windows.net/c/b?sig=abc"
+  },
+  "patterns": []
+}

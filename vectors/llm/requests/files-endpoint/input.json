@@ -1,0 +1,6 @@
+{
+  "body": "{}",
+  "kind": "openai_compatible",
+  "method": "POST",
+  "path": "/v1/files"
+}

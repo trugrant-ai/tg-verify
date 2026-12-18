@@ -1,0 +1,6 @@
+{
+  "body": "[1, 2]",
+  "kind": "openai_compatible",
+  "method": "POST",
+  "path": "/v1/chat/completions"
+}

@@ -1,0 +1,7 @@
+{
+  "cost_micros": 780,
+  "usage": {
+    "tokens_in": 160,
+    "tokens_out": 20
+  }
+}

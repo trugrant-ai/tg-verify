@@ -1,0 +1,6 @@
+{
+  "body": "{\"max_completion_tokens\":200,\"messages\":[{\"content\":\"Where is order O-5001?\",\"role\":\"user\"}],\"model\":\"model-a\",\"stream\":true,\"tools\":[{\"function\":{\"name\":\"get_order\",\"parameters\":{\"type\":\"object\"}},\"type\":\"function\"}]}",
+  "kind": "openai_compatible",
+  "method": "POST",
+  "path": "/v1/chat/completions"
+}

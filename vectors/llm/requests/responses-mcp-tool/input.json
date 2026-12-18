@@ -1,0 +1,6 @@
+{
+  "body": "{\"input\":\"hi\",\"model\":\"model-a\",\"tools\":[{\"server_label\":\"acme\",\"server_url\":\"https://mcp.example.test/acme\",\"type\":\"mcp\"}]}",
+  "kind": "openai_compatible",
+  "method": "POST",
+  "path": "/v1/responses"
+}

@@ -1,0 +1,9 @@
+{
+  "body": {
+    "u": "https://files.acme.example/d/42?token=9f8e7d6c5b4a39281706",
+    "v": "https://files.acme.example/d/43?token=short"
+  },
+  "patterns": [
+    "token=[0-9a-f]{16,}"
+  ]
+}
