@@ -667,8 +667,11 @@ fn v4(ex: &Export, out: &mut Outcome) -> R<()> {
                 }
             }
             "approval" => {
-                approval(v, s, rp_id, &origins, &creds)?;
+                let f = approval(v, s, rp_id, &origins, &creds)?;
                 out.approvals += 1;
+                // Contract 20.30: one report line per approval with its UV, BE and BS bits.
+                let bit = |m: u8| u8::from(f & m != 0);
+                out.notes.push(format!("V4 seq={s}: UV={} BE={} BS={}", bit(0x04), bit(0x08), bit(0x10)));
             }
             _ => {}
         }
@@ -734,8 +737,8 @@ fn binding(ex: &Export, b: &Body) -> R<()> {
     Ok(())
 }
 
-/// FORMAT.md 4.3, checks in the order a, b, d, c, e.
-fn approval(v: &J, s: u64, rp_id: &str, origins: &[&J], creds: &BTreeMap<String, Cred>) -> R<()> {
+/// FORMAT.md 4.3, checks in the order a, b, d, c, e. Returns the authenticator data flags.
+fn approval(v: &J, s: u64, rp_id: &str, origins: &[&J], creds: &BTreeMap<String, Cred>) -> R<u8> {
     let statement = v.str("statement").unwrap_or("");
     let wa = v.get("webauthn").unwrap_or(&J::Null);
     let field = |k: &str| wa.str(k).and_then(unb64u).unwrap_or_default();
@@ -782,7 +785,7 @@ fn approval(v: &J, s: u64, rp_id: &str, origins: &[&J], creds: &BTreeMap<String,
     if st_person.as_deref() != Some(cred.owner.as_str()) || v.str("person_id") != Some(cred.owner.as_str()) {
         return Err(fail("V4", s, "wrong_owner", format!("credential {id} belongs to {}", cred.owner)));
     }
-    Ok(())
+    Ok(ad[32])
 }
 
 fn read_keys(data: &[u8]) -> R<J> {
