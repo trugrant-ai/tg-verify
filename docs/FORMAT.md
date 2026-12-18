@@ -433,6 +433,9 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
   Witness in force, or one without comes after one with: "V3 not applicable: no Witness in
   force". If every checkpoint has a Witness in force: no note. Vectors:
   checkpoint/witness-added-by-key-change (before checkpoint 18), export/lab-no-witness.
+20.30 V4 flags line (step 11; wording DEFAULT, Mo to confirm). One note per approval
+  checked, in seq order: "V4 seq=S: UV=u BE=b BS=s". No new
+  failure; vectors pin only the V3 note, so no vector changes.
 ```
 
 # Verification details (contract 1.7)
@@ -555,6 +558,11 @@ signature check needs the registered key:
   `wrong_owner`.
 
 Approvals named by passkey.add `approved_by` are not checked again by V4.
+
+Each approval that passes adds one note to the report's `notes` (contract 20.30; not a
+failure): `V4 seq=S: UV=u BE=b BS=s`, S the approval's seq and u, b, s the 0 or 1 of the
+authenticator data's UV (0x04), BE (0x08) and BS (0x10) flags. BE=1 means a synced
+passkey, which a device-bound approver set refuses.
 
 ## V-7. Results and expected.json
 
