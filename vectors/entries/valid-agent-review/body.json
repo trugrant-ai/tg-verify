@@ -1,0 +1,1 @@
+{"agent_hash":"2b0e5d954dc7cc8dacf20492636472044371d1030e44a2a9a0de612427a6c59a","agent_id":"a_billing_bot","bundle_version":2,"note":"still reconciles invoices nightly","origin":"mandate:m1-7b2d","outcome":"confirmed","person_id":"p_ana","rule_ids":["r-github-issues","r-hold-merge"],"tenant":"lab1","time":"2026-12-14T15:00:11.000Z","type":"agent.review","v":1}

@@ -26,6 +26,7 @@
     "rate_limited": "too many failed attempts; try again later",
     "request_too_large": "this request is too large for TruGrant to check",
     "response_over_scan_cap": "the answer to this call is too large for TruGrant to check and needs an approval",
+    "review_overdue": "the agent's periodic owner review is overdue",
     "rule_denied": "a rule denies this call",
     "session_ended": "this session was ended; open a new one",
     "spend_cap": "a spending cap for this agent is reached",

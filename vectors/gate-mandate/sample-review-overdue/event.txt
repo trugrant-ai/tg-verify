@@ -1,0 +1,3 @@
+event: ReviewOverdue
+data: {"agent_id":"a_billing_bot","entry_ref":"mandate:m1-7b2d/12","seq":10,"tenant":"lab1","v":1}
+
