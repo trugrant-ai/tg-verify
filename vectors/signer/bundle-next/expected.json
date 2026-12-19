@@ -4,7 +4,7 @@
       {
         "alg": "ECDSA-P256",
         "kid": "arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000002",
-        "sig": "MEQCIF8EWhGQwBHoIuvyxY_RwtYND1xIDSZH11V4kcWwNwpEAiAlFloxJ6fOW58wQYAFZKdc_AJozfQ69rPJMTfVLZo4jQ"
+        "sig": "MEQCIAbfe-m2OZfgSOEPdGqGodM7Wz0EgUuTtT4dBS2rNM4zAiAmLor1lt_m9Iv5ScRdxXm2EUXj_Y6hA9bdS6lPe_EBWw"
       }
     ],
     "v": 1
@@ -21,7 +21,7 @@
       "customer_keys": [
         "arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000002"
       ],
-      "hash": "9c5d2cedbe070e95615a755da6ebd51ddb48252bee384dc3e5a224baabdd2e81",
+      "hash": "7e7dc48f31aac1926232141360106d719eed7f6ea80cc4f6e34ac9fe87c6cf98",
       "version": 2,
       "witness_ids": [
         "w1"

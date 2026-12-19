@@ -4,7 +4,7 @@
       {
         "alg": "ECDSA-P256",
         "kid": "arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000002",
-        "sig": "MEQCIF8EWhGQwBHoIuvyxY_RwtYND1xIDSZH11V4kcWwNwpEAiAlFloxJ6fOW58wQYAFZKdc_AJozfQ69rPJMTfVLZo4jQ"
+        "sig": "MEQCIAbfe-m2OZfgSOEPdGqGodM7Wz0EgUuTtT4dBS2rNM4zAiAmLor1lt_m9Iv5ScRdxXm2EUXj_Y6hA9bdS6lPe_EBWw"
       }
     ],
     "v": 1

@@ -1,0 +1,23 @@
+{
+  "approvals": [
+    {
+      "person_id": "p_owner",
+      "statement": "{\"bundle_hash\":\"8e7cfa540d70674fb01af21d2fa7df20d999773615634424aca6367f63850319\",\"decision\":\"approve\",\"kind\":\"bundle\",\"person_id\":\"p_owner\",\"tenant\":\"lab1\",\"time\":\"2026-12-14T15:00:06.000Z\",\"v\":1,\"version\":2}",
+      "webauthn": {
+        "authenticator_data": "1VD-x4vJyq4p25SvArrKBLKsnbs8gG_5Hxr9JkFc1zsFAAAAAA",
+        "client_data_json": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiSjlrZE5aRWlvdVVfQ0NMNTU0RWgyeXJCUS1oMU1GWXZTb3otUUtPdlFFMCIsIm9yaWdpbiI6Imh0dHBzOi8vYXBwLmV4YW1wbGUtdGcuY29tIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ",
+        "credential_id": "1w8DATnzwi85Ucip88iukg",
+        "signature": "MEUCIQDkVNND5JFN2rg97mf6zYtTaDobrLubhz1rf-BSWYwQAQIgHS6weRJpqKu2-JSdDiGO4ZJNYLUoLb7--91c-qzyHzE"
+      }
+    }
+  ],
+  "bundle": "{\"admin_quorum\":{\"admins\":2,\"keys\":2,\"resume\":1,\"rules\":1},\"agents\":[{\"agent_id\":\"a_billing_bot\",\"allowed_upstreams\":[\"github\",\"slack\"],\"autonomy\":\"act_on_own\",\"credentials\":[],\"environment\":\"lab\",\"mode\":\"enforce\",\"name\":\"a_billing_bot\",\"owner_person_id\":\"p_owner\",\"purpose\":\"test\",\"state\":\"active\"}],\"approver_sets\":[{\"id\":\"as-approvers\",\"idp_groups\":[],\"outside_confirmers\":[],\"person_ids\":[],\"roles\":[\"approver\"]}],\"caps\":[],\"catalog\":{\"llm_providers\":[],\"mcp_servers\":[{\"credential\":{\"inject\":{\"header\":\"Authorization\",\"prefix\":\"Bearer \"},\"kind\":\"secret\",\"secret_arn\":\"arn:aws:secretsmanager:us-east-2:111122223333:secret:github\"},\"id\":\"github\",\"transport\":\"streamable_http\",\"url\":\"https://mcp.example.com/github\"},{\"credential\":{\"inject\":{\"header\":\"Authorization\",\"prefix\":\"Bearer \"},\"kind\":\"secret\",\"secret_arn\":\"arn:aws:secretsmanager:us-east-2:111122223333:secret:slack\"},\"id\":\"slack\",\"transport\":\"streamable_http\",\"url\":\"https://mcp.example.com/slack\"}],\"services\":[],\"targets\":[\"acme/*\"],\"tools\":[{\"access\":\"write\",\"data_classes\":[],\"name\":\"create_issue\",\"server\":\"github\"}]},\"created\":\"2026-12-14T14:00:00.000Z\",\"customer_keys\":[\"arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000001\"],\"limits\":[],\"people_keys\":[{\"credential_id\":\"1w8DATnzwi85Ucip88iukg\",\"person_id\":\"p_owner\",\"public_key_cose\":\"pQECAyYgASFYICSFDp068ysf8fiNBT21A46xkzKgQuoRcOUN5G4KSxtPIlggnz_uCy2Jgyy55t007CvQ4rrEnCq1PL7B6LbPa1j7ERw\",\"roles\":[\"admin\"]},{\"credential_id\":\"Lbq10Nm4KI-5BjB61gwrPg\",\"person_id\":\"p_dee\",\"public_key_cose\":\"pQECAyYgASFYIMo-CUoYrZ8MHpl5fM5vky84z3vK-AUoPk8FUqeCGEhdIlggb6bFX7KlinrQtu3T63PzQQzpJw3FjuFCF4uRZYyfhiU\",\"roles\":[\"admin\"]},{\"credential_id\":\"-n52cICde29Z9G02dQ4XLw\",\"person_id\":\"p_ana\",\"public_key_cose\":\"pQECAyYgASFYIF6afdCP-0nC_g6gvhKAS4jsoeDacpu64pDvwvWyR3h9IlggOD7H8mSuUGFjKMK8C5f8VUBVPNxEXJXHh9XUtPWYXZM\",\"roles\":[\"approver\"]}],\"prev_hash\":\"b275bbf9afe829d3f6ff79aa57de6c6c9abe3a199bbe22239d4c241aa11cbdc6\",\"prev_signed\":false,\"rules\":[],\"settings\":{\"hold_ttl_default_s\":3600,\"hold_wait_s\":25,\"mandate_grace_s\":900,\"notify\":{\"channels\":[\"web\",\"email\"]}},\"tenant\":\"lab1\",\"v\":1,\"version\":2,\"witness\":{\"ids\":[\"w1\"],\"threshold\":1}}",
+  "sigs": [
+    {
+      "alg": "ECDSA-P256",
+      "kid": "arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000001",
+      "sig": "MEUCIBRx4UNoKoBaHgfgsDc-H3hYqW9AbWe70UHyvn24hubGAiEArQmiBtpu2pjN2H3Ja4KOqTgAN41M2T0P5dCXiV79UzY"
+    }
+  ],
+  "v": 1
+}
