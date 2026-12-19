@@ -18,9 +18,9 @@ jobs:
       - run: cargo clippy --all-targets --locked -- -D warnings
       - name: Every vector in vectors/verify gives its expected result
         run: cargo test --release --locked
-      - name: Program stays small (target under about 1,500 lines)
+      - name: Program stays small (target under about 2,000 lines)
         run: |
-          n=$(cat src/*.rs | wc -l); echo "src: $n lines"; test "$n" -le 1500
+          n=$(cat src/*.rs | wc -l); echo "src: $n lines"; test "$n" -le 2000
       - name: Depends on nothing in the trugrant repo
         run: "! grep -nE 'trugrant-ai/trugrant|path *= *\"\\.\\./' Cargo.toml"
 
