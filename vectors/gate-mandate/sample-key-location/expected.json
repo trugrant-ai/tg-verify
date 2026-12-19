@@ -1,0 +1,8 @@
+{
+  "broker_for": {
+    "arn:aws:secretsmanager:us-east-2:444455556666:secret:tg/github": "arn:aws:iam::444455556666:role/TruGrantBroker-lab1",
+    "arn:aws:secretsmanager:us-east-2:803220662768:secret:tg/github": "arn:aws:iam::803220662768:role/TruGrantBroker-lab1"
+  },
+  "ok": true,
+  "seal_key_arn": null
+}
