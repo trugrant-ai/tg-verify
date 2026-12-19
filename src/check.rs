@@ -27,16 +27,26 @@ pub struct Fail {
     pub code: &'static str,
     pub message: String,
     pub public_keys: bool,
+    /// V5 and its input problems (with --tlog): the anchor that failed, if any.
+    pub anchor: Option<Option<usize>>,
 }
 
 fn fail(check: &'static str, seq: u64, code: &'static str, m: impl Into<String>) -> Fail {
-    Fail { check, seq: Some(seq), line: None, code, message: m.into(), public_keys: false }
+    Fail { check, seq: Some(seq), line: None, code, message: m.into(), public_keys: false, anchor: None }
 }
 fn bad(line: u64, code: &'static str, m: impl Into<String>) -> Fail {
-    Fail { check: "input", seq: None, line: Some(line), code, message: m.into(), public_keys: false }
+    Fail {
+        check: "input",
+        seq: None,
+        line: Some(line),
+        code,
+        message: m.into(),
+        public_keys: false,
+        anchor: None,
+    }
 }
 fn bad_keys(code: &'static str, m: impl Into<String>) -> Fail {
-    Fail { check: "input", seq: None, line: None, code, message: m.into(), public_keys: true }
+    Fail { check: "input", seq: None, line: None, code, message: m.into(), public_keys: true, anchor: None }
 }
 
 type R<T> = Result<T, Fail>;

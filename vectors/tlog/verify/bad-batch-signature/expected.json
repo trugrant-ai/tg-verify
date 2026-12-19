@@ -1,0 +1,11 @@
+{
+  "anchor": 1,
+  "args": [],
+  "check": "V5",
+  "code": "tlog_bad_batch_sig",
+  "exit": 1,
+  "line": null,
+  "result": "FAIL",
+  "seq": null,
+  "stdout_prefix": "FAIL V5 anchor=1 tlog_bad_batch_sig"
+}

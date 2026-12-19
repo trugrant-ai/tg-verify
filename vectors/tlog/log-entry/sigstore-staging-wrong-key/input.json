@@ -1,0 +1,33 @@
+{
+  "batch": "{\"cut\":\"2026-12-14T15:00:05.000Z\",\"env\":\"lab\",\"hour\":\"2026-12-14T15:00:00.000Z\",\"kid\":\"w1-tlog-1\",\"prev\":null,\"root\":\"eeeb71d21179199bcad9fc7d4eb9b5956209fd213ea38a78264757c217cd093e\",\"seq\":1,\"size\":64,\"type\":\"trugrant-tlog-batch\",\"v\":1,\"wid\":\"w1\"}",
+  "log_entry": {
+    "body": "eyJhcGlWZXJzaW9uIjoiMC4wLjIiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJoYXNoZWRSZWtvcmRWMDAyIjp7ImRhdGEiOnsiYWxnb3JpdGhtIjoiU0hBMl8yNTYiLCJkaWdlc3QiOiJyUDlia3lBdExlcDF0cmlJeTBDVHU4aTR1ZXIwSzZ2Y1VCVmg5cGNETzAwPSJ9LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FWUNJUURxNCtldUY3Q0wvUVAyUmc1TzdyZk1sdENITk85M3RLRVI1bzM4MkpVOFJ3SWhBUE1yT2QyNVZ5dFlubTdBWHJQRUFjSHlweTBoZ0srZ1FmQ3laS0J6d2QwUSIsInZlcmlmaWVyIjp7ImtleURldGFpbHMiOiJQS0lYX0VDRFNBX1AyNTZfU0hBXzI1NiIsInB1YmxpY0tleSI6eyJyYXdCeXRlcyI6Ik1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRURqVUR2TGlrMDg0TkVNb3lEcVFYQ3FXVEhHOUp4bEozSXhCeVFoYU5taFVEaEVsNWNhUDFmTUE0RHV3QnIrdGJyR3dVMzhwTE9qU05acUlheDJrR2d3PT0ifX19fX19",
+    "checkpoint": "log2025-alpha3.rekor.sigstage.dev\n7606192\n1wM8SjWThAgBMk/FAYoFrVqcp4VVKczhYQ6NvgC8BDQ=\n\n— log2025-alpha3.rekor.sigstage.dev 09OnDPdp1yjVqUkQdMgM5nP/Z8VGyPd6K9ZpMOL9APiO98D8IcXh5xSqcNKKkt7Vd8obslUuUhz4dhwb+caRVIGTXAE=\n— witness.navigli.sunlight.geomys.org o+AP4gAAAABrJtW4NIyxRKlafmOolTCNqvvcvNW9T87yU5YYCDfrrp+KpXDAyc8ldRrwPJcvg/eKoATaHJXrkL9Dx0p78zsqM+iaBg==\n— witness.stagemole.eu Z/euoAAAAABrJtW4nK6hNz5kd8SyKctE5A/dJ5Q/qkp0INg1SSzomuUKJFaPlqpQL0ltoW3V26pnD6lQLdNabCpRbfKdV+JlmnafCw==\n— krabbel.ct.ipng.ch SxDb2AAAAABrJtW4Ym8UYzbSvxu0z2bWeTXOjK1SIEdDZV0O/xTeOvNyMgrDKQAjEITaVgfQGlKZzgboAQQPfHxLZ8Z46w9DUBd5Bg==\n— staging.witness.transparency.goog/ring-any-bells LhqNyQAAAABrJtW467PaP3dd7DCMeH/OvgxbbQXgVr0IAFTgLzqZ8aFm6QQkvmeBoJfAs85Z6llPS1q5dUF0iaWec7yEVTIugsb0Dg==\n",
+    "log_index": 7606191,
+    "proof": [
+      "04af2d88265b067238e77f3884fc8e2367a401bbe3aebdfc482381a51e491981",
+      "1a7f9057ff94836824b4443e497872f300d186ee01051234c8c5f6e4785c26d8",
+      "503a9f4b67ee044013b61e585e14795d16ec0313d5cf3d9a947b4b1eb9a3115b",
+      "3487ac91def393d0d298fb137d1912719a9f8ab65c925d1d3882e8ea52510bca",
+      "d6e400e4dcde1d3a07181c85397fc5fe45d10adc317ebc4b76a7f3053d846b87",
+      "6e1383200dfebfb501c45a45a22e8ad551cfd889821e2dd26cde19f3c3cefcf8",
+      "ef0ea3d5f446e68710c4838b21edbd014f04fb9cda15760901b199d30c7ea279",
+      "db232a27ef0c5488bd3c2a15bf01bcc1aff3d2736a4a371c24cce72bdfc72b48",
+      "cc32e12ab3a71bef3ba74bf9f66220775dd98074fb7c04148e416f6f27d6c119",
+      "e6af1e67fb348ab3f3b36532a757c779194ea6accb435c098fddffa927df80cb",
+      "3de67d6622ebf501d6172da6acbed3dbf565f9cd1cfa96760881c0609c3a0173",
+      "b03836111f14c101b424dabf310a028f2fb3de0ae07bdb47e06606df0fcfffe5",
+      "efe8aa40fb64e8a2d66736a780db8e0f3dc950f1c697b217f886f1e5f0ecedb4",
+      "f0ffa1d58bb581caec28129676142dde3161b321ab037aa53259decf34ae6f6f"
+    ]
+  },
+  "logs": [
+    {
+      "alg": "Ed25519",
+      "key": "MCowBQYDK2VwAyEA6wQ5p4SX_qUiXxc8dvCdhYy6daKgVsP7jqk3rInrqPY",
+      "origin": "rekor.test.example"
+    }
+  ],
+  "sig": "MEYCIQDq4-euF7CL_QP2Rg5O7rfMltCHNO93tKER5o382JU8RwIhAPMrOd25VytYnm7AXrPEAcHypy0hgK-gQfCyZKBzwd0Q",
+  "spki": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEDjUDvLik084NEMoyDqQXCqWTHG9JxlJ3IxByQhaNmhUDhEl5caP1fMA4DuwBr-tbrGwU38pLOjSNZqIax2kGgw"
+}

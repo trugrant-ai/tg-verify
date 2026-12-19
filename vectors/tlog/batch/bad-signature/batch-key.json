@@ -1,0 +1,6 @@
+{
+  "alg": "ECDSA-P256",
+  "kid": "w1-tlog-1",
+  "spki": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEDjUDvLik084NEMoyDqQXCqWTHG9JxlJ3IxByQhaNmhUDhEl5caP1fMA4DuwBr-tbrGwU38pLOjSNZqIax2kGgw",
+  "wid": "w1"
+}

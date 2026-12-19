@@ -1,0 +1,22 @@
+{
+  "batch": "{\"cut\":\"2026-12-14T16:00:05.000Z\",\"env\":\"lab\",\"hour\":\"2026-12-14T16:00:00.000Z\",\"kid\":\"w1-tlog-1\",\"prev\":\"e2b05b9c2e3f42ce9813d0ad26842b19765ee250b33c8c5241a117860a5463aa\",\"root\":\"987866fab926b39de814c778e856d5de4f45fb07b300ba122c78ab16edf6f643\",\"seq\":2,\"size\":64,\"type\":\"trugrant-tlog-batch\",\"v\":1,\"wid\":\"w1\"}",
+  "log_entry": {
+    "body": "eyJhcGlWZXJzaW9uIjoiMC4wLjIiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJoYXNoZWRSZWtvcmRWMDAyIjp7ImRhdGEiOnsiYWxnb3JpdGhtIjoiU0hBMl8yNTYiLCJkaWdlc3QiOiJla2g2NlFwSWxvd3pMVVVOZi9FUE9aNnRyR2ovZEZLcnc5WG0xZEJwZkdRPSJ9LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FWUNJUUNWMHdqcTFadnhvTmRPSTdKaTVCZ3FsYndOUUtNUDIxWHNKNzRCRmllTWRRSWhBTTArVWJ2dmZnczU2bkp5ck5xZDd0NDZSK3JJaG1MNmZiT0FHbEk5WCtKZSIsInZlcmlmaWVyIjp7ImtleURldGFpbHMiOiJQS0lYX0VDRFNBX1AyNTZfU0hBXzI1NiIsInB1YmxpY0tleSI6eyJyYXdCeXRlcyI6Ik1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRURqVUR2TGlrMDg0TkVNb3lEcVFYQ3FXVEhHOUp4bEozSXhCeVFoYU5taFVEaEVsNWNhUDFmTUE0RHV3QnIrdGJyR3dVMzhwTE9qU05acUlheDJrR2d3PT0ifX19fX19",
+    "checkpoint": "rekor.test.example\n7\ngQVTDavYuLdrTajP+5sulDBCcAa9v14PDPytzl/DDSY=\n\n— rekor.test.example LdVGaBRVDusoKzLZuhckVlMaarHW8CIAXRxYU5Gh2rK2Dt05oVHEN9qbSnFnYA419L85eh2nPjgwchh5ejGd3Xzw4wE=\n",
+    "log_index": 5,
+    "proof": [
+      "3f039feb91f832edbc8ad0d535b4318071b70b22e6b906c9af708434aebec592",
+      "35b393f1afb612552073cb617829b2f42233379fb0f15067d0e5f5ec40788a23",
+      "38ef955e90e0f434668ad6804b929a5504ef973d12fd0851186f5ba55bd47c6b"
+    ]
+  },
+  "logs": [
+    {
+      "alg": "Ed25519",
+      "key": "MCowBQYDK2VwAyEA6wQ5p4SX_qUiXxc8dvCdhYy6daKgVsP7jqk3rInrqPY",
+      "origin": "rekor.other.example"
+    }
+  ],
+  "sig": "MEYCIQCV0wjq1ZvxoNdOI7Ji5BgqlbwNQKMP21XsJ74BFieMdQIhAM0-Ubvvfgs56nJyrNqd7t46R-rIhmL6fbOAGlI9X-Je",
+  "spki": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEDjUDvLik084NEMoyDqQXCqWTHG9JxlJ3IxByQhaNmhUDhEl5caP1fMA4DuwBr-tbrGwU38pLOjSNZqIax2kGgw"
+}

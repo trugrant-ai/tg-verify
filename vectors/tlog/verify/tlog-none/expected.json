@@ -1,0 +1,13 @@
+{
+  "anchor": null,
+  "args": [
+    "--tlog-require"
+  ],
+  "check": "V5",
+  "code": "tlog_none",
+  "exit": 1,
+  "line": null,
+  "result": "FAIL",
+  "seq": null,
+  "stdout_prefix": "FAIL V5 tlog_none"
+}
