@@ -85,3 +85,72 @@ fn every_verify_vector() {
     let _ = std::fs::remove_dir_all(&tmp);
     assert!(bad.is_empty(), "{} of {} vectors differ:\n{}", bad.len(), dirs.len(), bad.join("\n"));
 }
+
+/// V5 (FORMAT.md 20.145 j): every vector in vectors/tlog/verify, run with --tlog and the
+/// case's "args".
+#[test]
+fn every_tlog_vector() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("vectors/tlog/verify");
+    let tmp = std::env::temp_dir().join(format!("tg-verify-tlog-{}", std::process::id()));
+    std::fs::create_dir_all(&tmp).unwrap();
+    let mut dirs: Vec<_> = std::fs::read_dir(&root).unwrap().map(|e| e.unwrap().path()).collect();
+    dirs.sort();
+    assert!(dirs.len() >= 15, "found only {} tlog vectors", dirs.len());
+    let mut bad = vec![];
+    for d in &dirs {
+        let name = d.file_name().unwrap().to_string_lossy().to_string();
+        let exp = std::fs::read_to_string(d.join("expected.json")).unwrap();
+        let report = tmp.join(format!("{name}.report.json"));
+        let mut cmd = Command::new(env!("CARGO_BIN_EXE_tg-verify"));
+        cmd.arg(d.join("export.jsonl"))
+            .arg(d.join("public-keys.json"))
+            .arg("--report")
+            .arg(&report)
+            .arg("--tlog")
+            .arg(d.join("anchors.json"));
+        if exp.contains("\"--tlog-require\"") {
+            cmd.arg("--tlog-require");
+        }
+        let o = cmd.output().unwrap();
+        let stdout = String::from_utf8_lossy(&o.stdout).trim_end().to_string();
+        let rep = std::fs::read_to_string(&report).unwrap_or_default();
+        let mut why = vec![];
+        let exit = o.status.code().unwrap_or(-1).to_string();
+        if Some(exit.as_str()) != field(&exp, "exit") {
+            why.push(format!("exit {exit}"));
+        }
+        if let Some(s) = field(&exp, "stdout") {
+            if format!("\"{stdout}\"") != s {
+                why.push("stdout".to_string());
+            }
+        }
+        if let Some(p) = field(&exp, "stdout_prefix") {
+            if !stdout.starts_with(&format!("{}:", p.trim_matches('"'))) {
+                why.push("stdout_prefix".to_string());
+            }
+        }
+        for k in ["code", "check", "anchor", "anchors_checked"] {
+            if let Some(want) = field(&exp, k) {
+                let pat = format!("\"{k}\":");
+                let got = rep.find(&pat).map(|i| {
+                    let rest = &rep[i + pat.len()..];
+                    rest[..rest.find([',', '}']).unwrap_or(rest.len())].to_string()
+                });
+                if !(want == "null" && got.is_none()) && got.as_deref() != Some(want) {
+                    why.push(format!("{k}: got {got:?}, want {want}"));
+                }
+            }
+        }
+        if let Some(n) = exp.split("\"notes\": [").nth(1) {
+            let want = n.split(']').next().unwrap().trim().trim_end_matches(',');
+            if !want.is_empty() && !rep.contains(want.lines().last().unwrap().trim()) {
+                why.push("notes".to_string());
+            }
+        }
+        if !why.is_empty() {
+            bad.push(format!("{name}: {} | {stdout}", why.join("; ")));
+        }
+    }
+    let _ = std::fs::remove_dir_all(&tmp);
+    assert!(bad.is_empty(), "{} of {} tlog vectors differ:\n{}", bad.len(), dirs.len(), bad.join("\n"));
+}

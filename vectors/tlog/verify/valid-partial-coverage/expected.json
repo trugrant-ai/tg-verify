@@ -1,0 +1,17 @@
+{
+  "anchors_checked": 4,
+  "approvals_checked": 0,
+  "args": [],
+  "check": null,
+  "checkpoints_checked": 5,
+  "code": null,
+  "entries_checked": 12,
+  "exit": 0,
+  "line": null,
+  "notes": [
+    "V5 covered through checkpoint size 10; 1 later checkpoints not yet anchored"
+  ],
+  "result": "PASS",
+  "seq": null,
+  "stdout": "PASS tenant=lab1 entries=0..11 checkpoints=5 approvals=0 anchors=4"
+}

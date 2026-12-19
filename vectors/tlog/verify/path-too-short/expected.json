@@ -1,0 +1,11 @@
+{
+  "anchor": 2,
+  "args": [],
+  "check": "V5",
+  "code": "tlog_leaf_mismatch",
+  "exit": 1,
+  "line": null,
+  "result": "FAIL",
+  "seq": null,
+  "stdout_prefix": "FAIL V5 anchor=2 tlog_leaf_mismatch"
+}

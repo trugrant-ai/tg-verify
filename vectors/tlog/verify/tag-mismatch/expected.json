@@ -1,0 +1,11 @@
+{
+  "anchor": 1,
+  "args": [],
+  "check": "V5",
+  "code": "tlog_tag_mismatch",
+  "exit": 1,
+  "line": null,
+  "result": "FAIL",
+  "seq": null,
+  "stdout_prefix": "FAIL V5 anchor=1 tlog_tag_mismatch"
+}

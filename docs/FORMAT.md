@@ -9,8 +9,9 @@
 
 This is the published format that tg-verify reads: an export file and a public-keys file. It is
 sections 3 to 7, 10 and 11 of the TruGrant interface contract, version 1.7, copied word for word,
-plus the lab note in 19.1, the report rules in 20.1, 20.2 and 20.23, and the RS256 passkey rules of
-version 1.9 (20.20, in 3.4 and 3.6 below). Section numbers inside the text, such as "plan 6.4" or "8.4", point to
+plus the lab note in 19.1, the report rules in 20.1, 20.2 and 20.23, the RS256 passkey rules of
+version 1.9 (20.20, in 3.4 and 3.6 below), and the transparency log's optional check V5 of
+version 1.37 (20.145). Section numbers inside the text, such as "plan 6.4" or "8.4", point to
 the TruGrant design plan and to other contract sections that are not published here. The
 samples use the published test keys (contract 15.2), which are also in `vectors/samples/samples.json`.
 
@@ -427,6 +428,7 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
 ======================================================================================
 11.1 Command (PINNED HERE): tg-verify <export.jsonl> <public-keys.json> [--report <path>]
   No network, no config, no other input. Default report path: <export.jsonl>.report.json.
+  1.37: optional [--tlog <anchors.json>] [--tlog-require] and check V5 (20.145 j).
 11.2 Checks, in order, stopping at the first failure: V1 chains (6, 7.1), V2 checkpoint
   signatures and prev links (7.3, 7.4, 10.3), V3 Witness threshold (7.4), V4 passkeys and
   approvals (4.6 for each passkey.add, 4.3 a-e for each approval). Matches plan 6.8 v1.5.
@@ -453,6 +455,9 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
       bad_staff_approval (1.17)
   input: not_jsonl, missing_header, bad_order, unknown_rec, unknown_alg,
       unsupported_version, bad_encoding, hash_rec_not_supported, entry_too_large (1.7)
+  V5 (1.37, 20.145 j): tlog_genesis_mismatch, tlog_tag_mismatch, tlog_not_in_export,
+      tlog_leaf_mismatch, tlog_bad_batch_proof, tlog_bad_batch_sig, tlog_entry_mismatch,
+      tlog_bad_log_proof, tlog_bad_log_sig, tlog_none; input: tlog_bad_input
 11.7 Vectors (vectors/verify/): every export vector in 10.4 and every chain, checkpoint and
   approval vector as a whole export, each with expected.json {exit, result, check, seq,
   code}. The plan's AT list maps to: flipped-byte, dropped-entry, swapped-key
@@ -488,6 +493,112 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
 20.30 V4 flags line (step 11; wording DEFAULT, Mo to confirm). One note per approval
   checked, in seq order: "V4 seq=S: UV=u BE=b BS=s". No new
   failure; vectors pin only the V3 note, so no vector changes.
+
+20.145 Public transparency log, as a verifier needs it (contract 1.37; parts e, f, g, l,
+  m and n are about TruGrant's services and are left out here).
+  a) Hashes (all SHA-256; "||" is byte concatenation; hour and times are 3.3 text bytes):
+     salt     = SHA-256("TG-TLOG-SALT-V1" 0x00 || the genesis entry's body bytes)
+     tag_h    = HMAC-SHA256(key = salt, "TG-TLOG-TAG-V1" 0x00 || hour)       (RFC 2104)
+     cp_hash  = SHA-256(checkpoint body bytes)   (the hash 7.1's "prev" uses)
+     commit_h = SHA-256("TG-TLOG-LEAF-V1" 0x00 || tag_h || cp_hash)          (raw 32-byte
+                values, not hex)
+     leaf     = SHA-256(0x00 || tag_h || commit_h); node = SHA-256(0x01 || left || right)
+     hour: the batch hour, a 3.3 time whose minutes, seconds and milliseconds are 0, e.g.
+     "2026-12-19T13:00:00.000Z". The tree is RFC 9162 2.1.1's MTH over the leaves in pair
+     order (sizes need not be powers of two); an inclusion path is RFC 9162 2.1.3.1's
+     PATH(m, D[n]) and is checked by 2.1.3.2's algorithm. The same routine checks the log's
+     own proofs (d). Pairs: one (tag_h, commit_h) per tenant, then random pairs (32 random
+     bytes each half) until the count is a multiple of 64 (at least 64), then all sorted by
+     tag_h bytes ascending (padding sorts in with the rest, so it cannot be told apart).
+  b) Batch body (JCS): {"v":1, "type":"trugrant-tlog-batch", "env":"prod"|"staging"|"lab",
+     "seq": int (1, 2, ... per env; DEFAULT first is 1), "hour": time, "cut": time (when the
+     Witness read its state), "size": int (leaves, padding included), "root": hex32, "prev":
+     hex32 (SHA-256 of the previous batch's body bytes) | null (seq 1 only), "wid": str,
+     "kid": str (the transparency key, 3.8 Witness kid rules)}. Signature: ECDSA-P256 DER
+     over "TG-TLOG-BATCH-V1" 0x0A || body bytes (3.4; high and low S both accepted). The
+     log entry's digest is SHA-256 of those same bytes, so the log checks the signature as
+     a hashedrekord over that digest.
+     Batch file (what the Witness and Mandate serve; also kept in the Witness archive):
+     {"format":"trugrant-tlog-batch-file", "v":1, "body": JCS-str (the batch body), "sig":
+     b64u, "pairs": [[tag_h hex32, commit_h hex32], ...] (leaf order), "log_entry":
+     log entry | null (null until a receipt is accepted)}.
+     Log entry (the log's answer, normalised): {"log_index": int, "body": b64u (the log's
+     canonicalized entry bytes, as returned), "proof": [hex32, ...] (the inclusion path,
+     leaf to root), "checkpoint": str (the log's signed note, exactly as returned)}.
+     From a Rekor v2 answer (POST /api/v2/log/entries, TransparencyLogEntry JSON):
+     log_index = logIndex; body = canonicalizedBody (base64 decoded, then b64u);
+     proof = inclusionProof.hashes (base64 decoded, then hex); checkpoint =
+     inclusionProof.checkpoint.envelope. Every other field is ignored.
+  c) Log keys: {"origin": str, "alg": "Ed25519"|"ECDSA-P256", "key": b64u (DER
+     SubjectPublicKeyInfo)}. Batch keys: {"wid", "kid", "alg": "ECDSA-P256", "spki": b64u}.
+  d) Log entry check (the Witness's receipt check, V5 e, tg tlog check), for a batch body
+     B, its signature S (DER bytes) and the batch key K (SPKI DER bytes); stops at the
+     first failure:
+     1. entry: body decodes to strict JSON (3.2 parse, not required to be JCS) equal in
+        these members, others refused: {"apiVersion":"0.0.2", "kind":"hashedrekord",
+        "spec":{"hashedRekordV002":{"data":{"algorithm":"SHA2_256", "digest": base64 of
+        SHA-256("TG-TLOG-BATCH-V1\n" || B)}, "signature":{"content": base64 of S,
+        "verifier":{"keyDetails":"PKIX_ECDSA_P256_SHA_256", "publicKey":{"rawBytes": base64
+        of K}}}}}}. base64 here is RFC 4648 section 4 with padding (the log's encoding); the
+        decoded bytes are compared.
+     2. note: the checkpoint text is "<origin>\n<size>\n<root base64>\n" then any
+        extension lines, then "\n", then one or more signature lines "— <name>
+        <base64(key id 4 bytes || signature)>\n" ("—" is U+2014). The signed text is
+        everything before the empty line, its last "\n" included. One line must check with
+        a pinned log key whose origin equals both the first line and <name>: Ed25519 key
+        id = SHA-256(origin || 0x0A || 0x01 || 32-byte public key)[0..4], signature 64
+        bytes over the signed text; ECDSA-P256 key id = SHA-256(SPKI DER)[0..4], signature
+        DER ECDSA-SHA256 over the signed text. Other lines (witness cosignatures) are
+        ignored. size is decimal; root decodes to 32 bytes.
+     3. proof: log_index < size; leaf = SHA-256(0x00 || entry body bytes); the proof
+        checks (a, RFC 9162 2.1.3.2) from log_index in size to root.
+     Codes: entry_mismatch (1), bad_log_sig (2, also an unknown origin or an unreadable
+     note), bad_log_proof (3).
+  h) Public-keys file (10.3) optional "tlog": {"genesis_body_hash": hex32 (SHA-256 of the
+     genesis body bytes), "batch_keys": [batch key], "logs": [log key]}. Readers without V5
+     ignore it. tg export --tlog fills it from the export's genesis and GET /tlog/v1/info;
+     the tenant keeps its own copy from onboarding and compares (DEFAULT, runbook).
+  i) Anchors file (tg export --tlog writes <export>.tlog.json): {"format":
+     "trugrant-tlog-anchors", "v":1, "env": str, "anchors": [{"batch": JCS-str (batch
+     body), "sig": b64u, "leaf_index": int, "tag": hex32, "cp_hash": hex32, "path":
+     [hex32, ...] (leaf to batch root), "log_entry": log entry}]}, one per batch whose leaf
+     for this tenant is a checkpoint in the export, in seq order. DEFAULT: the export's
+     end is not extended to the next anchored checkpoint; later checkpoints are V5's note.
+  j) tg-verify (11.1): tg-verify <export.jsonl> <public-keys.json> [--report <path>]
+     [--tlog <anchors.json>] [--tlog-require]. Still no network and no config. V5 runs
+     after V4 only with --tlog: (a) the public-keys file has "tlog" and SHA-256 of the
+     export's genesis body equals genesis_body_hash (tlog_genesis_mismatch; no "tlog" or
+     no genesis in the export (from > 0 without the seq 0 key line cannot happen: 10.1's
+     key prelude always holds genesis) -> tlog_bad_input); per anchor in file order: (b)
+     tag recomputed from the genesis and the batch's hour (tlog_tag_mismatch); (c) cp_hash
+     is SHA-256 of a checkpoint body in the export (tlog_not_in_export); (d) commit_h and
+     the leaf recomputed, the path checks from leaf_index in the batch's size to its root
+     (tlog_leaf_mismatch for a bad index or path length, tlog_bad_batch_proof for a path
+     that does not reach the root); (e) the batch's wid and kid name a pinned batch key
+     and the signature checks (tlog_bad_batch_sig); (f) d 1 (tlog_entry_mismatch), d 2
+     (tlog_bad_log_sig), d 3 (tlog_bad_log_proof). With --tlog-require and no anchor:
+     tlog_none. A malformed anchors file or tlog object: tlog_bad_input (exit 2, check
+     "input"). Report and stdout: the PASS line gains " anchors=N" with --tlog; the report
+     gains "anchors_checked": int with --tlog (DEFAULT; absent without it); failure check
+     "V5". Coverage note (PASS): "V5 covered through checkpoint size N; M later
+     checkpoints not yet anchored" (M > 0), or "V5 covered every checkpoint" (DEFAULT
+     wording), or with no anchors and no --tlog-require "V5: no anchored checkpoint".
+     11.6 gains V5: tlog_genesis_mismatch, tlog_tag_mismatch, tlog_not_in_export,
+     tlog_leaf_mismatch, tlog_bad_batch_proof, tlog_bad_batch_sig, tlog_entry_mismatch,
+     tlog_bad_log_proof, tlog_bad_log_sig, tlog_none; input: tlog_bad_input.
+  k) tg tlog check --keys <public-keys.json> --export <file>... [--batches <dir>]
+     [--url <base>] [--from-seq N]: each export must pass V1 to V4 first (tg-core's
+     verify). Batch files come from <dir> (files <seq>.json, a mirror) or GET <base>/tlog/
+     v1/batches/<env>/<seq> (base default TG_URL; env from the public-keys tlog object's
+     use, DEFAULT: from /tlog/v1/info or the first batch file read). It checks: every
+     batch's log_entry (d) and batch signature, its pairs rebuild its root, and the
+     batches form one prev chain (broken_chain); then for each hour from the first to the
+     last checkpoint time the exports cover: the tenant's tag must appear exactly once
+     (duplicate_tag: a fork) and its commit_h must match a checkpoint of the tenant's own
+     history (foreign_leaf: a fork) whose time is at or before the batch cut; an hour with
+     no batch is missing_hour (a gap); hours outside the exports are "not checked". Output
+     one line per finding with the batch seq, the log index and the hour; exit 0 clean, 1
+     a finding, 2 bad input.
 ```
 
 # Verification details (contract 1.7)
@@ -651,6 +762,32 @@ approvals are named; the signer counts them.
 - For FAIL and BAD_INPUT, `expected.json` gives `stdout_prefix`, the line up to the colon.
   The message after it is free text. For a public-keys problem the prefix is
   `BAD_INPUT public-keys <code>`.
+
+## V-8. V5 (contract 1.37, 20.145 j; vectors/tlog/verify/)
+
+- V5 runs only with `--tlog`, after V4 passed. It first reads the public-keys file's `tlog`
+  object and the anchors file (either missing or malformed: BAD_INPUT, check `input`, code
+  `tlog_bad_input`, stdout prefix `BAD_INPUT tlog tlog_bad_input`), then compares the
+  genesis pin, then checks each anchor in file order in the order of 20.145 j (b) to (f),
+  stopping at the first failure.
+- A V5 failure is check `V5` with `seq` and `line` null and `failure.anchor` the anchor's
+  index in the file (0-based), or null for `tlog_genesis_mismatch` and `tlog_none`. stdout:
+  `FAIL V5 anchor=<i> <code>: ...`, or `FAIL V5 <code>: ...` without an anchor. With
+  `--tlog`, every failure object carries `anchor` (null when none applies).
+- PASS with `--tlog`: stdout gains ` anchors=<n>`, the report gains `anchors_checked`, and
+  the coverage note is the last note: `V5 covered every checkpoint`, `V5 covered through
+  checkpoint size <N>; <M> later checkpoints not yet anchored` (N the largest size of an
+  anchored checkpoint, M the checkpoints in the export above it), or
+  `V5: no anchored checkpoint`.
+- `expected.json` of a V5 case also holds `args` (the options after `--tlog <anchors.json>`,
+  e.g. `["--tlog-require"]`), `anchors_checked` for PASS and `anchor` for a failure.
+- The fork check of 20.145 k is not part of tg-verify (it needs the published batch files as
+  a third input); its vectors are in `vectors/tlog/check/`, each with `batches/<seq>.json`
+  and the findings `tg tlog check` reports. Anyone can write the check from 20.145 k.
+- Test names: transparency key `witness-tlog-1` (wid `w1`, kid `w1-tlog-1`), test log key
+  `rekor-test-log` (Ed25519, origin `rekor.test.example`). `vectors/tlog/log-entry/
+  valid-sigstore-staging/answer.json` is one real answer of Sigstore's staging Rekor v2,
+  frozen.
 
 ## V-9. Names and test data the vectors pin
 

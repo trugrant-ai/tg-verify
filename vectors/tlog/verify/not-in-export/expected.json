@@ -1,0 +1,11 @@
+{
+  "anchor": 3,
+  "args": [],
+  "check": "V5",
+  "code": "tlog_not_in_export",
+  "exit": 1,
+  "line": null,
+  "result": "FAIL",
+  "seq": null,
+  "stdout_prefix": "FAIL V5 anchor=3 tlog_not_in_export"
+}

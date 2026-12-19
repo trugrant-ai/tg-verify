@@ -1,0 +1,11 @@
+{
+  "anchor": null,
+  "args": [],
+  "check": "input",
+  "code": "tlog_bad_input",
+  "exit": 2,
+  "line": null,
+  "result": "BAD_INPUT",
+  "seq": null,
+  "stdout_prefix": "BAD_INPUT tlog tlog_bad_input"
+}

@@ -5,11 +5,18 @@ and answers PASS or FAIL. A FAIL names the entry and the check that failed. It n
 network, no configuration and nothing from TruGrant beyond those two files.
 
 ```
-tg-verify <export.jsonl> <public-keys.json> [--report <path>]
+tg-verify <export.jsonl> <public-keys.json> [--report <path>] [--tlog <anchors.json>] [--tlog-require]
 ```
 
 Four checks, in order: V1 chain, V2 checkpoint signatures, V3 Witness cosignatures, V4 passkey
 approvals. Exit codes: 0 PASS, 1 FAIL, 2 bad input.
+
+Optional V5, with `--tlog`: the anchors file (`tg export --tlog` writes it next to the export)
+proves offline that each anchored checkpoint is in a batch signed by the Witness and recorded
+in a public transparency log (Sigstore's Rekor v2). It needs the `tlog` object in the
+public-keys file: the genesis pin, the Witness's batch keys and the log keys. Keep your own
+copy of that object from onboarding. `--tlog-require` fails when nothing is anchored.
+FORMAT.md 20.145 also describes the fork check (`tg tlog check`), which anyone can write.
 
 - Format: [`docs/FORMAT.md`](docs/FORMAT.md).
 - Golden test vectors: [`vectors/`](vectors/README.md). They are a byte-exact copy of the
@@ -132,11 +139,11 @@ network call.
 ## Build and test
 
 Build: `cargo build --release --locked` gives `target/release/tg-verify`. `cargo test --release` runs
-every vector in `vectors/verify/` and compares the exit code, stdout and report with its
+every vector in `vectors/verify/` (and, with `--tlog`, in `vectors/tlog/verify/`) and compares the exit code, stdout and report with its
 `expected.json`.
 
 The program is in `src/` (Rust, under about 2,000 lines): `json.rs` strict JSON and JCS,
-`crypto.rs` hashes and signature checks, `check.rs` the input pass and V1 to V4, `main.rs`
+`crypto.rs` hashes and signature checks, `check.rs` the input pass and V1 to V4, `tlog.rs` V5, `main.rs`
 the command line and report. Its only dependencies are `sha2`, `p256`, `ed25519-dalek`,
 `base64` and `crypto-bigint` (RSA for RS256 passkeys), all from crates.io. It depends on nothing in the trugrant repo.
 

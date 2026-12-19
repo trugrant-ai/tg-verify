@@ -1,0 +1,11 @@
+{
+  "anchor": null,
+  "args": [],
+  "check": "V5",
+  "code": "tlog_genesis_mismatch",
+  "exit": 1,
+  "line": null,
+  "result": "FAIL",
+  "seq": null,
+  "stdout_prefix": "FAIL V5 tlog_genesis_mismatch"
+}

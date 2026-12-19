@@ -33,6 +33,7 @@ section 15): every piece must give exactly the results in `expected.json`.
 | capability-urls | `input.json`, `expected.json` | links that carry their own access (20.32, DP-10): built-in and profile patterns, strip mode, count and hosts |
 | gate-mandate | `witness_keys.json`, `genesis.json`, `keys-<n>.json`, `bundle.json`, `expected.json`; samples: `event.txt` or `request.json` | the Gate's genesis check (13.0), key-change walk (13.0a), bundle check with the keys it trusts (12.5), control-stream framing (13.1) and heartbeat (13.2) |
 | verify | `<area>--<case>/` copies of every record case above | tg-verify end to end (11.7) |
+| tlog | `hashes/`, `tree/<n>-leaves/`, `batch/<case>/`, `log-entry/<case>/`; `verify/<case>/`: `export.jsonl`, `public-keys.json`, `anchors.json`, `expected.json`; `check/<case>/`: plus `batches/<seq>.json` | the public transparency log (20.145, OB-17): salt, tags and batch trees, the batch signature, the log entry check, tg-verify `--tlog` (V5) and the fork check of `tg tlog check` |
 | samples | `samples.json` | the contract's samples, regenerated with the 15.2 keys |
 
 `expected.json` for record cases holds `exit`, `result`, `check`, `seq`, `line` and `code` (contract 11.7).

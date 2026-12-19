@@ -1,0 +1,25 @@
+{
+  "cp_hash": "c710a9cdbd7c860cc3a70c26a8b272b097adcc0b1c9e0983ad4252246f2e1f38",
+  "hmac_rfc4231_2": "5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843",
+  "hours": [
+    {
+      "commit": "cc151e23e1f642f56eb95bd13af0c3a2e858e8df22aec96b52b731dd9310aa0e",
+      "hour": "2026-12-14T15:00:00.000Z",
+      "leaf": "5224b712ad4dbf278a55946d7af2e8d71a7c5a3fcbfdcc3eeedc89bcd9f3dfe4",
+      "tag": "64070695fa146e998346fd18e3092b0a5a253741216daaf12c841c6c3b665887"
+    },
+    {
+      "commit": "f9665982a72a7779e5b93874b7f6e269f972c3c98f1cfb2991c4f986e8db62cb",
+      "hour": "2026-12-14T16:00:00.000Z",
+      "leaf": "c87fd41c405e0fabb7263edf721bfdbbe3b221cf09ed1f6849fac58f97ac05e1",
+      "tag": "85abeef3f2d3635b6087eebd1197a2aaa2884a0679c37e0d7889e762d036d3a0"
+    },
+    {
+      "commit": "be2616f8a9fd5867905686505d3680f0acb58220c5af771930598c2ec5b15bb3",
+      "hour": "2026-12-19T13:00:00.000Z",
+      "leaf": "6aa0b46de34947daef5133a63666fb2f08bac25abf300e2ead854c4d9dfbeed7",
+      "tag": "69010e0105b84d16fc6ab6cbbaeb9faf4506b014079c5f4b928d6154edbea973"
+    }
+  ],
+  "salt": "06f6992dcdabd3761ead6f55e546317c71c90488f5dc6fb174a5e5711feee504"
+}
