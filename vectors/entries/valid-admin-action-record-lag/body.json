@@ -1,0 +1,1 @@
+{"actor":"p_ana","after_hash":"73a337a6b8b814135c79d8d77b6aff8e3e45695641d5d4cd9b777dcaa425c13c","before_hash":"298f7e90007b21b180d5e07bf114076edca73b176505bfb4d5432c27a78e4431","origin":"mandate:m1-7b2d","target":"record_lag","tenant":"lab1","time":"2026-12-14T15:00:09.600Z","type":"admin.action","v":1,"what":"settings.record_lag"}
