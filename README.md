@@ -135,7 +135,7 @@ Build: `cargo build --release --locked` gives `target/release/tg-verify`. `cargo
 every vector in `vectors/verify/` and compares the exit code, stdout and report with its
 `expected.json`.
 
-The program is in `src/` (Rust, under about 1,500 lines): `json.rs` strict JSON and JCS,
+The program is in `src/` (Rust, under about 2,000 lines): `json.rs` strict JSON and JCS,
 `crypto.rs` hashes and signature checks, `check.rs` the input pass and V1 to V4, `main.rs`
 the command line and report. Its only dependencies are `sha2`, `p256`, `ed25519-dalek`,
 `base64` and `crypto-bigint` (RSA for RS256 passkeys), all from crates.io. It depends on nothing in the trugrant repo.
