@@ -253,6 +253,11 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
   first retired). A verifier applies key events in order (5.3), so the kid is in force
   again from the second change, and the public-keys file lists it twice (valid_from_seq
   of each add); nothing new to check (vectors verify/export--key-flip-there-and-back).
+  1.29 (contract 20.42 a, f): a refused drill start is an entry, type "drill.refused":
+  by (person_id), via ("console" or "cli"), reason (a code such as passkey_required or
+  drill_running), kind, and timer_s and approval_ref when there are. Not a key entry and
+  no approval of its own: a verifier chains and hashes it as any other entry; nothing
+  new to check (vectors entries/valid-drill-refused, entries/valid-drill-refused-approved).
 5.4 Samples (real bytes and hashes; produced by the step 0 generator's first draft):
   seq 0, genesis (test keys from 15.2):
   {"checkpoint_policy":{"every_entries":1000,"every_seconds":10},"customer_keys":[{"alg":"ECDSA-P256","kid":"arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000001","spki":"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEBXbMP9t5kEd5-IlxSDU5yKtkmdlYrYv1npPFhjpm4tYeHTC2k4M65KgboEETrAxKgIib645GCTjV6gMiMEdqXA"}],"first_admin":{"alg":-7,"credential_id":"1w8DATnzwi85Ucip88iukg","idp_proof_ref":"onboarding-invite","person_id":"p_owner","public_key_cose":"pQECAyYgASFYICSFDp068ysf8fiNBT21A46xkzKgQuoRcOUN5G4KSxtPIlggnz_uCy2Jgyy55t007CvQ4rrEnCq1PL7B6LbPa1j7ERw","roles":["admin"]},"origin":"mandate:m1-7b2d","tenant":"lab1","time":"2026-12-14T15:00:00.000Z","type":"genesis","v":1,"webauthn":{"origins":["https://app.example-tg.com"],"rp_id":"example-tg.com"},"witness_threshold":1,"witnesses":[{"alg":"ECDSA-P256","kid":"w1-k1","spki":"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEEzDzwMc8jPNH2BM2DQDS6_TctMonyBovhrho1FtSzyTPYAIBCQ6zxS_JgW_EJFCVdltT64UbxElag9PeWXoJjQ","wid":"w1"}]}
