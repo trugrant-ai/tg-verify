@@ -27,6 +27,7 @@
     "rate_limited": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"too many failed attempts; try again later\",\"reason\":\"rate_limited\",\"tg_outcome\":\"deny\"}",
     "request_too_large": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this request is too large for TruGrant to check\",\"reason\":\"request_too_large\",\"tg_outcome\":\"deny\"}",
     "response_over_scan_cap": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the answer to this call is too large for TruGrant to check and needs an approval\",\"reason\":\"response_over_scan_cap\",\"tg_outcome\":\"deny\"}",
+    "review_overdue": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the agent's periodic owner review is overdue\",\"reason\":\"review_overdue\",\"tg_outcome\":\"deny\"}",
     "rule_denied": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"a rule denies this call\",\"reason\":\"rule_denied\",\"tg_outcome\":\"deny\"}",
     "session_ended": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this session was ended; open a new one\",\"reason\":\"session_ended\",\"tg_outcome\":\"deny\"}",
     "spend_cap": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"a spending cap for this agent is reached\",\"reason\":\"spend_cap\",\"tg_outcome\":\"deny\"}",

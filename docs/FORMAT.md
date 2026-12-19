@@ -265,6 +265,15 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
   entries/valid-action-decision-rule-trial). New policy vectors (rule fields access, mode
   and mode_until; hold and notify rules apply only under an allow rule) are for decide()
   implementations, not for the verifier.
+  1.31 (contract 20.58, ID-10 periodic owner review): two entry types. "agent.review":
+  agent_id, person_id (the owner), outcome ("confirmed" or "retire"), agent_hash,
+  bundle_version, rule_ids, and note when given. "agent.review_overdue": agent_id,
+  owner_person_id, reason ("due", "idle" or "retire"), flagged_at, due_at. The schedule
+  change writes admin.action "settings.reviews". None is a key entry or carries an
+  approval: a verifier chains and hashes them as any other entry; nothing new to check
+  (vectors entries/valid-agent-review, valid-agent-review-retire,
+  valid-agent-review-overdue, valid-admin-action-reviews). The policy vectors
+  review-overdue-* and the reason code review_overdue are for decide() implementations.
 5.4 Samples (real bytes and hashes; produced by the step 0 generator's first draft):
   seq 0, genesis (test keys from 15.2):
   {"checkpoint_policy":{"every_entries":1000,"every_seconds":10},"customer_keys":[{"alg":"ECDSA-P256","kid":"arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000001","spki":"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEBXbMP9t5kEd5-IlxSDU5yKtkmdlYrYv1npPFhjpm4tYeHTC2k4M65KgboEETrAxKgIib645GCTjV6gMiMEdqXA"}],"first_admin":{"alg":-7,"credential_id":"1w8DATnzwi85Ucip88iukg","idp_proof_ref":"onboarding-invite","person_id":"p_owner","public_key_cose":"pQECAyYgASFYICSFDp068ysf8fiNBT21A46xkzKgQuoRcOUN5G4KSxtPIlggnz_uCy2Jgyy55t007CvQ4rrEnCq1PL7B6LbPa1j7ERw","roles":["admin"]},"origin":"mandate:m1-7b2d","tenant":"lab1","time":"2026-12-14T15:00:00.000Z","type":"genesis","v":1,"webauthn":{"origins":["https://app.example-tg.com"],"rp_id":"example-tg.com"},"witness_threshold":1,"witnesses":[{"alg":"ECDSA-P256","kid":"w1-k1","spki":"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEEzDzwMc8jPNH2BM2DQDS6_TctMonyBovhrho1FtSzyTPYAIBCQ6zxS_JgW_EJFCVdltT64UbxElag9PeWXoJjQ","wid":"w1"}]}
