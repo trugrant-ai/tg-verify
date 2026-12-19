@@ -1,0 +1,8 @@
+{
+  "note": "each key in force is signed through its own role; keys absent: the top-level fields serve the top-level key only",
+  "ok": true,
+  "sign_with": {
+    "arn:aws:kms:us-east-2:444455556666:key/0b1c2d3e-0000-4000-8000-0000000000c2": "arn:aws:iam::444455556666:role/TruGrantSigner-lab1",
+    "arn:aws:kms:us-east-2:803220662768:key/0b1c2d3e-0000-4000-8000-000000000001": "arn:aws:iam::803220662768:role/TruGrantSigner-lab1"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "broker_role_arn": "arn:aws:iam::803220662768:role/TruGrantBroker-lab1",
+  "check": {
+    "broker_role_arn": "arn:aws:iam::444455556666:role/TruGrantBroker-lab1",
+    "flip_id": "kf_0a1b2c3d4e5f6a7b",
+    "requested": 1797000000000,
+    "seal_key_arn": "arn:aws:kms:us-east-2:444455556666:key/0b1c2d3e-0000-4000-8000-0000000000c3"
+  },
+  "seal_key_arn": null,
+  "tenant": "lab1",
+  "v": 1
+}

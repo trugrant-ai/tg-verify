@@ -1,0 +1,4 @@
+{
+  "prefix": "TG-KEYCHECK-V1\n",
+  "statement": "{\"kid\":\"arn:aws:kms:us-east-2:444455556666:key/0b1c2d3e-0000-4000-8000-0000000000c2\",\"tenant\":\"lab1\",\"time\":\"2026-12-19T03:00:00.000Z\",\"v\":1}"
+}
