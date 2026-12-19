@@ -1,0 +1,26 @@
+{
+  "gate": "g1-4c9e",
+  "health": {
+    "status": "ok"
+  },
+  "tenants": [
+    {
+      "bundle_version": 2,
+      "counters": {},
+      "drill": {
+        "drill_id": "dr_5e1f0a2b3c4d6e7f",
+        "fail_closed_after_ms": 62480,
+        "kind": "kms",
+        "kms_calls_refused": 4,
+        "lifted_after_ms": 90000,
+        "mandate_calls_refused": 0,
+        "recovered_after_ms": 3120,
+        "set_at": "2026-12-14T15:00:08.900Z"
+      },
+      "key_count": 1,
+      "sessions": 1,
+      "tenant": "lab1"
+    }
+  ],
+  "v": 1
+}
