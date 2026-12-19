@@ -1,0 +1,16 @@
+{
+  "approver_set": null,
+  "autonomy_applied": "act_on_own",
+  "hold_ttl_s": null,
+  "limit_ids": [],
+  "mode": "enforce",
+  "outcome": "notify",
+  "reason": null,
+  "required": null,
+  "review_window_s": 3600,
+  "reviewers": "as-approvers",
+  "rule_ids": [
+    "r-notify-audit"
+  ],
+  "suspend_agent": false
+}
