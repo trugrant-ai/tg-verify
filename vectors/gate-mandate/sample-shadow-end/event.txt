@@ -1,0 +1,3 @@
+event: ShadowEnd
+data: {"seq":9,"tenant":"lab1","v":1,"version":3,"why":"promoted"}
+

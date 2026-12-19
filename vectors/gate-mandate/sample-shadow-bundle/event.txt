@@ -1,0 +1,3 @@
+event: ShadowBundle
+data: {"ends_at":"2026-12-28T15:00:00.000Z","hash":"27ff7e83d852f63519631658227e7f7dbb99fadb572b7693747d5882f83ee603","seq":8,"tenant":"lab1","v":1,"version":3}
+
