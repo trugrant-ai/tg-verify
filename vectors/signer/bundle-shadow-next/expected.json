@@ -1,0 +1,78 @@
+{
+  "response": {
+    "sigs": [
+      {
+        "alg": "ECDSA-P256",
+        "kid": "arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000002",
+        "sig": "MEQCIF8EWhGQwBHoIuvyxY_RwtYND1xIDSZH11V4kcWwNwpEAiAlFloxJ6fOW58wQYAFZKdc_AJozfQ69rPJMTfVLZo4jQ"
+      }
+    ],
+    "v": 1
+  },
+  "state_after": {
+    "admin_quorum": {
+      "admins": 2,
+      "keys": 2,
+      "resume": 1,
+      "rules": 1
+    },
+    "bundle": {
+      "change_summary_hash": "3f2a5aa1a7e36386a0d70db170f58701f3074ec8ec17f29862b86344ff78ca29",
+      "customer_keys": [
+        "arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000002"
+      ],
+      "hash": "b03cdc2d976fe8d0dfe430407af38a56831019b4e534cce87cef4319b2eab972",
+      "version": 1,
+      "witness_ids": [
+        "w1"
+      ],
+      "witness_threshold": 1
+    },
+    "key_bodies": [
+      {
+        "body": "{\"checkpoint_policy\":{\"every_entries\":1000,\"every_seconds\":10},\"customer_keys\":[{\"alg\":\"ECDSA-P256\",\"kid\":\"arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000001\",\"spki\":\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEBXbMP9t5kEd5-IlxSDU5yKtkmdlYrYv1npPFhjpm4tYeHTC2k4M65KgboEETrAxKgIib645GCTjV6gMiMEdqXA\"}],\"first_admin\":{\"alg\":-7,\"credential_id\":\"1w8DATnzwi85Ucip88iukg\",\"idp_proof_ref\":\"onboarding-invite\",\"person_id\":\"p_owner\",\"public_key_cose\":\"pQECAyYgASFYICSFDp068ysf8fiNBT21A46xkzKgQuoRcOUN5G4KSxtPIlggnz_uCy2Jgyy55t007CvQ4rrEnCq1PL7B6LbPa1j7ERw\",\"roles\":[\"admin\"]},\"origin\":\"mandate:m1-7b2d\",\"tenant\":\"lab1\",\"time\":\"2026-12-14T15:00:00.000Z\",\"type\":\"genesis\",\"v\":1,\"webauthn\":{\"origins\":[\"https://app.example-tg.com\"],\"rp_id\":\"example-tg.com\"},\"witness_threshold\":0,\"witnesses\":[]}",
+        "seq": 0
+      },
+      {
+        "body": "{\"approved_by\":[\"mandate:m1-7b2d/111\",\"mandate:m1-7b2d/112\"],\"change\":{\"add_customer_keys\":[{\"alg\":\"ECDSA-P256\",\"kid\":\"arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000002\",\"spki\":\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEidXi9L6O-_OqoeIgF4sfNxbrHNeU9Vk9tOgOc5zwYS4rYZ7SKL86BHNhEvdpvxpTzlgLnugqkyquJ-W1aNGAaQ\"}],\"add_witnesses\":[],\"retire_customer_kids\":[\"arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000001\"],\"retire_witness_kids\":[]},\"origin\":\"mandate:m1-7b2d\",\"tenant\":\"lab1\",\"time\":\"2026-12-14T15:00:03.001Z\",\"type\":\"key.change\",\"v\":1}",
+        "seq": 10
+      }
+    ],
+    "last": {
+      "body_hash": "9f2b803378720be0c5a2e51b7136bcdae195b2a92bb032b970677a850b4b954d",
+      "head": "9c118b8c9267e7571b182952ae6f48a28a602a05c1292338a3ddf0ae4b938cfd",
+      "key_count": 3,
+      "key_head": "31ea534a9b397f225991cc0380ec77dfd33f895fa560768013409186705134cb",
+      "size": 11
+    },
+    "people_keys": [
+      {
+        "credential_id": "1w8DATnzwi85Ucip88iukg",
+        "person_id": "p_owner",
+        "public_key_cose": "pQECAyYgASFYICSFDp068ysf8fiNBT21A46xkzKgQuoRcOUN5G4KSxtPIlggnz_uCy2Jgyy55t007CvQ4rrEnCq1PL7B6LbPa1j7ERw",
+        "roles": [
+          "admin"
+        ]
+      },
+      {
+        "credential_id": "Lbq10Nm4KI-5BjB61gwrPg",
+        "person_id": "p_dee",
+        "public_key_cose": "pQECAyYgASFYIMo-CUoYrZ8MHpl5fM5vky84z3vK-AUoPk8FUqeCGEhdIlggb6bFX7KlinrQtu3T63PzQQzpJw3FjuFCF4uRZYyfhiU",
+        "roles": [
+          "admin"
+        ]
+      },
+      {
+        "credential_id": "-n52cICde29Z9G02dQ4XLw",
+        "person_id": "p_ana",
+        "public_key_cose": "pQECAyYgASFYIF6afdCP-0nC_g6gvhKAS4jsoeDacpu64pDvwvWyR3h9IlggOD7H8mSuUGFjKMK8C5f8VUBVPNxEXJXHh9XUtPWYXZM",
+        "roles": [
+          "approver"
+        ]
+      }
+    ],
+    "tenant": "lab1",
+    "v": 1
+  },
+  "status": 200
+}
