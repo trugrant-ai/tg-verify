@@ -15,6 +15,57 @@ approvals. Exit codes: 0 PASS, 1 FAIL, 2 bad input.
 - Golden test vectors: [`vectors/`](vectors/README.md). They are a byte-exact copy of the
   TruGrant contract's vectors, and `vectors/MANIFEST.sha256` lists every file.
 
+## Install
+
+Every release has a static binary per platform, `SHA256SUMS` and its Sigstore signature
+(`SHA256SUMS.sigstore.json`, with `SHA256SUMS.sig` and `SHA256SUMS.pem` beside it). The
+release workflow, [`.github/workflows/release.yml`](.github/workflows/release.yml), signs
+with GitHub's OIDC identity and records the signature in the public Rekor log: there is no
+private key to trust, only this workflow at a `v*` tag of this repository. Checking the
+signature needs [cosign](https://docs.sigstore.dev/cosign/system_config/installation/) 2.x or
+later; tg-verify itself needs nothing.
+
+| Platform | File |
+|---|---|
+| Linux x86-64 (static) | `tg-verify-x86_64-unknown-linux-musl` |
+| Linux arm64 (static) | `tg-verify-aarch64-unknown-linux-musl` |
+| macOS Intel | `tg-verify-x86_64-apple-darwin` |
+| macOS Apple silicon | `tg-verify-aarch64-apple-darwin` |
+| Windows x86-64 | `tg-verify-x86_64-pc-windows-msvc.exe` |
+
+Linux and macOS (set `t` to your platform's name from the table):
+
+```sh
+t=x86_64-unknown-linux-musl
+base=https://github.com/trugrant-ai/tg-verify/releases/latest/download
+curl -fsSL --remote-name-all "$base/tg-verify-$t" "$base/SHA256SUMS" "$base/SHA256SUMS.sigstore.json"
+cosign verify-blob SHA256SUMS --bundle SHA256SUMS.sigstore.json \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+  --certificate-identity-regexp '^https://github\.com/trugrant-ai/tg-verify/\.github/workflows/release\.yml@refs/tags/v'
+sha256sum -c --ignore-missing SHA256SUMS     # macOS: shasum -a 256 -c --ignore-missing SHA256SUMS
+chmod +x "tg-verify-$t"
+sudo mv "tg-verify-$t" /usr/local/bin/tg-verify
+```
+
+`cosign` prints `Verified OK` and `sha256sum` prints `tg-verify-<platform>: OK`; stop if
+either does not. For a fixed version, replace `latest/download` with `download/v<version>`,
+for example `https://github.com/trugrant-ai/tg-verify/releases/download/v1.7.0`.
+
+Windows (PowerShell):
+
+```powershell
+$base = "https://github.com/trugrant-ai/tg-verify/releases/latest/download"
+$f = "tg-verify-x86_64-pc-windows-msvc.exe"
+foreach ($n in $f, "SHA256SUMS", "SHA256SUMS.sigstore.json") { Invoke-WebRequest "$base/$n" -OutFile $n }
+cosign verify-blob SHA256SUMS --bundle SHA256SUMS.sigstore.json `
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com `
+  --certificate-identity-regexp '^https://github\.com/trugrant-ai/tg-verify/\.github/workflows/release\.yml@refs/tags/v'
+$want = ((Select-String -Path SHA256SUMS -SimpleMatch $f).Line -split '\s+')[0]
+$got = (Get-FileHash $f -Algorithm SHA256).Hash.ToLower()
+if ($got -ne $want) { throw "SHA-256 mismatch: do not run $f" } else { "OK $f" }
+Rename-Item $f tg-verify.exe
+```
+
 ## Worked example
 
 Build it (Rust from `rust-toolchain.toml`; no other setup):
@@ -80,7 +131,7 @@ network call.
 
 ## Build and test
 
-Build: `cargo build --release` gives `target/release/tg-verify`. `cargo test --release` runs
+Build: `cargo build --release --locked` gives `target/release/tg-verify`. `cargo test --release` runs
 every vector in `vectors/verify/` and compares the exit code, stdout and report with its
 `expected.json`.
 
@@ -91,6 +142,26 @@ the command line and report. Its only dependencies are `sha2`, `p256`, `ed25519-
 
 The report (`<export.jsonl>.report.json` unless `--report` names another path) is described in
 FORMAT.md 11.5.
+
+### Rebuild a release binary
+
+The Linux release binaries are reproducible: static (musl), linked with the toolchain's own
+`rust-lld`, with the build paths replaced by fixed prefixes. With the toolchain from
+`rust-toolchain.toml`, on any Linux machine, at the release's tag:
+
+```sh
+git clone https://github.com/trugrant-ai/tg-verify && cd tg-verify
+git checkout v1.7.0
+t=x86_64-unknown-linux-musl    # or aarch64-unknown-linux-musl
+rustup target add $t
+RUSTFLAGS="-C linker=rust-lld --remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo --remap-path-prefix=$PWD=/src" \
+  cargo build --release --locked --target $t
+sha256sum target/$t/release/tg-verify
+```
+
+The hash equals the `tg-verify-<target>` line of that release's `SHA256SUMS`. The macOS and
+Windows binaries are built from the same sources and lock file but linked by the platform's
+own linker, so their hashes are not expected to match a local build.
 
 ## Licence
 

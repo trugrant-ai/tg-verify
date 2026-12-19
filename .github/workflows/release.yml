@@ -1,0 +1,157 @@
+name: release
+# Signed release binaries of tg-verify. A v* tag (the version in Cargo.toml, e.g. v1.7.0)
+# builds tg-verify for five targets on GitHub-hosted runners, writes SHA256SUMS, signs it
+# with Sigstore keyless signing (cosign; GitHub OIDC identity, Rekor transparency log) and
+# publishes a GitHub release with the binaries, SHA256SUMS and its signature.
+#
+# Why keyless: tg-verify is a public trust tool in a public repository. The signature binds
+# SHA256SUMS to this workflow file at a v* tag of this repository, and every signing is in
+# the public Rekor log. There is no long-lived private key to store, rotate or lose, and
+# anyone can read the workflow that signed. What to trust is this identity:
+#   issuer   https://token.actions.githubusercontent.com
+#   subject  https://github.com/trugrant-ai/tg-verify/.github/workflows/release.yml@refs/tags/v<version>
+# Check a download with one command (README "Install"):
+#   cosign verify-blob SHA256SUMS --bundle SHA256SUMS.sigstore.json \
+#     --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+#     --certificate-identity-regexp '^https://github\.com/trugrant-ai/tg-verify/\.github/workflows/release\.yml@refs/tags/v'
+#
+# The workflow adds nothing to tg-verify itself: same sources, same Cargo.lock, no new
+# dependency. The Linux binaries are static (musl), linked with the toolchain's own
+# rust-lld and built with fixed path prefixes, so anyone with the pinned toolchain gets the
+# same bytes (README "Rebuild a release binary").
+#
+# A pull request that changes this file runs the builds only (no signing, no release).
+on:
+  push:
+    tags: ["v*"]
+  pull_request:
+    paths: [".github/workflows/release.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - { target: x86_64-unknown-linux-musl, os: ubuntu-24.04, run: true }
+          - { target: aarch64-unknown-linux-musl, os: ubuntu-24.04-arm, run: true }
+          - { target: x86_64-apple-darwin, os: macos-15, run: false }
+          - { target: aarch64-apple-darwin, os: macos-15, run: true }
+          - { target: x86_64-pc-windows-msvc, os: windows-2025, run: true }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain (pinned in rust-toolchain.toml) and target
+        shell: bash
+        run: |
+          rustup show active-toolchain
+          rustup target add ${{ matrix.target }}
+      - name: Build
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "${{ matrix.target }}" in
+            *-linux-musl)
+              # Static, linked by rust-lld from the toolchain, paths fixed: reproducible.
+              export RUSTFLAGS="-C linker=rust-lld --remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo --remap-path-prefix=$PWD=/src" ;;
+            *-windows-msvc)
+              # The C runtime linked in: no Visual C++ redistributable needed.
+              export RUSTFLAGS="-C target-feature=+crt-static" ;;
+          esac
+          cargo build --release --locked --target ${{ matrix.target }}
+          mkdir dist
+          ext=""; [[ "${{ matrix.target }}" == *windows* ]] && ext=".exe"
+          cp "target/${{ matrix.target }}/release/tg-verify$ext" "dist/tg-verify-${{ matrix.target }}$ext"
+      - name: The binary checks a vector export (where the runner can run it)
+        if: matrix.run
+        shell: bash
+        run: |
+          set -euo pipefail
+          b=$(ls dist/tg-verify-*)
+          out=$("$b" vectors/verify/export--full-from-0/export.jsonl \
+                      vectors/verify/export--full-from-0/public-keys.json --report "$RUNNER_TEMP/r.json")
+          echo "$out"
+          [[ "$out" == PASS* ]]
+          if "$b" vectors/verify/chain--flipped-byte/export.jsonl \
+                  vectors/verify/chain--flipped-byte/public-keys.json --report "$RUNNER_TEMP/r2.json"; then
+            echo "a tampered export passed" >&2; exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tg-verify-${{ matrix.target }}
+          path: dist/
+          if-no-files-found: error
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write   # the GitHub release
+      id-token: write   # GitHub OIDC for keyless signing, this job only
+    steps:
+      - uses: actions/checkout@v4
+      - name: The tag is the version in Cargo.toml
+        run: |
+          v=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
+          test "${GITHUB_REF_NAME}" = "v$v" || { echo "tag ${GITHUB_REF_NAME} but Cargo.toml says $v" >&2; exit 1; }
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tg-verify-*
+          merge-multiple: true
+          path: dist/
+      - name: SHA256SUMS
+        run: |
+          cd dist
+          test "$(ls tg-verify-* | wc -l)" -eq 5
+          sha256sum tg-verify-* > SHA256SUMS
+          cat SHA256SUMS
+      - uses: sigstore/cosign-installer@v3
+      - name: Sign SHA256SUMS (keyless) and check the signature as a customer would
+        env:
+          ID: https://github.com/${{ github.repository }}/.github/workflows/release.yml@${{ github.ref }}
+        run: |
+          set -euo pipefail
+          cd dist
+          cosign sign-blob --yes --bundle SHA256SUMS.sigstore.json \
+            --output-signature SHA256SUMS.sig --output-certificate SHA256SUMS.pem SHA256SUMS
+          # The detached signature and certificate, from the bundle if this cosign
+          # version writes the bundle only.
+          if [ ! -s SHA256SUMS.sig ]; then
+            jq -er '.messageSignature.signature // .base64Signature' SHA256SUMS.sigstore.json > SHA256SUMS.sig
+          fi
+          if [ ! -s SHA256SUMS.pem ]; then
+            c=$(jq -er '.verificationMaterial.certificate.rawBytes // .verificationMaterial.x509CertificateChain.certificates[0].rawBytes' SHA256SUMS.sigstore.json)
+            { echo "-----BEGIN CERTIFICATE-----"; echo "$c" | fold -w 64; echo "-----END CERTIFICATE-----"; } > SHA256SUMS.pem
+          fi
+          cosign verify-blob SHA256SUMS --bundle SHA256SUMS.sigstore.json \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+            --certificate-identity "$ID"
+          cosign verify-blob SHA256SUMS --bundle SHA256SUMS.sigstore.json \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+            --certificate-identity-regexp '^https://github\.com/trugrant-ai/tg-verify/\.github/workflows/release\.yml@refs/tags/v'
+          sha256sum -c SHA256SUMS
+      - name: Release notes
+        run: |
+          cat > notes.md <<EOF
+          tg-verify ${GITHUB_REF_NAME}, built from ${GITHUB_SHA} by this repository's release workflow.
+
+          Check the download before you run it (cosign, https://docs.sigstore.dev):
+
+          \`\`\`sh
+          cosign verify-blob SHA256SUMS --bundle SHA256SUMS.sigstore.json \\
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com \\
+            --certificate-identity-regexp '^https://github\.com/trugrant-ai/tg-verify/\.github/workflows/release\.yml@refs/tags/v'
+          sha256sum -c --ignore-missing SHA256SUMS
+          \`\`\`
+
+          Install lines for Linux, macOS and Windows: README, "Install".
+          EOF
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --latest --title "tg-verify $GITHUB_REF_NAME" --notes-file notes.md
