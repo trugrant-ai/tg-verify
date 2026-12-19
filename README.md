@@ -22,15 +22,10 @@ FORMAT.md 20.145 also describes the fork check (`tg tlog check`), which anyone c
 - Golden test vectors: [`vectors/`](vectors/README.md). They are a byte-exact copy of the
   TruGrant contract's vectors, and `vectors/MANIFEST.sha256` lists every file.
 
-## Install
+## Download and run
 
-Every release has a static binary per platform, `SHA256SUMS` and its Sigstore signature
-(`SHA256SUMS.sigstore.json`, with `SHA256SUMS.sig` and `SHA256SUMS.pem` beside it). The
-release workflow, [`.github/workflows/release.yml`](.github/workflows/release.yml), signs
-with GitHub's OIDC identity and records the signature in the public Rekor log: there is no
-private key to trust, only this workflow at a `v*` tag of this repository. Checking the
-signature needs [cosign](https://docs.sigstore.dev/cosign/system_config/installation/) 2.x or
-later; tg-verify itself needs nothing.
+Ready-made binaries are on the [latest release](https://github.com/trugrant-ai/tg-verify/releases/latest):
+one file per platform, nothing to install, no Rust needed.
 
 | Platform | File |
 |---|---|
@@ -44,19 +39,45 @@ Linux and macOS (set `t` to your platform's name from the table):
 
 ```sh
 t=x86_64-unknown-linux-musl
+curl -fsSLo tg-verify "https://github.com/trugrant-ai/tg-verify/releases/latest/download/tg-verify-$t"
+chmod +x tg-verify
+./tg-verify export.jsonl public-keys.json
+```
+
+Windows (PowerShell):
+
+```powershell
+Invoke-WebRequest "https://github.com/trugrant-ai/tg-verify/releases/latest/download/tg-verify-x86_64-pc-windows-msvc.exe" -OutFile tg-verify.exe
+.\tg-verify.exe export.jsonl public-keys.json
+```
+
+macOS may refuse a downloaded file the first time; `xattr -d com.apple.quarantine tg-verify`
+clears that. For a fixed version, replace `latest/download` with `download/v<version>`, for
+example `https://github.com/trugrant-ai/tg-verify/releases/download/v1.7.0`.
+
+## Check the signature (optional)
+
+Every release also has `SHA256SUMS` and its Sigstore signature (`SHA256SUMS.sigstore.json`,
+with `SHA256SUMS.sig` and `SHA256SUMS.pem` beside it). The release workflow,
+[`.github/workflows/release.yml`](.github/workflows/release.yml), signs with GitHub's OIDC
+identity and records the signature in the public Rekor log: there is no private key to
+trust, only this workflow at a `v*` tag of this repository. Checking needs
+[cosign](https://docs.sigstore.dev/cosign/system_config/installation/) 2.x or later.
+
+Linux and macOS, in the folder where you downloaded the binary (same `t` as above):
+
+```sh
 base=https://github.com/trugrant-ai/tg-verify/releases/latest/download
 curl -fsSL --remote-name-all "$base/tg-verify-$t" "$base/SHA256SUMS" "$base/SHA256SUMS.sigstore.json"
 cosign verify-blob SHA256SUMS --bundle SHA256SUMS.sigstore.json \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
   --certificate-identity-regexp '^https://github\.com/trugrant-ai/tg-verify/\.github/workflows/release\.yml@refs/tags/v'
 sha256sum -c --ignore-missing SHA256SUMS     # macOS: shasum -a 256 -c --ignore-missing SHA256SUMS
-chmod +x "tg-verify-$t"
-sudo mv "tg-verify-$t" /usr/local/bin/tg-verify
 ```
 
-`cosign` prints `Verified OK` and `sha256sum` prints `tg-verify-<platform>: OK`; stop if
-either does not. For a fixed version, replace `latest/download` with `download/v<version>`,
-for example `https://github.com/trugrant-ai/tg-verify/releases/download/v1.7.0`.
+`cosign` prints `Verified OK` and `sha256sum` prints `tg-verify-<platform>: OK`; do not run
+the binary if either does not. Then `chmod +x "tg-verify-$t"` and, if you like,
+`sudo mv "tg-verify-$t" /usr/local/bin/tg-verify`.
 
 Windows (PowerShell):
 
@@ -73,19 +94,20 @@ if ($got -ne $want) { throw "SHA-256 mismatch: do not run $f" } else { "OK $f" }
 Rename-Item $f tg-verify.exe
 ```
 
+To rebuild a release binary yourself and compare it byte for byte, see
+[Rebuild a release binary](#rebuild-a-release-binary).
+
 ## Worked example
 
-Build it (Rust from `rust-toolchain.toml`; no other setup):
-
-```
-cargo build --release --locked
-```
+The examples use the test exports in this repository (`git clone https://github.com/trugrant-ai/tg-verify`)
+and the `tg-verify` binary downloaded above. If you built it from source instead
+(see [Build from source](#build-from-source)), run `target/release/tg-verify`.
 
 Check a record that is intact. The vectors include whole exports, so you can try it at once:
 
 ```
-$ target/release/tg-verify vectors/verify/export--full-from-0/export.jsonl \
-                           vectors/verify/export--full-from-0/public-keys.json
+$ tg-verify vectors/verify/export--full-from-0/export.jsonl \
+                vectors/verify/export--full-from-0/public-keys.json
 PASS tenant=lab1 entries=0..49 checkpoints=6 approvals=4
 $ echo $?
 0
@@ -94,8 +116,8 @@ $ echo $?
 Now one where a single byte of entry 11 was changed after it was recorded:
 
 ```
-$ target/release/tg-verify vectors/verify/chain--flipped-byte/export.jsonl \
-                           vectors/verify/chain--flipped-byte/public-keys.json
+$ tg-verify vectors/verify/chain--flipped-byte/export.jsonl \
+                vectors/verify/chain--flipped-byte/public-keys.json
 FAIL V1 seq=11 hash_mismatch: entry_hash ce6b2d72...3181 recomputes as f6f18927...2602
 $ echo $?
 1
@@ -126,7 +148,7 @@ FAIL V4 seq=9 bad_signature: passkey signature does not check
 A file that cannot be read or parsed gives exit code 2 and no verdict:
 
 ```
-$ target/release/tg-verify nope.jsonl keys.json
+$ tg-verify nope.jsonl keys.json
 cannot read nope.jsonl: No such file or directory (os error 2)
 $ echo $?
 2
@@ -136,9 +158,9 @@ To check your own record, export it from TruGrant (an `export.jsonl`) and use th
 `public-keys.json` published for your tenant; tg-verify needs nothing else and makes no
 network call.
 
-## Build and test
+## Build from source
 
-Build: `cargo build --release --locked` gives `target/release/tg-verify`. `cargo test --release` runs
+Build (Rust from `rust-toolchain.toml`; no other setup): `cargo build --release --locked` gives `target/release/tg-verify`. `cargo test --release` runs
 every vector in `vectors/verify/` (and, with `--tlog`, in `vectors/tlog/verify/`) and compares the exit code, stdout and report with its
 `expected.json`.
 
