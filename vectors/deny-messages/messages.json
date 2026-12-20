@@ -11,6 +11,7 @@
     "agent_suspended": "this agent is suspended",
     "autonomy_ceiling": "the agent's autonomy does not allow this call",
     "bad_credential": "the credential for this call is not valid",
+    "baseline_deviation": "this agent is acting far outside its usual pattern; the call needs an approval",
     "chain_denied": "an agent earlier in this chain may not make this call",
     "chain_person_mismatch": "this call names a different person than the chain it belongs to",
     "chain_required": "this agent acts only when another agent calls it",

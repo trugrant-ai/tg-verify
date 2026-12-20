@@ -1,0 +1,13 @@
+{
+  "data": {
+    "agent_id": "a_billing_bot",
+    "entry_ref": "mandate:m1-7b2d/14",
+    "kind": "volume_reads",
+    "seq": 11,
+    "tenant": "lab1",
+    "until": "2026-11-30T16:00:00.000Z",
+    "v": 1
+  },
+  "ok": true,
+  "type": "Deviation"
+}
