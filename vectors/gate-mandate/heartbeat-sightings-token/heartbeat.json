@@ -1,0 +1,31 @@
+{
+  "gate": "g1-4c9e",
+  "health": {
+    "status": "ok"
+  },
+  "tenants": [
+    {
+      "bundle_version": 2,
+      "counters": {},
+      "key_count": 1,
+      "sessions": 0,
+      "sightings": [
+        {
+          "count": 1,
+          "fields": {
+            "alg": "ES256",
+            "claimed_id": "a_ghost",
+            "kid": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImsxIn0.eyJpc3MiOiJhX2dob3N0In0.c2lnbmF0dXJl"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "a9363a2501a494503f87a72f84872b66042f1a6d35f123614708f2e731d0624e",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        }
+      ],
+      "tenant": "lab1"
+    }
+  ],
+  "v": 1
+}
