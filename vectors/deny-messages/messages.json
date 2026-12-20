@@ -20,6 +20,7 @@
     "chain_too_deep": "this chain of agents is too long",
     "content_blocked": "a content check does not let this data through",
     "content_hold": "this call carries data that needs an approval before it is sent",
+    "credential_exchange_refused": "the cloud account behind this server refused TruGrant's access; an admin must restore it",
     "credential_expired": "the credential for this call has expired",
     "credential_replayed": "the credential for this call was used already",
     "data_flow_new_destination": "this call sends to a new destination after a sensitive read and needs an approval",

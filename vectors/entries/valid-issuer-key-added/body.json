@@ -1,0 +1,1 @@
+{"kid":"gate-2","origin":"mandate:op-1a2b3c4d","purpose":"gate","retires":["gate-1"],"spki":"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAECEAr-GyfjcmZytZy3RPlONhqA3ZZZb_DhbxvA9ZgrUpZQXI4KArK7Pau1qDbULPN6JeRYQ0t3XdLqTqxxvWZaw","tenant":"lab1","time":"2026-12-14T15:00:13.500Z","type":"issuer.key_added","use_from":"2026-12-15T15:00:13.500Z","v":1}

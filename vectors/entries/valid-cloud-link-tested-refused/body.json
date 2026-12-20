@@ -1,0 +1,1 @@
+{"detail":"Google STS answered 400 invalid_grant","gate_id":"lab1-gate","identity_ref":"tg-gate-read@acme.iam.gserviceaccount.com","link_id":"gcp","method":"gcp_wif","ok":false,"origin":"mandate:m1-7b2d","tenant":"lab1","time":"2026-12-14T15:00:13.400Z","type":"cloud_link.tested","v":1}
