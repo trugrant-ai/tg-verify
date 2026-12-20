@@ -37,6 +37,8 @@
     "sandbox_limit": "this sandbox has reached a limit of its plan",
     "session_ended": "this session was ended; open a new one",
     "spend_cap": "a spending cap for this agent is reached",
+    "step_up": "this call needs the person it is for to confirm it with their passkey",
+    "step_up_unavailable": "this call needs the person it is for to confirm it, and nobody can",
     "tool_changed": "this tool changed since it was approved; an admin must approve it again",
     "unknown_agent": "this agent is not registered"
   },
