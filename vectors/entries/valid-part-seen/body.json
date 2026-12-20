@@ -1,0 +1,1 @@
+{"agent_id":"a_billing_bot","approved":false,"decision_ref":"gate:g1-4c9e/77","kind":"model","origin":"mandate:m1-7b2d","provider":"llm-test","tenant":"lab1","time":"2026-12-14T15:00:09.990Z","type":"part.seen","v":1,"value":"model-b"}

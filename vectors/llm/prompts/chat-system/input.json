@@ -1,0 +1,20 @@
+{
+  "body": {
+    "messages": [
+      {
+        "content": "hi",
+        "role": "user"
+      },
+      {
+        "content": "  You are the billing\n\tagent. ",
+        "role": "system"
+      },
+      {
+        "content": "a second one is not read",
+        "role": "system"
+      }
+    ],
+    "model": "model-a"
+  },
+  "endpoint": "chat.completions"
+}

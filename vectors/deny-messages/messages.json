@@ -43,6 +43,7 @@
     "obo_not_scoped": "this call on behalf of a person needs a rule for that person's groups",
     "obo_person_inactive": "the person this call is on behalf of is no longer active",
     "owner_lapsed": "the agent's owner is no longer active",
+    "parts_changed": "this agent's model or system prompt changed since it was approved; the call needs an approval",
     "rate_limited": "too many failed attempts; try again later",
     "request_too_large": "this request is too large for TruGrant to check",
     "response_over_scan_cap": "the answer to this call is too large for TruGrant to check and needs an approval",

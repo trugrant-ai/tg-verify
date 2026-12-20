@@ -1,0 +1,21 @@
+{
+  "body": {
+    "input": [
+      {
+        "content": [
+          {
+            "text": "You are the billing agent.",
+            "type": "input_text"
+          }
+        ],
+        "role": "system"
+      },
+      {
+        "content": "hi",
+        "role": "user"
+      }
+    ],
+    "model": "model-a"
+  },
+  "endpoint": "responses"
+}
