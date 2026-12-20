@@ -1,0 +1,15 @@
+{
+  "own": [],
+  "params": {},
+  "params_tags": null,
+  "target": "s3://acme-data/hr/a.csv",
+  "target_classes": [
+    {
+      "data_classes": [
+        "pii"
+      ],
+      "source": "macie:hr",
+      "target": "s3://acme-data/hr/a.csv"
+    }
+  ]
+}
