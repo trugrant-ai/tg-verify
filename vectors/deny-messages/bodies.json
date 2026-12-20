@@ -2,6 +2,8 @@
   "bodies": {
     "account_halted": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the account is halted\",\"reason\":\"account_halted\",\"tg_outcome\":\"deny\"}",
     "agent_bad_source": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this agent may not call from where this call came from\",\"reason\":\"agent_bad_source\",\"tg_outcome\":\"deny\"}",
+    "agent_draft": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this agent is not active yet\",\"reason\":\"agent_draft\",\"tg_outcome\":\"deny\"}",
+    "agent_retired": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this agent is retired\",\"reason\":\"agent_retired\",\"tg_outcome\":\"deny\"}",
     "agent_suspended": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this agent is suspended\",\"reason\":\"agent_suspended\",\"tg_outcome\":\"deny\"}",
     "autonomy_ceiling": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the agent's autonomy does not allow this call\",\"reason\":\"autonomy_ceiling\",\"tg_outcome\":\"deny\"}",
     "bad_credential": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the credential for this call is not valid\",\"reason\":\"bad_credential\",\"tg_outcome\":\"deny\"}",
