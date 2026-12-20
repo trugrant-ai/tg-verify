@@ -1,0 +1,13 @@
+{
+  "body": {
+    "input": [
+      {
+        "content": "not this",
+        "role": "system"
+      }
+    ],
+    "instructions": "You are the billing agent.",
+    "model": "model-a"
+  },
+  "endpoint": "responses"
+}

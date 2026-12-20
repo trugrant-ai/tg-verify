@@ -1,0 +1,12 @@
+{
+  "body": {
+    "messages": [
+      {
+        "content": "hi",
+        "role": "user"
+      }
+    ],
+    "model": "model-a"
+  },
+  "endpoint": "chat.completions"
+}
