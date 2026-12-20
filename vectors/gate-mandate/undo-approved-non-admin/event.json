@@ -1,0 +1,20 @@
+{
+  "action": "{\"access\":\"write\",\"agent_id\":\"a_billing_bot\",\"chain\":[],\"channel\":\"mcp\",\"data_classes\":[],\"llm\":null,\"on_behalf_of\":null,\"params\":{\"repo\":\"acme/payments\",\"title\":\"Refund job failed\"},\"server_or_service\":\"github\",\"session_id\":\"undo:u_k3Jd9Qx0aB1cD2eF\",\"target\":\"acme/payments\",\"tool_or_operation\":\"close_issue\",\"trace\":null,\"volume\":{\"bytes\":51,\"records\":1}}",
+  "approvals": [
+    {
+      "person_id": "p_ana",
+      "statement": "{\"action_hash\":\"54a6bbdaa1ae33cfe204752480350a454d1ecb399c46ed5f449b51216b20d786\",\"decision\":\"approve\",\"kind\":\"undo\",\"person_id\":\"p_ana\",\"result_ref\":\"gate:g1-4c9e/41\",\"tenant\":\"lab1\",\"time\":\"2026-12-14T15:01:00.000Z\",\"undo_id\":\"u_k3Jd9Qx0aB1cD2eF\",\"v\":1}",
+      "webauthn": {
+        "authenticator_data": "1VD-x4vJyq4p25SvArrKBLKsnbs8gG_5Hxr9JkFc1zsFAAAAAA",
+        "client_data_json": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiTzlSY3NMTlg4OTJRNmZZbFF2S25PWmVkSVYyNmVjWllJWlZSZmJyLXFIWSIsIm9yaWdpbiI6Imh0dHBzOi8vYXBwLmV4YW1wbGUtdGcuY29tIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ",
+        "credential_id": "-n52cICde29Z9G02dQ4XLw",
+        "signature": "MEYCIQDdDU8zJ_xzP_VKp4-97T8i9nE8uvNlLbmWA4AhmZV1kgIhALLOFHyYwycMLTTROlUfbKXwi97E2bEDGXgvIKdfvOPO"
+      }
+    }
+  ],
+  "op": "close_issue",
+  "result_ref": "gate:g1-4c9e/41",
+  "tenant": "lab1",
+  "undo_id": "u_k3Jd9Qx0aB1cD2eF",
+  "v": 1
+}
