@@ -1,0 +1,19 @@
+{
+  "approvals": [
+    {
+      "person_id": "p_ben",
+      "statement": "{\"action_hash\":\"b693d209eac043f9f31f912a67f1a8a1f550b9c465f88cd1785f6b7e02f3193c\",\"decision\":\"approve\",\"hold_id\":\"h_q4k9TQx1VbW3mF0aZr2c8A\",\"kind\":\"hold\",\"person_id\":\"p_ben\",\"tenant\":\"lab1\",\"time\":\"2026-12-14T15:01:00.000Z\",\"v\":1}",
+      "webauthn": {
+        "authenticator_data": "1VD-x4vJyq4p25SvArrKBLKsnbs8gG_5Hxr9JkFc1zsFAAAAAA",
+        "client_data_json": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiQUtzWnJjRFVmeVV3ekN1dEVaLXQ3N3J5WGJiR2diZ0hva1dRd2J5azFhcyIsIm9yaWdpbiI6Imh0dHBzOi8vYXBwLmV4YW1wbGUtdGcuY29tIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ",
+        "credential_id": "pB0dYRWls5jGoEZcT0t2SQ",
+        "signature": "65YB7FOAe2wPfrAu303VyZWd-WGXgGnkmcu4Vh4XuHFChNqwSvRSifLvatzuzruf-fczVOEp11SqNzctzXyTDQ"
+      }
+    }
+  ],
+  "hold_id": "h_q4k9TQx1VbW3mF0aZr2c8A",
+  "outcome": "approved",
+  "seq": 41,
+  "tenant": "lab1",
+  "v": 1
+}

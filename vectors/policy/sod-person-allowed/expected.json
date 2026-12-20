@@ -1,0 +1,17 @@
+{
+  "approver_set": "as-approvers",
+  "autonomy_applied": "act_on_own",
+  "hold_ttl_s": 600,
+  "limit_ids": [],
+  "mode": "enforce",
+  "outcome": "hold",
+  "reason": null,
+  "required": 2,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-hold-nda"
+  ],
+  "self_approval": true,
+  "suspend_agent": false
+}
