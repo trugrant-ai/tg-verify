@@ -1,0 +1,9 @@
+{
+  "check": "V1",
+  "code": "hash_mismatch",
+  "exit": 1,
+  "line": null,
+  "result": "FAIL",
+  "seq": 7,
+  "stdout_prefix": "FAIL V1 seq=7 hash_mismatch"
+}
