@@ -1,0 +1,1 @@
+{"error":"access revoked: AccessDeniedException: not authorized","events":0,"from":"2026-12-14T15:00:11.000Z","matched":0,"origin":"mandate:m1-7b2d","source":"ct-prod","tenant":"lab1","time":"2026-12-14T15:00:12.100Z","to":"2026-12-14T15:00:12.000Z","type":"recon.run","unmatched":0,"v":1}
