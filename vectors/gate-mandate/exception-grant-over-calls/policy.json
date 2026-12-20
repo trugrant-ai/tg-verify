@@ -1,0 +1,17 @@
+[
+  {
+    "approver_set": "admins",
+    "id": "ep-any",
+    "max_s": 86400,
+    "rules": "any_deny"
+  },
+  {
+    "approver_set": "as-approvers",
+    "id": "ep-deletes",
+    "max_calls": 5,
+    "max_s": 3600,
+    "rules": [
+      "r-deny-delete"
+    ]
+  }
+]

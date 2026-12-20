@@ -1,0 +1,17 @@
+{
+  "approver_set": null,
+  "autonomy_applied": "act_on_own",
+  "exception_id": "x_del_soon",
+  "hold_ttl_s": null,
+  "limit_ids": [],
+  "mode": "enforce",
+  "outcome": "allow",
+  "reason": null,
+  "required": null,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-deny-delete"
+  ],
+  "suspend_agent": false
+}
