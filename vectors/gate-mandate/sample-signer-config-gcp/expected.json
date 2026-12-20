@@ -1,0 +1,9 @@
+{
+  "issuer": "https://id.trugrant.com/s/lab1",
+  "ok": true,
+  "provider": {
+    "arn:aws:kms:us-east-2:803220662768:key/0b1c2d3e-0000-4000-8000-000000000001": "aws",
+    "projects/acme-prod/locations/us-east1/keyRings/trugrant/cryptoKeys/tg-sign-classic/cryptoKeyVersions/1": "gcp"
+  },
+  "subject": "signer:lab1"
+}

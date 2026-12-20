@@ -1,0 +1,36 @@
+{
+  "action": {
+    "access": "read",
+    "agent_id": "a_classified",
+    "chain": [],
+    "channel": "llm",
+    "data_classes": [
+      "pii"
+    ],
+    "llm": {
+      "est_cost_micros": 50000,
+      "max_tokens": 1000,
+      "model": "llama-private",
+      "provider": "llm-private",
+      "provider_tools": []
+    },
+    "on_behalf_of": null,
+    "params": {},
+    "server_or_service": "llm-private",
+    "session_id": "s_7f3a",
+    "target": "llama-private",
+    "tool_or_operation": "chat.completions",
+    "trace": null,
+    "volume": {
+      "bytes": 400,
+      "records": 0
+    }
+  },
+  "agent_state": {
+    "account_halted": false,
+    "on_behalf_of_groups": [],
+    "owner_groups": [],
+    "owner_lapsed": false,
+    "suspended": false
+  }
+}
