@@ -1,0 +1,3 @@
+event: DeviationCleared
+data: {"agent_id":"a_billing_bot","kind":"volume_reads","seq":12,"tenant":"lab1","v":1}
+
