@@ -9,7 +9,7 @@
 
 This is the published format that tg-verify reads: an export file and a public-keys file. It is
 sections 3 to 7, 10 and 11 of the TruGrant interface contract, version 1.7, copied word for word,
-plus the lab note in 19.1, the report rules in 20.1, 20.2 and 20.23, the RS256 passkey rules of
+plus the lab note in 19.1, the report rules in 20.1, 20.2, 20.23 and 20.61, the RS256 passkey rules of
 version 1.9 (20.20, in 3.4 and 3.6 below), and the transparency log's optional check V5 of
 version 1.37 (20.145). Section numbers inside the text, such as "plan 6.4" or "8.4", point to
 the TruGrant design plan and to other contract sections that are not published here. The
@@ -388,7 +388,10 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
     {"rec":"key","seq": int,"body": JCS-str}
     {"rec":"checkpoint","body": JCS-str,"sigs":[sig],"cosigs":[cosig]}
     {"rec":"entry","seq": int,"body": JCS-str,"entry_hash": hex32}   (entry_hash: 1.7, 20.1)
-    {"rec":"hash","seq": int,"body_hash": hex32}     Full only; the MVP refuses it (bad input)
+    {"rec":"hash","seq": int,"body_hash": hex32,"entry_hash": hex32,"why": "expired"|"erased"}
+        (contract 20.68 g, vectors 1.38): an entry whose body is gone (retention or
+        erasure), in place of its entry line; never a key entry. Before 1.38 tg-verify
+        refused it (hash_rec_not_supported, exit 2).
   Order (plan 6.6, with the two fixes in 17 Q2 and Q3):
     1 header
     2 key prelude: every key entry from genesis up to "to", in seq order
@@ -454,7 +457,8 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
       recovery_bad_case, recovery_too_early, recovery_not_witnessed, unknown_staff,
       bad_staff_approval (1.17)
   input: not_jsonl, missing_header, bad_order, unknown_rec, unknown_alg,
-      unsupported_version, bad_encoding, hash_rec_not_supported, entry_too_large (1.7)
+      unsupported_version, bad_encoding, entry_too_large (1.7); hash_rec_not_supported
+      retired in 1.38 (reserved: older verifiers give it)
   V5 (1.37, 20.145 j): tlog_genesis_mismatch, tlog_tag_mismatch, tlog_not_in_export,
       tlog_leaf_mismatch, tlog_bad_batch_proof, tlog_bad_batch_sig, tlog_entry_mismatch,
       tlog_bad_log_proof, tlog_bad_log_sig, tlog_none; input: tlog_bad_input
@@ -490,6 +494,17 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
   Witness in force, or one without comes after one with: "V3 not applicable: no Witness in
   force". If every checkpoint has a Witness in force: no note. Vectors:
   checkpoint/witness-added-by-key-change (before checkpoint 18), export/lab-no-witness.
+20.61 Key custody (FN-17 sign-up paths; contract 1.41, vectors 1.34). a) Key objects in a
+  genesis customer_keys[] and a key.change change.add_customer_keys[] may carry "custody":
+  "free" | "managed" | "customer" (absent = not stated, as in older records). A Free key's
+  kid is "tgfree:<tenant>:<n>". b) Once V2 passes, the report gets one note per run of
+  consecutive checkpoints (V2's list and order) whose customer keys in force (7.4) all say
+  the same custody: "free" gives "Not for production: checkpoints N1..N2 signed with Free
+  keys", "managed" gives "TruGrant-managed keys: checkpoints N1..N2", where N1 and N2 are the
+  sizes of the run's first and last checkpoints (equal for a run of one). "customer", absent,
+  any other value or a mix gives no note and ends a run. Custody is reported, never checked:
+  it never changes PASS or FAIL, and a value that is not one of the three is read as not
+  stated. These notes come before the V3 note. Vectors: export/custody-*.
 20.30 V4 flags line (step 11; wording DEFAULT, Mo to confirm). One note per approval
   checked, in seq order: "V4 seq=S: UV=u BE=b BS=s". No new
   failure; vectors pin only the V3 note, so no vector changes.
@@ -626,7 +641,7 @@ The same text as trugrant/docs/vector-rules.md, sections 1 to 7 and 9.
 | Not newline-terminated, a line that is not a JSON object | `not_jsonl` |
 | First line is not the header (also when the header is elsewhere) | `missing_header` |
 | Header `format`/`v`, body `v` ≠ 1, public-keys `format`/`v` | `unsupported_version` |
-| `rec: "hash"` | `hash_rec_not_supported` |
+| `rec: "hash"` without a valid `seq`, `body_hash` or `entry_hash` (hex32), or `why` other than "expired" or "erased" (1.38) | `bad_encoding` |
 | Unknown `rec` | `unknown_rec` |
 | A signature or cosignature `alg` other than `ECDSA-P256` (lab) | `unknown_alg` |
 | A body over 204,800 bytes (contract 5.6, 20.1) | `entry_too_large` |
@@ -644,6 +659,9 @@ Layout (`bad_order`):
 - The prelude and the range agree: every key-type entry in from..to has a prelude record with
   the same seq and identical body, and every prelude record with seq ≥ `from` has a matching
   entry.
+- A hash line (1.38) comes only after the start checkpoints or the first entry line, never
+  straight after the prelude, and its seq is never a prelude record's ("key entry as hash
+  record": key entries never lose their body).
 
 ## V-3. V1
 
@@ -663,6 +681,11 @@ Layout (`bad_order`):
   check (`checkpoint_head_mismatch`), the `key_head` check (`key_head_mismatch`) and the
   `key_count` check (`key_count_mismatch`).
 - At the end, if entries stop before `to`, the result is `gap`.
+- A hash line (1.38) is checked exactly as an entry line, with its `body_hash` in place of
+  the hash of a body. V2 to V4 never see it (approvals and key entries never become
+  hash-only). A passing report has one note, `Hash-only entries: <N> expired, <M> erased
+  (seqs <ranges>)` (ranges `a-b` or `a`, merged over both kinds, comma-separated; before any
+  V2 to V4 note), and the report file gains `"expired"` and `"erased"` (left out when 0).
 
 ## V-4. V2
 
@@ -679,6 +702,10 @@ Layout (`bad_order`):
   3. For each signature: a `kid` not in force gives `key_not_in_force`. A signature that
      does not check gives `bad_signature`.
   4. Then, every key in force without a valid signature gives `missing_signature`.
+- Once every checkpoint passes, the custody notes of contract 20.61 b go into `notes`, one
+  per run of checkpoints whose customer keys in force all say custody `free` (`Not for
+  production: checkpoints N1..N2 signed with Free keys`) or all say `managed`
+  (`TruGrant-managed keys: checkpoints N1..N2`), N1 and N2 being checkpoint sizes.
 
 ## V-5. V3
 

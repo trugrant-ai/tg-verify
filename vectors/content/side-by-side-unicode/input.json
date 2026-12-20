@@ -1,0 +1,14 @@
+{
+  "filters": [
+    {
+      "action": "redact",
+      "agents": "all",
+      "classes": [
+        "email"
+      ],
+      "direction": "response",
+      "id": "redact-email"
+    }
+  ],
+  "text": "café a@b.io c@d.io ü"
+}

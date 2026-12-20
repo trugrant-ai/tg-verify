@@ -1,0 +1,38 @@
+{
+  "body": {
+    "structuredContent": {
+      "rows": [
+        {
+          "id": 1,
+          "name": "Ana Silva"
+        },
+        {
+          "id": 2,
+          "name": null
+        },
+        {
+          "id": 3,
+          "name": "Bo Chen"
+        }
+      ]
+    }
+  },
+  "filters": [
+    {
+      "action": "redact",
+      "agents": "all",
+      "classes": [
+        "customer"
+      ],
+      "direction": "response",
+      "id": "redact-customer"
+    }
+  ],
+  "result_fields": {
+    "structuredContent.rows.*.name": {
+      "data_classes": [
+        "customer"
+      ]
+    }
+  }
+}

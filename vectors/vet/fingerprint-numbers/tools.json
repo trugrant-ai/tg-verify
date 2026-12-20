@@ -1,0 +1,16 @@
+[
+  {
+    "description": "Picks.",
+    "inputSchema": {
+      "properties": {
+        "p": {
+          "maximum": 10,
+          "minimum": 0.5,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "name": "pick"
+  }
+]

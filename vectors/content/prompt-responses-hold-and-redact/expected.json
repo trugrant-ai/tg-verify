@@ -1,0 +1,39 @@
+{
+  "action": "held",
+  "filter_ids": [
+    "hold-pci",
+    "redact-pii"
+  ],
+  "hits": [
+    {
+      "class": "card_number",
+      "count": 1,
+      "where": "prompt"
+    },
+    {
+      "class": "email",
+      "count": 1,
+      "where": "prompt"
+    },
+    {
+      "class": "us_ssn",
+      "count": 1,
+      "where": "prompt"
+    }
+  ],
+  "prompt": {
+    "input": [
+      {
+        "content": [
+          {
+            "text": "SSN [redacted:us_ssn] and card 4111111111111111",
+            "type": "input_text"
+          }
+        ],
+        "role": "user"
+      }
+    ],
+    "instructions": "Mail [redacted:email]",
+    "model": "model-a"
+  }
+}

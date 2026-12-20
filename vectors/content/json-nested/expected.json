@@ -1,0 +1,31 @@
+{
+  "action": "redacted",
+  "body": {
+    "4111111111111111": "a key",
+    "orders": [
+      {
+        "id": "O-1",
+        "pay": {
+          "card": "[redacted:card_number]",
+          "last": [
+            "[redacted:card_number]"
+          ]
+        }
+      },
+      {
+        "id": "O-2",
+        "note": "paid by [redacted:card_number], ok"
+      }
+    ],
+    "text": "{\"card\":\"[redacted:card_number]\"}"
+  },
+  "filter_ids": [
+    "redact-card"
+  ],
+  "hits": [
+    {
+      "class": "card_number",
+      "count": 4
+    }
+  ]
+}

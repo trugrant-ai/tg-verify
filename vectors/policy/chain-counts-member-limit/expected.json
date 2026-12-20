@@ -1,0 +1,38 @@
+{
+  "approver_set": null,
+  "autonomy_applied": "act_on_own",
+  "chain_decisions": [
+    {
+      "agent_id": "a_planner",
+      "outcome": "allow",
+      "reason": null,
+      "rule_ids": [
+        "r-chain-create"
+      ]
+    },
+    {
+      "agent_id": "a_billing_bot",
+      "outcome": "allow",
+      "reason": null,
+      "rule_ids": [
+        "r-chain-create",
+        "r-github-issues"
+      ]
+    }
+  ],
+  "hold_ttl_s": null,
+  "limit_ids": [
+    "l-planner-calls"
+  ],
+  "mode": "enforce",
+  "outcome": "deny",
+  "reason": "limit_rate",
+  "required": null,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-chain-create",
+    "r-github-issues"
+  ],
+  "suspend_agent": false
+}

@@ -1,9 +1,0 @@
-{
-  "check": "input",
-  "code": "hash_rec_not_supported",
-  "exit": 2,
-  "line": 13,
-  "result": "BAD_INPUT",
-  "seq": null,
-  "stdout_prefix": "BAD_INPUT line=13 hash_rec_not_supported"
-}

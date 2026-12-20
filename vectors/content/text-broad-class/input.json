@@ -1,0 +1,14 @@
+{
+  "filters": [
+    {
+      "action": "redact",
+      "agents": "all",
+      "classes": [
+        "pii"
+      ],
+      "direction": "response",
+      "id": "redact-pii"
+    }
+  ],
+  "text": "Ana <ana@example.com>, SSN 123-45-6789, card 4111111111111111."
+}

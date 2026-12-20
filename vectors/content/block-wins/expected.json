@@ -1,0 +1,18 @@
+{
+  "action": "blocked",
+  "body": null,
+  "filter_ids": [
+    "a-redact-pii",
+    "b-block-secret"
+  ],
+  "hits": [
+    {
+      "class": "email",
+      "count": 1
+    },
+    {
+      "class": "secret",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "body_text": "{\"items\":[{\"id\":\"n1\",\"note\":\"Customer note: \\\"café\\\" order O-5001 arrived damaged; please refund it in full today.\"}],\"summary\":\"Document d-7: refunds are allowed within 30 days of purchase, for any reason, to the original card.\"}",
+  "kind": "http_result"
+}

@@ -1,0 +1,1 @@
+{"ended":"2026-12-14T15:00:11.190Z","errors":["access revoked: AccessDeniedException: not authorized"],"found":0,"gone":0,"link_id":"aws-prod","new":0,"origin":"mandate:m1-7b2d","started":"2026-12-14T15:00:11.150Z","tenant":"lab1","time":"2026-12-14T15:00:11.200Z","type":"discovery.scan","v":1}

@@ -1,0 +1,19 @@
+{
+  "hash": "3693aedf721e4b099e20f50bcbb6a5194b2d28c34e5a3cc5819fae3b3b5a7bbf",
+  "states": {
+    "add_page": "changed",
+    "delete_page": "removed",
+    "list_pages": "new",
+    "search_docs": "unchanged"
+  },
+  "tool_changed": {
+    "add_page": true,
+    "list_pages": true,
+    "search_docs": false
+  },
+  "tools": {
+    "add_page": "2782b706e786494ee08666462f929079720d591bdf4aeada62327d970471c973",
+    "list_pages": "4aee0f677b3d9c8f1e26c56058481106be6f45ddf732923e0849547c2740b055",
+    "search_docs": "3621aad15a8a883e500110ef01bbbe8801d0607e66b988618a39b701816c6973"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "action": "redacted",
+  "filter_ids": [
+    "redact-pci"
+  ],
+  "hits": [
+    {
+      "class": "card_number",
+      "count": 3,
+      "where": "prompt"
+    },
+    {
+      "class": "email",
+      "count": 1,
+      "where": "prompt"
+    }
+  ],
+  "prompt": {
+    "messages": [
+      {
+        "content": "You help with refunds.",
+        "role": "system"
+      },
+      {
+        "content": "Refund card [redacted:card_number] for ana@example.com",
+        "role": "user"
+      },
+      {
+        "content": null,
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"card\":\"[redacted:card_number]\"}",
+              "name": "lookup"
+            },
+            "id": "c1",
+            "type": "function"
+          }
+        ]
+      },
+      {
+        "content": "card [redacted:card_number] found",
+        "role": "tool",
+        "tool_call_id": "c1"
+      }
+    ],
+    "model": "model-a",
+    "user": "4111111111111111"
+  }
+}

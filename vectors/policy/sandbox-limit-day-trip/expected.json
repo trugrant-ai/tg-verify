@@ -1,0 +1,18 @@
+{
+  "approver_set": null,
+  "autonomy_applied": "act_on_own",
+  "hold_ttl_s": null,
+  "limit_ids": [
+    "tg-sandbox-actions-day"
+  ],
+  "mode": "enforce",
+  "outcome": "deny",
+  "reason": "sandbox_limit",
+  "required": null,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-github-issues"
+  ],
+  "suspend_agent": false
+}

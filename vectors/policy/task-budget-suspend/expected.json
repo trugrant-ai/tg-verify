@@ -1,0 +1,18 @@
+{
+  "approver_set": null,
+  "autonomy_applied": "act_on_own",
+  "hold_ttl_s": null,
+  "limit_ids": [
+    "task:crm-suspend:records_sent"
+  ],
+  "mode": "enforce",
+  "outcome": "deny",
+  "reason": "limit_volume",
+  "required": null,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-github-issues"
+  ],
+  "suspend_agent": true
+}

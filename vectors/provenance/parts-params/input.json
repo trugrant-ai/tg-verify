@@ -1,0 +1,9 @@
+{
+  "body": {
+    "attachment": "sha256:f47545f48fcbf56b1b1474fb46d86c28325cfb952ac5d29cfb37ceace24ab16e",
+    "body": "Document d-7: refunds are allowed within 30 days of purchase, for any reason, to the original card.",
+    "count": 2,
+    "title": "refund"
+  },
+  "kind": "params"
+}

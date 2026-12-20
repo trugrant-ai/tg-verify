@@ -1,0 +1,29 @@
+{
+  "body": {
+    "content": [
+      {
+        "text": "Document d-7: refunds are allowed within 30 days of purchase, for any reason, to the original card.",
+        "type": "text"
+      },
+      {
+        "data": "aGk=",
+        "mimeType": "image/png",
+        "type": "image"
+      },
+      {
+        "text": "ok",
+        "type": "text"
+      },
+      {
+        "text": "Customer note: \"café\" order O-5001 arrived damaged; please refund it in full today.",
+        "type": "text"
+      },
+      {
+        "text": "Document d-7: refunds are allowed within 30 days of purchase, for any reason, to the original card.",
+        "type": "text"
+      }
+    ],
+    "isError": false
+  },
+  "kind": "mcp_result"
+}

@@ -1,0 +1,17 @@
+{
+  "approver_set": null,
+  "autonomy_applied": "act_on_own",
+  "hold_ttl_s": null,
+  "limit_ids": [],
+  "mode": "enforce",
+  "obo_cap": "obo_token",
+  "outcome": "allow",
+  "reason": null,
+  "required": null,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-hr-records"
+  ],
+  "suspend_agent": false
+}

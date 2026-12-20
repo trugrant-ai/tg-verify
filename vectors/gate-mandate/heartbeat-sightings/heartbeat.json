@@ -1,0 +1,95 @@
+{
+  "gate": "g1-4c9e",
+  "health": {
+    "status": "ok"
+  },
+  "tenants": [
+    {
+      "bundle_version": 2,
+      "counters": {},
+      "key_count": 1,
+      "sessions": 0,
+      "sightings": [
+        {
+          "count": 3,
+          "fields": {
+            "alg": "ES256",
+            "claimed_id": "a_ghost",
+            "kid": "k1"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "a9363a2501a494503f87a72f84872b66042f1a6d35f123614708f2e731d0624e",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "app_id": "app-7731",
+            "app_name": "Payroll bot",
+            "issuer": "https://login.example-idp.test/t1/v2.0",
+            "subject": "svc-payroll-7"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "7d562feb6183c1f62807e8787f8873816211bfb2d07325b0413b88f3f2e9a6c2",
+          "kind": "agent_idp",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 2,
+          "fields": {
+            "client_name": "shadow-ide",
+            "client_version": "0.9",
+            "server": "github",
+            "user_agent": "shadow-ide/0.9"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "7a5feafa65c8e8e60c67a65e9e07dfe822a0720287eecc15a37a358d5186d17c",
+          "kind": "mcp_client",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "198.51.100.4/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "server": "github",
+            "user_agent": "python-httpx/0.27.0"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "e24dc07302f8648ad6cd05d5e8c80db367d58b109da62fa373833cfe7902b997",
+          "kind": "mcp_client",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "198.51.100.5/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "agent_id": "a_billing_bot",
+            "name": "notion",
+            "via": "mcp"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "9917e3ea1b30a481aeeb61b05fda7d07dcc93a89fcfd4f1c3ec18b839f1ae5ea",
+          "kind": "mcp_server",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "10.0.4.17/32"
+        },
+        {
+          "count": 480,
+          "fields": {
+            "source": "192.0.2.66/32"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "f520783884b38c2282900783a330f2a4591b8a023bbe5a5ac0fc3fdca7540f81",
+          "kind": "flood",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "192.0.2.66/32"
+        }
+      ],
+      "tenant": "lab1"
+    }
+  ],
+  "v": 1
+}

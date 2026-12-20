@@ -1,0 +1,11 @@
+{
+  "memory_ref": {
+    "item_ids": [
+      "m-1",
+      "42",
+      "m-3"
+    ],
+    "kind": "read",
+    "store": "notes"
+  }
+}

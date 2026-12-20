@@ -1,0 +1,20 @@
+{
+  "agent_id": "a_p",
+  "chain": [],
+  "changed": [
+    "read_file"
+  ],
+  "person_groups": null,
+  "server": "files",
+  "tools": [
+    "read_file",
+    "write_file",
+    "read_ledger",
+    "delete_file",
+    "move_file",
+    "read_payroll",
+    "nightly_report",
+    "pinned_tool",
+    "brand_new"
+  ]
+}

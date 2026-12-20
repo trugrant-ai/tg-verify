@@ -1,0 +1,14 @@
+{
+  "filters": [
+    {
+      "action": "redact",
+      "agents": "all",
+      "classes": [
+        "card_number"
+      ],
+      "direction": "response",
+      "id": "redact-card"
+    }
+  ],
+  "text": "card 4111 1111\n1111 1111 end"
+}

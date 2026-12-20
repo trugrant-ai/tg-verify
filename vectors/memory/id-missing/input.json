@@ -1,0 +1,10 @@
+{
+  "mark": {
+    "item_id_path": "$.id",
+    "kind": "write",
+    "store": "notes"
+  },
+  "result": {
+    "stored": true
+  }
+}

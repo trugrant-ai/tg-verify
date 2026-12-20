@@ -1,0 +1,22 @@
+{
+  "approver_set": null,
+  "autonomy_applied": "act_on_own",
+  "content": {
+    "action": "blocked",
+    "filter_ids": [
+      "block-secret"
+    ]
+  },
+  "hold_ttl_s": null,
+  "limit_ids": [],
+  "mode": "enforce",
+  "outcome": "deny",
+  "reason": "content_blocked",
+  "required": null,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-github-issues"
+  ],
+  "suspend_agent": false
+}

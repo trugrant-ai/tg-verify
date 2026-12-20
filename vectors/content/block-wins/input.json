@@ -1,0 +1,26 @@
+{
+  "body": {
+    "key": "AKIAIOSFODNN7EXAMPLE",
+    "user": "ana@example.com"
+  },
+  "filters": [
+    {
+      "action": "redact",
+      "agents": "all",
+      "classes": [
+        "pii"
+      ],
+      "direction": "response",
+      "id": "a-redact-pii"
+    },
+    {
+      "action": "block",
+      "agents": "all",
+      "classes": [
+        "secret"
+      ],
+      "direction": "response",
+      "id": "b-block-secret"
+    }
+  ]
+}

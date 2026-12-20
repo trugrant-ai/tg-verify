@@ -77,6 +77,9 @@ pub struct Outcome {
     pub checkpoints: u64,
     pub approvals: u64,
     pub notes: Vec<String>,
+    /// Hash-only entries (contract 20.68 h): expired, erased.
+    pub expired: u64,
+    pub erased: u64,
 }
 
 struct Body {
@@ -107,6 +110,8 @@ struct Ckpt {
 
 enum Item {
     Entry(Body, [u8; 32]),
+    /// A hash-only entry (20.68 g): seq, body_hash, entry_hash, erased.
+    Hash(u64, [u8; 32], [u8; 32], bool),
     Ckpt(Ckpt),
 }
 
@@ -225,7 +230,23 @@ fn read_export(data: &[u8], out: &mut Outcome) -> R<Export> {
         let n = *n;
         match r.str("rec").unwrap_or("") {
             "header" => return Err(bad(n, "bad_order", "second header")),
-            "hash" => return Err(bad(n, "hash_rec_not_supported", "hash records are Full only")),
+            "hash" => {
+                // 20.68 h: only among the entries, never a key entry.
+                ensure!(phase > 0, bad(n, "bad_order", "hash record before the entries"));
+                let seq = uint_field(n, r, "seq")?;
+                let (bh, eh) = (hex32_field(n, r, "body_hash")?, hex32_field(n, r, "entry_hash")?);
+                let erased = match r.str("why") {
+                    Some("expired") => false,
+                    Some("erased") => true,
+                    _ => return Err(bad(n, "bad_encoding", "why is expired or erased")),
+                };
+                ensure!(
+                    !ex.prelude.iter().any(|p| p.seq == seq),
+                    bad(n, "bad_order", "key entry as hash record")
+                );
+                phase = 2;
+                ex.items.push(Item::Hash(seq, bh, eh, erased));
+            }
             "key" | "entry" => {
                 let seq = uint_field(n, r, "seq")?;
                 let t = r.str("body").ok_or_else(|| bad(n, "bad_encoding", "body is not a string"))?;
@@ -311,6 +332,7 @@ fn read_export(data: &[u8], out: &mut Outcome) -> R<Export> {
 #[derive(Default)]
 struct Keys {
     customer: Vec<(String, String)>,        // kid, spki
+    custody: Vec<(String, String)>,         // kid, "free" | "managed" (contract 20.61 a)
     witness: Vec<(String, String, String)>, // wid, kid, spki
     threshold: i64,
 }
@@ -326,6 +348,7 @@ fn keys_at(prelude: &[Body], b: u64) -> Keys {
                     ch.arr(f).unwrap_or(&[]).iter().any(|x| matches!(x, J::Str(s) if s.as_str() == kid))
                 };
                 k.customer.retain(|(kid, _)| !retired("retire_customer_kids", kid));
+                k.custody.retain(|(kid, _)| !retired("retire_customer_kids", kid));
                 k.witness.retain(|(_, kid, _)| !retired("retire_witness_kids", kid));
                 if let Some(t) = ch.int("witness_threshold") {
                     k.threshold = t;
@@ -335,6 +358,12 @@ fn keys_at(prelude: &[Body], b: u64) -> Keys {
         }
         let (cs, ws) = added(&e.v);
         k.customer.extend(cs.iter().filter_map(|c| Some((c.str("kid")?.into(), c.str("spki")?.into()))));
+        let told = |c: &J| matches!(c.str("custody"), Some("free" | "managed")) && c.str("spki").is_some();
+        k.custody.extend(
+            cs.iter()
+                .filter(|c| told(c))
+                .filter_map(|c| Some((c.str("kid")?.into(), c.str("custody")?.into()))),
+        );
         k.witness.extend(
             ws.iter()
                 .filter_map(|c| Some((c.str("wid")?.into(), c.str("kid")?.into(), c.str("spki")?.into()))),
@@ -379,14 +408,23 @@ fn v1(ex: &Export, out: &mut Outcome) -> R<()> {
     let mut head = ex.before.last().map_or([0u8; 32], |c| c.head);
     let mut next = ex.from;
     let mut last_size = ex.before.last().map_or(0, |c| c.size);
+    let mut hashed: Vec<u64> = vec![];
     for it in &ex.items {
         match it {
-            Item::Entry(b, eh) => {
-                let s = b.seq;
+            Item::Entry(..) | Item::Hash(..) => {
+                let (s, bh, eh) = match it {
+                    Item::Entry(b, eh) => (b.seq, &b.hash, eh),
+                    Item::Hash(s, bh, eh, erased) => {
+                        *if *erased { &mut out.erased } else { &mut out.expired } += 1;
+                        hashed.push(*s);
+                        (*s, bh, eh)
+                    }
+                    Item::Ckpt(_) => continue,
+                };
                 ensure!(s <= ex.to, err(s, "extra_entry", format!("seq {s} is past to {}", ex.to)));
                 ensure!(s >= next, err(s, "out_of_order", format!("seq {s} after {}", next - 1)));
                 ensure!(s <= next, err(next, "gap", format!("seq {next} is missing")));
-                let h = sha256(&[b"TG-ENTRY-V1\0", &s.to_be_bytes(), &head, &b.hash]);
+                let h = sha256(&[b"TG-ENTRY-V1\0", &s.to_be_bytes(), &head, bh]);
                 ensure!(
                     h == *eh,
                     err(s, "hash_mismatch", format!("entry_hash {} recomputes as {}", hex(eh), hex(&h)))
@@ -419,6 +457,20 @@ fn v1(ex: &Export, out: &mut Outcome) -> R<()> {
         }
     }
     ensure!(next > ex.to, err(next, "gap", format!("entries stop before seq {next}")));
+    if !hashed.is_empty() {
+        // 20.68 h, wording pinned: one note, seq ranges merged over both kinds.
+        let mut rs: Vec<(u64, u64)> = vec![];
+        for s in hashed {
+            match rs.last_mut() {
+                Some(r) if r.1 + 1 == s => r.1 = s,
+                _ => rs.push((s, s)),
+            }
+        }
+        let l: Vec<String> =
+            rs.iter().map(|(a, b)| if a == b { format!("{a}") } else { format!("{a}-{b}") }).collect();
+        let (e, r) = (out.expired, out.erased);
+        out.notes.push(format!("Hash-only entries: {e} expired, {r} erased (seqs {})", l.join(", ")));
+    }
     Ok(())
 }
 
@@ -430,7 +482,7 @@ fn checked(ex: &Export) -> Vec<(&Ckpt, Option<&Ckpt>, Keys)> {
         .iter()
         .chain(ex.items.iter().filter_map(|i| match i {
             Item::Ckpt(c) => Some(c),
-            Item::Entry(..) => None,
+            Item::Entry(..) | Item::Hash(..) => None,
         }))
         .collect();
     let skip = usize::from(ex.before.len() == 2);
@@ -480,6 +532,27 @@ fn v2(ex: &Export, pk: &J, out: &mut Outcome) -> R<()> {
             return Err(fail("V2", s, "missing_signature", format!("no signature by {kid}")));
         }
         out.checkpoints += 1;
+    }
+    // Contract 20.61 b: one note per run of checkpoints whose customer keys in force all say
+    // custody "free" (or all "managed"). Reported, never checked.
+    let mut runs: Vec<(Option<String>, u64, u64)> = vec![];
+    for (c, _, k) in checked(ex) {
+        let all = |x: &str| {
+            !k.customer.is_empty()
+                && k.customer.iter().all(|(kid, _)| k.custody.contains(&(kid.clone(), x.into())))
+        };
+        let cl = ["free", "managed"].into_iter().find(|x| all(x)).map(String::from);
+        match runs.last_mut() {
+            Some(r) if cl.is_some() && r.0 == cl => r.2 = c.size,
+            _ => runs.push((cl, c.size, c.size)),
+        }
+    }
+    for (cl, a, b) in runs {
+        out.notes.extend(match cl.as_deref() {
+            Some("free") => Some(format!("Not for production: checkpoints {a}..{b} signed with Free keys")),
+            Some(_) => Some(format!("TruGrant-managed keys: checkpoints {a}..{b}")),
+            None => None,
+        });
     }
     Ok(())
 }

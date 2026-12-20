@@ -1,0 +1,37 @@
+{
+  "filters": [
+    {
+      "action": "hold",
+      "agents": "all",
+      "classes": [
+        "pci"
+      ],
+      "direction": "outbound",
+      "id": "hold-pci"
+    },
+    {
+      "action": "redact",
+      "agents": "all",
+      "classes": [
+        "pii"
+      ],
+      "direction": "outbound",
+      "id": "redact-pii"
+    }
+  ],
+  "prompt": {
+    "input": [
+      {
+        "content": [
+          {
+            "text": "SSN 123-45-6789 and card 4111111111111111",
+            "type": "input_text"
+          }
+        ],
+        "role": "user"
+      }
+    ],
+    "instructions": "Mail ana@example.com",
+    "model": "model-a"
+  }
+}

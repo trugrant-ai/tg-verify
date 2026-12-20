@@ -1,0 +1,9 @@
+{
+  "check": "input",
+  "code": "bad_encoding",
+  "exit": 2,
+  "line": 15,
+  "result": "BAD_INPUT",
+  "seq": null,
+  "stdout_prefix": "BAD_INPUT line=15 bad_encoding"
+}

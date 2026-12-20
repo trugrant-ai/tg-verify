@@ -1,0 +1,579 @@
+{
+  "gate": "g1-4c9e",
+  "health": {
+    "status": "ok"
+  },
+  "tenants": [
+    {
+      "bundle_version": 2,
+      "counters": {},
+      "key_count": 1,
+      "sessions": 0,
+      "sightings": [
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g0"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "b1ea70e800a36ce66f5182873cf7b5f64481a3e772929fa626902a8e710c3f36",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g1"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "49c6586c44bd04c863578fe952c34107b0556369740480582285e48c0926dad5",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g2"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "85ae437795f4c41a207b9c944209c62bee5ed5a2476d238ae0f4e6ab08c3352e",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g3"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "1a59564604ea4bad987908ce9e804986def72474253eb6a6c7052a29d70e94fd",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g4"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "6facd1fb1c68b10aa62d3a3e0be26cd63736a18730b393bcaa3ca54b68d6751c",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g5"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "f5b5959a41c7776abb9f3785c5e0a84734eeae1d2695561ffe5230c6056cc198",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g6"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "a79128b2f6e23d26432b74cafde9b95556a3af68c6394ec3e233c99316f9e55a",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g7"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "492c5d56592deccd381b56c0bace4690ff18fe69856fe59a3eadf17c9efd4636",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g8"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "7d5e361a7eb669d67525cb36bedc0a787874b9530e3391e4d3dcdd2d8187ffed",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g9"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "7e8ae379cbaf97d7258ff70c136954003ac42f3362f3960821136df923539eb5",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g10"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "bd7ffbc2c1ddf937723fe05e73f8b3a707e6a8d45d71f7d8a4320cd8bc3242c8",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g11"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "7599e10ede230fc61d086e7f5bf0d8f97b42a2200488d48f701e9776c5ae0aa7",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g12"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "b267f8de2d82f4219d882556adc0709aea02e2bc615857f2e56adc554dccb294",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g13"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "f1f3e268b418a7d3efd37da5e5cdc498292b6503f1595302ee9858f97ec9d0df",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g14"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "7163601c3120b83f3e6271e792b8fff80a19f227be9becc1bf1aeb74dceca5c0",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g15"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "6fd560ba8dba8727cda716e345044ada99c8f391d9d541724ca8d7ff6a17746b",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g16"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "f27f4e73f1d413f401228228eef814c8fee6ab7e2c4ae707186e13818f3079b6",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g17"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "fb5cc546d14f4a55d07fcc3df88c48442da18fdc063fffe11d92a279d498e72c",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g18"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "dc970ed74e348f24b29d5f645a362b610a6bd6774cc3eb6776a41763d97ce4c0",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g19"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "ddbd6b318cd16f82674b028bdba9c456d698b8c92a9c560794a39eca9b82739a",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g20"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "cf5a573d8c8e6b44db0eb782254d486967cac7c62f243cb517797a2a41e53cb3",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g21"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "599d3745490f2755c566893725666de54a581a898a1b69966c91aa7afcd2ba67",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g22"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "7f1e992d6ec917015728013b5cd7aca92ad6582fb3d6f31ce346b5aabe4df26f",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g23"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "d78eab352c8ec07b52881418e70399311a436e134fa5b7e476f6ab7668aa9d7e",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g24"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "eef49a4d71ce0b85a758c3f427d001a7640f1c0f96b5330cf6342c5fbf445ac5",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g25"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "606a6b8d0eb8c22e44d0daa6f79ba3159cbe1b59e16b546003a24f457f378e52",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g26"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "bd72330959936ec77907d2650824efca7ca4d89c682e8b86a4b6359cf045b0ee",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g27"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "9616ed1b6e1796c0aa4c2120001f9ea0671a45e3589895c8abb044f30bba7060",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g28"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "6e88557727772ac77a023b904456e1fafc9d863c04c81e112462565da4d051cb",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g29"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "9c84bac82f6a6180ee4f2e9bbfff4eae2f7e291f716b64ad74011e736cfcacbf",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g30"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "33731f02413243eba7edb744f468b8ac9ea660ef950177d4a948a2383b7454cc",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g31"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "7ad12cab6c1f0a71754ef5e3a77f9f2677c032c3c8904634c9b121d137649817",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g32"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "a8bb1786090fb78b7cfb53904af0b4198833a583bd362cc0fd26c14aee9001fe",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g33"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "28033f42353f465cb54222f7f9bba4205abd7e6ba0bf473fdb9ba2402fda8cf2",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g34"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "58c08081c28ff00665ecdad844c2943816e46717550f16aff11d6e67a0e72cda",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g35"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "ec688e08287796271c60dd60778fe723054d8e12d2f298052e7f908092bf7e3d",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g36"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "49afc5c5441b7618774eea3e813f5c68ce2b835da2ec387282104bf8a9bed6be",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g37"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "e2f629afca299fb9add2f87cd04398d7b3fba202ef1d6e847efdeeed36bd0e36",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g38"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "120bd4d4f34c68996b0d1c0f6417945d80e44d585f95d3ada324bc2b0a63cf1c",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g39"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "1c68b6971edd152614c5ebe38ee8a9f531e2c0e193334e1f4a87189546553e5e",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g40"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "04a49dbd11bbc5795eee7281e89b662631ee3febb0403965046d2f0e8828724c",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g41"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "f37973cd7ec86bafbd36280f905f41ec8c53765fc8c86d6d48ac34befed20fd2",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g42"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "ef4f4de66eb5a1438b3cc77c8e90b500273612c316a159de07aa768596aa2eec",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g43"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "e320073267ce00d9910a7d20689d16ca952251d8740432082d4b58f61fffc518",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g44"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "eebeb9cd3dbea953bda5a3d632853f32344b0e98d9f1fb0fdd51b2891362bcd3",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g45"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "fe38062291ceb023a3f05fa7f2db97b22b4c12b5c323d4486eddbbe30d2bb839",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g46"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "7984e33ae24d9825a05ef3853bf3f4dd90561e1610131ce3e486bb0a99bea511",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g47"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "379a1ee0e86540f3680477d0f7f8ab2c966579fbec6635be004df3954c3ab106",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g48"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "0b721d237404f9afb289dea2aa328391a0fd2ad5e80838cf638da0e5d79e3fb3",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g49"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "092ac979150302278f2ff6b00c4560080959a0dc2b3b6ff0d6aada1543e0a7f0",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        },
+        {
+          "count": 1,
+          "fields": {
+            "claimed_id": "a_g50"
+          },
+          "first": "2026-12-14T15:00:09.990Z",
+          "key": "d2820f80b982c94bc9782d6fd116b4a8f9553ce6f17721737e0f1800dba7dd83",
+          "kind": "agent_claimed",
+          "last": "2026-12-14T15:00:09.995Z",
+          "source": "203.0.113.9/32"
+        }
+      ],
+      "tenant": "lab1"
+    }
+  ],
+  "v": 1
+}

@@ -1,0 +1,25 @@
+{
+  "approver_set": null,
+  "autonomy_applied": "act_on_own",
+  "content": {
+    "action": "redacted",
+    "filter_ids": [
+      "redact-pci"
+    ],
+    "redact": [
+      "card_number"
+    ]
+  },
+  "hold_ttl_s": null,
+  "limit_ids": [],
+  "mode": "enforce",
+  "outcome": "allow",
+  "reason": null,
+  "required": null,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-llm"
+  ],
+  "suspend_agent": false
+}

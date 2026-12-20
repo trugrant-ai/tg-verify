@@ -1,0 +1,46 @@
+{
+  "filters": [
+    {
+      "action": "redact",
+      "agents": "all",
+      "classes": [
+        "pci"
+      ],
+      "direction": "outbound",
+      "id": "redact-pci"
+    }
+  ],
+  "prompt": {
+    "messages": [
+      {
+        "content": "You help with refunds.",
+        "role": "system"
+      },
+      {
+        "content": "Refund card 4111 1111 1111 1111 for ana@example.com",
+        "role": "user"
+      },
+      {
+        "content": null,
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"card\":\"5500005555555559\"}",
+              "name": "lookup"
+            },
+            "id": "c1",
+            "type": "function"
+          }
+        ]
+      },
+      {
+        "content": "card 4111111111111111 found",
+        "role": "tool",
+        "tool_call_id": "c1"
+      }
+    ],
+    "model": "model-a",
+    "user": "4111111111111111"
+  }
+}

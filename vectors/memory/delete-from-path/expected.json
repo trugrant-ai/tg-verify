@@ -1,0 +1,9 @@
+{
+  "memory_ref": {
+    "item_ids": [
+      "v-77"
+    ],
+    "kind": "delete",
+    "store": "kb-vectors"
+  }
+}

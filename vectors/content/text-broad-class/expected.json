@@ -1,0 +1,21 @@
+{
+  "action": "redacted",
+  "filter_ids": [
+    "redact-pii"
+  ],
+  "hits": [
+    {
+      "class": "card_number",
+      "count": 1
+    },
+    {
+      "class": "email",
+      "count": 1
+    },
+    {
+      "class": "us_ssn",
+      "count": 1
+    }
+  ],
+  "text": "Ana <[redacted:email]>, SSN [redacted:us_ssn], card 4111111111111111."
+}

@@ -1,0 +1,24 @@
+{
+  "body": {
+    "input": [
+      {
+        "content": "Document d-7: refunds are allowed within 30 days of purchase, for any reason, to the original card.",
+        "role": "user"
+      },
+      {
+        "arguments": "{}",
+        "call_id": "c1",
+        "name": "read_note",
+        "type": "function_call"
+      },
+      {
+        "call_id": "c1",
+        "output": "Customer note: \"café\" order O-5001 arrived damaged; please refund it in full today.",
+        "type": "function_call_output"
+      }
+    ],
+    "model": "model-a"
+  },
+  "endpoint": "responses",
+  "kind": "prompt"
+}
