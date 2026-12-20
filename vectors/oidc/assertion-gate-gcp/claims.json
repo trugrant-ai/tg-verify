@@ -1,0 +1,12 @@
+{
+  "action_id": "4a2b9c0d1e2f30415263748596a7b8c9d0e1f2a3b4c5d6e7f8091a2b3c4d5e6f",
+  "aud": "//iam.googleapis.com/projects/123456789012/locations/global/workloadIdentityPools/trugrant/providers/trugrant-gate",
+  "exp": 1797725100,
+  "gate_id": "lab1-gate",
+  "iat": 1797724800,
+  "iss": "https://id.trugrant.com/t/lab1",
+  "jti": "8899aabbccddeeff",
+  "nbf": 1797724800,
+  "sub": "gate:lab1:lab1-gate",
+  "tenant_id": "lab1"
+}

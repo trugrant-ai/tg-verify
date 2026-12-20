@@ -1,0 +1,1 @@
+{"action_hash":"5b3c0d1e2f30415263748596a7b8c9d0e1f2a3b4c5d6e7f8091a2b3c4d5e6f70","bytes_in":0,"bytes_out":0,"cost_micros":0,"decision_ref":"gate:g1-4f2a/43","origin":"gate:g1-4c9e","reason":"credential_exchange_refused","records":0,"status":"error","tenant":"lab1","time":"2026-12-14T15:00:13.100Z","tokens_in":0,"tokens_out":0,"type":"action.result","upstream_code":null,"v":1}
