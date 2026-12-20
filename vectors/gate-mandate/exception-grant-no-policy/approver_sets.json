@@ -1,0 +1,11 @@
+[
+  {
+    "id": "as-approvers",
+    "idp_groups": [],
+    "outside_confirmers": [],
+    "person_ids": [],
+    "roles": [
+      "approver"
+    ]
+  }
+]

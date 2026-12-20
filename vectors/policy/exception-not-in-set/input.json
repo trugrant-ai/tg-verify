@@ -1,0 +1,50 @@
+{
+  "action": {
+    "access": "write",
+    "agent_id": "a_billing_bot",
+    "chain": [],
+    "channel": "mcp",
+    "data_classes": [],
+    "llm": null,
+    "on_behalf_of": null,
+    "params": {
+      "repo": "acme/old-archive"
+    },
+    "server_or_service": "github",
+    "session_id": "s_7f3a",
+    "target": "acme/old",
+    "tool_or_operation": "delete_repo",
+    "trace": null,
+    "volume": {
+      "bytes": 412,
+      "records": 1
+    }
+  },
+  "agent_state": {
+    "account_halted": false,
+    "exceptions": [
+      {
+        "agent_id": "a_billing_bot",
+        "approved_at": "2026-12-14T14:30:00.000Z",
+        "approved_by": "p_owner",
+        "calls": 2,
+        "exception_id": "x_del",
+        "params": {
+          "repo": "acme/old*"
+        },
+        "policy_id": "ep-deletes",
+        "requested_by": "p_ana",
+        "server": "github",
+        "target": "acme/old",
+        "tool": "delete_repo",
+        "until": "2026-12-14T15:20:00.000Z"
+      }
+    ],
+    "on_behalf_of_groups": [],
+    "owner_groups": [],
+    "owner_lapsed": false,
+    "suspended": false
+  },
+  "counters": {},
+  "now": "2026-12-14T15:00:04.217Z"
+}

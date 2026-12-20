@@ -1,0 +1,10 @@
+{
+  "person_id": "p_ana",
+  "statement": "{\"agent_id\":\"a_billing_bot\",\"calls\":2,\"decision\":\"approve\",\"exception_id\":\"x_del\",\"kind\":\"hold\",\"params\":{\"repo\":\"acme/old*\"},\"person_id\":\"p_ana\",\"policy_id\":\"ep-deletes\",\"request_seq\":41,\"requested_by\":\"p_owner\",\"server\":\"github\",\"target\":\"acme/old\",\"tenant\":\"lab1\",\"time\":\"2026-12-14T15:01:00.000Z\",\"tool\":\"delete_repo\",\"until\":\"2026-12-14T15:31:00.000Z\",\"v\":1}",
+  "webauthn": {
+    "authenticator_data": "1VD-x4vJyq4p25SvArrKBLKsnbs8gG_5Hxr9JkFc1zsFAAAAAA",
+    "client_data_json": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiblFHVVpIWUs0b3VxendnU19Ic3d0dDF0RmNmeFpmM3FNUUFMMFYyeGkyMCIsIm9yaWdpbiI6Imh0dHBzOi8vYXBwLmV4YW1wbGUtdGcuY29tIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ",
+    "credential_id": "-n52cICde29Z9G02dQ4XLw",
+    "signature": "MEUCICg_hPpUrh3W9QoJRtITi3dE18gjY8AaBXjyXUET_PQUAiEAhVyL_LHxL6yKz4RFiNAclTX8YH_yriWadH88NiEOIyA"
+  }
+}
