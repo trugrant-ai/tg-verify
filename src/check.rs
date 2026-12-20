@@ -152,7 +152,9 @@ fn sigs(line: u64, rec: &J, k: &str, witness: bool) -> R<Vec<Sig>> {
         let alg = alg.ok_or_else(|| bad(line, "unknown_alg", format!("{k}: alg {:?}", s.get("alg"))))?.into();
         let wid = s.str("wid").map(str::to_string);
         match (s.str("kid"), s.str("sig").and_then(unb64u)) {
-            (Some(kid), Some(sig)) if wid.is_some() == witness => out.push(Sig { wid, kid: kid.into(), alg, sig }),
+            (Some(kid), Some(sig)) if wid.is_some() == witness => {
+                out.push(Sig { wid, kid: kid.into(), alg, sig })
+            }
             _ => return Err(bad(line, "bad_encoding", format!("{k}: bad signature object"))),
         }
     }
