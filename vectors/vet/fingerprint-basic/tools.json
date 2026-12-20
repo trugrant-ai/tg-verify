@@ -1,0 +1,26 @@
+[
+  {
+    "description": "Searches the docs.",
+    "inputSchema": {
+      "properties": {
+        "q": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "search_docs"
+  },
+  {
+    "description": "Adds a page.",
+    "inputSchema": {
+      "properties": {
+        "q": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "add_page"
+  }
+]

@@ -36,6 +36,7 @@
     "sandbox_limit": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this sandbox has reached a limit of its plan\",\"reason\":\"sandbox_limit\",\"tg_outcome\":\"deny\"}",
     "session_ended": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this session was ended; open a new one\",\"reason\":\"session_ended\",\"tg_outcome\":\"deny\"}",
     "spend_cap": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"a spending cap for this agent is reached\",\"reason\":\"spend_cap\",\"tg_outcome\":\"deny\"}",
+    "tool_changed": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this tool changed since it was approved; an admin must approve it again\",\"reason\":\"tool_changed\",\"tg_outcome\":\"deny\"}",
     "unknown_agent": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this agent is not registered\",\"reason\":\"unknown_agent\",\"tg_outcome\":\"deny\"}"
   },
   "entry": "gate:g1-4c9e/7"
