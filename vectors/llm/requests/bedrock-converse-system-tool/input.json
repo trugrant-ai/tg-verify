@@ -1,0 +1,6 @@
+{
+  "body": "{\"messages\":[],\"toolConfig\":{\"tools\":[{\"systemTool\":{\"name\":\"x\"}}]}}",
+  "kind": "bedrock",
+  "method": "POST",
+  "path": "/model/amazon.nova-pro-v1%3A0/converse"
+}

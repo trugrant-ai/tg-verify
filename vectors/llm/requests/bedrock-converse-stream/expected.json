@@ -1,0 +1,9 @@
+{
+  "ok": {
+    "endpoint": "converse-stream",
+    "max_tokens": 4096,
+    "model": "amazon.nova-pro-v1:0",
+    "provider_tools": [],
+    "stream": true
+  }
+}

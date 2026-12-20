@@ -1,0 +1,38 @@
+{
+  "action": {
+    "access": "read",
+    "agent_id": "a_dev_codex",
+    "chain": [],
+    "channel": "local",
+    "data_classes": [
+      "secret"
+    ],
+    "llm": null,
+    "on_behalf_of": {
+      "idp_sub": "sub-ana",
+      "person_id": "p_ana"
+    },
+    "params": {
+      "agent_tool": "read_file",
+      "path": "/home/ana/repo/.env"
+    },
+    "server_or_service": "local",
+    "session_id": "s_7f3a",
+    "target": "/home/ana/repo/.env",
+    "tool_or_operation": "file_read",
+    "trace": null,
+    "volume": {
+      "bytes": 48,
+      "records": 0
+    }
+  },
+  "agent_state": {
+    "account_halted": false,
+    "on_behalf_of_groups": [],
+    "owner_groups": [],
+    "owner_lapsed": false,
+    "suspended": false
+  },
+  "counters": {},
+  "now": "2026-12-14T15:00:04.217Z"
+}

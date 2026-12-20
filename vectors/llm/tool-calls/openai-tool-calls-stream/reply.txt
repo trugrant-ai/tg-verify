@@ -1,0 +1,8 @@
+data: {"choices":[{"delta":{"role":"assistant","tool_calls":[{"function":{"arguments":"{\"command\":","name":"shell"},"id":"call_2","index":0,"type":"function"}]},"index":0}],"id":"chatcmpl-2","model":"model-a","object":"chat.completion.chunk"}
+
+data: {"choices":[{"delta":{"tool_calls":[{"function":{"arguments":"\"ls -la\"}"},"index":0}]},"index":0}],"id":"chatcmpl-2","model":"model-a","object":"chat.completion.chunk"}
+
+data: {"choices":[{"delta":{},"finish_reason":"tool_calls","index":0}],"id":"chatcmpl-2","model":"model-a","object":"chat.completion.chunk"}
+
+data: [DONE]
+

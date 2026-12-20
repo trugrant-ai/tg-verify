@@ -1,0 +1,1 @@
+{"content":[{"text":"Cleaning the build directory.","type":"text"},{"id":"toolu_01","input":{"command":"rm -rf build"},"name":"Bash","type":"tool_use"}],"id":"msg_01","model":"model-a","role":"assistant","stop_reason":"tool_use","stop_sequence":null,"type":"message","usage":{"input_tokens":40,"output_tokens":12}}

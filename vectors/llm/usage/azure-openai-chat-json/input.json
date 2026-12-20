@@ -1,0 +1,10 @@
+{
+  "body": "{\"choices\":[{\"message\":{\"content\":\"ok\",\"role\":\"assistant\"}}],\"id\":\"c1\",\"usage\":{\"completion_tokens\":2,\"prompt_tokens\":40,\"total_tokens\":42}}",
+  "content_type": "application/json",
+  "kind": "azure_openai",
+  "path": "/openai/v1/chat/completions",
+  "prices": [
+    3000000,
+    15000000
+  ]
+}

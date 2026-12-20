@@ -1,0 +1,12 @@
+{
+  "calls": [
+    {
+      "args": {
+        "command": "rm -rf build"
+      },
+      "id": "toolu_01",
+      "name": "Bash"
+    }
+  ],
+  "text": "Cleaning the build directory."
+}
