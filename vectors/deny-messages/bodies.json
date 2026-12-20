@@ -25,6 +25,8 @@
     "limit_volume": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"a volume limit for this agent is reached\",\"reason\":\"limit_volume\",\"tg_outcome\":\"deny\"}",
     "llm_tool_denied": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this model call asks for an endpoint, field or provider tool that is not allowed\",\"reason\":\"llm_tool_denied\",\"tg_outcome\":\"deny\"}",
     "no_rule_allows": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"no rule allows this call\",\"reason\":\"no_rule_allows\",\"tg_outcome\":\"deny\"}",
+    "obo_not_scoped": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this call on behalf of a person needs a rule for that person's groups\",\"reason\":\"obo_not_scoped\",\"tg_outcome\":\"deny\"}",
+    "obo_person_inactive": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the person this call is on behalf of is no longer active\",\"reason\":\"obo_person_inactive\",\"tg_outcome\":\"deny\"}",
     "owner_lapsed": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the agent's owner is no longer active\",\"reason\":\"owner_lapsed\",\"tg_outcome\":\"deny\"}",
     "rate_limited": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"too many failed attempts; try again later\",\"reason\":\"rate_limited\",\"tg_outcome\":\"deny\"}",
     "request_too_large": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this request is too large for TruGrant to check\",\"reason\":\"request_too_large\",\"tg_outcome\":\"deny\"}",

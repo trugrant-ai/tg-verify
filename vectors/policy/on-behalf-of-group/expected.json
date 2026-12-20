@@ -4,6 +4,7 @@
   "hold_ttl_s": null,
   "limit_ids": [],
   "mode": "enforce",
+  "obo_cap": "rule_scope",
   "outcome": "allow",
   "reason": null,
   "required": null,
