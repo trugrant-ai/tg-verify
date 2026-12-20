@@ -1,0 +1,33 @@
+{
+  "key_arn": "arn:aws:kms:us-east-2:803220662768:key/0b1c2d3e-0000-4000-8000-000000000001",
+  "keys": [
+    {
+      "key_arn": "arn:aws:kms:us-east-2:803220662768:key/0b1c2d3e-0000-4000-8000-000000000001",
+      "region": "us-east-2",
+      "role_arn": "arn:aws:iam::803220662768:role/TruGrantSigner-lab1"
+    },
+    {
+      "federation": {
+        "issuer_base": "https://id.trugrant.com",
+        "issuer_key": {
+          "key_ref": "arn:aws:kms:us-east-2:803220662768:key/0b1c2d3e-0000-4000-8000-0000000000e5",
+          "kid": "signer-1",
+          "region": "us-east-2",
+          "role_ref": "arn:aws:iam::803220662768:role/tg-signer-issuer",
+          "spki": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoMDZ6Dr4blIRqZkto5DsK_wxUdNszGpde6gQrbplBJ8ZOJAqdveY--vndRUUCuTtk9A3kZQdiugNwNdEPvaH6Q",
+          "use_from": 1797000000000
+        },
+        "service_account": "tg-signer@acme-prod.iam.gserviceaccount.com",
+        "wif_provider": "projects/123456789012/locations/global/workloadIdentityPools/trugrant/providers/trugrant-gate"
+      },
+      "key_arn": "projects/acme-prod/locations/us-east1/keyRings/trugrant/cryptoKeys/tg-sign-classic/cryptoKeyVersions/1",
+      "provider": "gcp",
+      "region": "",
+      "role_arn": ""
+    }
+  ],
+  "region": "us-east-2",
+  "role_arn": "arn:aws:iam::803220662768:role/TruGrantSigner-lab1",
+  "tenant": "lab1",
+  "v": 1
+}

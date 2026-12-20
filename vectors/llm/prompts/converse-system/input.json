@@ -1,0 +1,20 @@
+{
+  "body": {
+    "messages": [
+      {
+        "content": [
+          {
+            "text": "hi"
+          }
+        ],
+        "role": "user"
+      }
+    ],
+    "system": [
+      {
+        "text": "You are the billing agent."
+      }
+    ]
+  },
+  "endpoint": "converse"
+}

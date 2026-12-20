@@ -1,0 +1,19 @@
+{
+  "body": {
+    "max_tokens": 10,
+    "messages": [
+      {
+        "content": "hi",
+        "role": "user"
+      }
+    ],
+    "model": "model-a",
+    "system": [
+      {
+        "text": "You are the billing agent.",
+        "type": "text"
+      }
+    ]
+  },
+  "endpoint": "messages"
+}

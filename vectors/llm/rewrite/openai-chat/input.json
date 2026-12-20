@@ -1,0 +1,5 @@
+{
+  "body": "{\"model\":\"tg-auto\",\"messages\":[{\"role\":\"user\",\"content\":\"hi\"}],\"max_tokens\":100}",
+  "kind": "openai_compatible",
+  "model": "small"
+}

@@ -1,0 +1,27 @@
+{
+  "body": {
+    "messages": [
+      {
+        "content": [
+          {
+            "text": "Refunds only.",
+            "type": "text"
+          },
+          {
+            "image_url": {
+              "url": "https://example.com/x.png"
+            },
+            "type": "image_url"
+          },
+          {
+            "text": "Never more than 100.",
+            "type": "text"
+          }
+        ],
+        "role": "developer"
+      }
+    ],
+    "model": "model-a"
+  },
+  "endpoint": "chat.completions"
+}
