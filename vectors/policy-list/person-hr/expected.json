@@ -1,0 +1,15 @@
+{
+  "hidden": {
+    "brand_new": "not_in_catalog",
+    "delete_file": "deny_rule",
+    "nightly_report": "no_rule",
+    "pinned_tool": "changed",
+    "read_file": "no_rule",
+    "read_ledger": "no_rule"
+  },
+  "visible": [
+    "write_file",
+    "move_file",
+    "read_payroll"
+  ]
+}

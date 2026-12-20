@@ -1,0 +1,18 @@
+{
+  "approver_set": "as-approvers",
+  "autonomy_applied": "act_on_own",
+  "hold_ttl_s": 900,
+  "limit_ids": [
+    "task:crm-update:records_sent"
+  ],
+  "mode": "enforce",
+  "outcome": "hold",
+  "reason": "limit_volume",
+  "required": 1,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-github-issues"
+  ],
+  "suspend_agent": false
+}

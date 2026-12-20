@@ -45,6 +45,9 @@
     "sandbox_limit": "this sandbox has reached a limit of its plan",
     "session_ended": "this session was ended; open a new one",
     "spend_cap": "a spending cap for this agent is reached",
+    "task_mismatch": "this call names a different task from the one its session is bound to",
+    "task_required": "this agent must declare a task (TG-Task) for its session",
+    "task_unknown": "this task is not one this agent may work on",
     "tool_changed": "this tool changed since it was approved; an admin must approve it again",
     "unknown_agent": "this agent is not registered"
   },
