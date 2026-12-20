@@ -38,6 +38,7 @@ section 15): every piece must give exactly the results in `expected.json`.
 | vet | `tools.json`, `expected.json`; `compare/` also `approval.json` | the MCP server tool list fingerprint (20.130 a, GR-26): `hash` of the list and of each tool, and each tool's state against an approval |
 | content | `input.json`, `expected.json` | content checks with the built-in detectors (20.73, DP-5; 20.74, DP-8): the hits, what the filters do, and the answer as the agent gets it or the model request as it goes upstream |
 | provenance | `input.json` (`kind` mcp_result, http_result, prompt with `endpoint`, or params; `body` or `body_text`), `expected.json` | context provenance part hashes (20.75 a, b, DP-6): each text over 64 characters, SHA-256 of its exact UTF-8 bytes, each once in the order met |
+| a2a-card | `input.json` (`card`, `jwks`, `approved_hash`), `expected.json` | a remote A2A agent card check (20.137 b, ID-22): `ok` with the card hash (SHA-256 of the JCS of the card without `signatures`), else `agent_card_unsigned`, `agent_card_unknown` (no signature verifies, as JWS with a detached JCS payload, under a key of the set) or `agent_card_changed` |
 | memory | `input.json` (`mark`, and `result`, `params` or `request_path`), `expected.json` | memory_ref of a marked memory call (20.76 b, c, DP-7): the item ids at the mark's item_id_path, each once, at most 100; `id_missing` when none |
 | samples | `samples.json` | the contract's samples, regenerated with the 15.2 keys |
 

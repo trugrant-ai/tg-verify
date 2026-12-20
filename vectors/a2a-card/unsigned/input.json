@@ -1,0 +1,50 @@
+{
+  "approved_hash": "6d1ab79b1ad3e9de4d2a5e6c2644e30d5ce65131aa33e5c271d6329d222a6288",
+  "card": {
+    "capabilities": {
+      "pushNotifications": false,
+      "streaming": false
+    },
+    "defaultInputModes": [
+      "text/plain",
+      "application/json"
+    ],
+    "defaultOutputModes": [
+      "text/plain",
+      "application/json"
+    ],
+    "description": "test",
+    "name": "a_billing_bot",
+    "preferredTransport": "JSONRPC",
+    "protocolVersion": "1.0",
+    "provider": {
+      "organization": "acme",
+      "url": "https://acme.gate.example-tg.com"
+    },
+    "skills": [
+      {
+        "description": "test",
+        "id": "default",
+        "name": "a_billing_bot",
+        "tags": [
+          "trugrant"
+        ]
+      }
+    ],
+    "url": "https://acme.gate.example-tg.com/a2a/a_billing_bot",
+    "version": "3"
+  },
+  "jwks": {
+    "keys": [
+      {
+        "alg": "ES256",
+        "crv": "P-256",
+        "kid": "arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000001",
+        "kty": "EC",
+        "use": "sig",
+        "x": "BXbMP9t5kEd5-IlxSDU5yKtkmdlYrYv1npPFhjpm4tY",
+        "y": "Hh0wtpODOuSoG6BBE6wMSoCIm-uORgk41eoDIjBHalw"
+      }
+    ]
+  }
+}

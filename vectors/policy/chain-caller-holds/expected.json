@@ -1,0 +1,35 @@
+{
+  "approver_set": "as-approvers",
+  "autonomy_applied": "act_on_own",
+  "chain_decisions": [
+    {
+      "agent_id": "a_cautious",
+      "outcome": "hold",
+      "reason": null,
+      "rule_ids": [
+        "r-cautious-hold"
+      ]
+    },
+    {
+      "agent_id": "a_billing_bot",
+      "outcome": "allow",
+      "reason": null,
+      "rule_ids": [
+        "r-chain-create",
+        "r-github-issues"
+      ]
+    }
+  ],
+  "hold_ttl_s": 900,
+  "limit_ids": [],
+  "mode": "enforce",
+  "outcome": "hold",
+  "reason": null,
+  "required": 1,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-cautious-hold"
+  ],
+  "suspend_agent": false
+}
