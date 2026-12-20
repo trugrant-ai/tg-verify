@@ -311,6 +311,7 @@ fn read_export(data: &[u8], out: &mut Outcome) -> R<Export> {
 #[derive(Default)]
 struct Keys {
     customer: Vec<(String, String)>,        // kid, spki
+    custody: Vec<(String, String)>,         // kid, "free" | "managed" (contract 20.61 a)
     witness: Vec<(String, String, String)>, // wid, kid, spki
     threshold: i64,
 }
@@ -326,6 +327,7 @@ fn keys_at(prelude: &[Body], b: u64) -> Keys {
                     ch.arr(f).unwrap_or(&[]).iter().any(|x| matches!(x, J::Str(s) if s.as_str() == kid))
                 };
                 k.customer.retain(|(kid, _)| !retired("retire_customer_kids", kid));
+                k.custody.retain(|(kid, _)| !retired("retire_customer_kids", kid));
                 k.witness.retain(|(_, kid, _)| !retired("retire_witness_kids", kid));
                 if let Some(t) = ch.int("witness_threshold") {
                     k.threshold = t;
@@ -335,6 +337,12 @@ fn keys_at(prelude: &[Body], b: u64) -> Keys {
         }
         let (cs, ws) = added(&e.v);
         k.customer.extend(cs.iter().filter_map(|c| Some((c.str("kid")?.into(), c.str("spki")?.into()))));
+        let told = |c: &J| matches!(c.str("custody"), Some("free" | "managed")) && c.str("spki").is_some();
+        k.custody.extend(
+            cs.iter()
+                .filter(|c| told(c))
+                .filter_map(|c| Some((c.str("kid")?.into(), c.str("custody")?.into()))),
+        );
         k.witness.extend(
             ws.iter()
                 .filter_map(|c| Some((c.str("wid")?.into(), c.str("kid")?.into(), c.str("spki")?.into()))),
@@ -480,6 +488,27 @@ fn v2(ex: &Export, pk: &J, out: &mut Outcome) -> R<()> {
             return Err(fail("V2", s, "missing_signature", format!("no signature by {kid}")));
         }
         out.checkpoints += 1;
+    }
+    // Contract 20.61 b: one note per run of checkpoints whose customer keys in force all say
+    // custody "free" (or all "managed"). Reported, never checked.
+    let mut runs: Vec<(Option<String>, u64, u64)> = vec![];
+    for (c, _, k) in checked(ex) {
+        let all = |x: &str| {
+            !k.customer.is_empty()
+                && k.customer.iter().all(|(kid, _)| k.custody.contains(&(kid.clone(), x.into())))
+        };
+        let cl = ["free", "managed"].into_iter().find(|x| all(x)).map(String::from);
+        match runs.last_mut() {
+            Some(r) if cl.is_some() && r.0 == cl => r.2 = c.size,
+            _ => runs.push((cl, c.size, c.size)),
+        }
+    }
+    for (cl, a, b) in runs {
+        out.notes.extend(match cl.as_deref() {
+            Some("free") => Some(format!("Not for production: checkpoints {a}..{b} signed with Free keys")),
+            Some(_) => Some(format!("TruGrant-managed keys: checkpoints {a}..{b}")),
+            None => None,
+        });
     }
     Ok(())
 }

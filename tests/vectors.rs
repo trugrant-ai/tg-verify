@@ -9,9 +9,16 @@ fn field<'a>(json: &'a str, key: &str) -> Option<&'a str> {
     json.lines().find_map(|l| l.strip_prefix(&pat)).map(|v| v.trim_end_matches(','))
 }
 
-/// Every "V3 not applicable..." and "Recoveries: ..." string in a JSON text, in order.
+/// Every "V3 not applicable...", "Recoveries: ..." and custody note (20.61 b) in a JSON
+/// text, in order.
 fn v3_notes(json: &str) -> Vec<&str> {
-    json.split('"').filter(|t| t.starts_with("V3 not applicable") || t.starts_with("Recoveries: ")).collect()
+    const PREFIXES: [&str; 4] = [
+        "V3 not applicable",
+        "Recoveries: ",
+        "Not for production: checkpoints ",
+        "TruGrant-managed keys: checkpoints ",
+    ];
+    json.split('"').filter(|t| PREFIXES.iter().any(|p| t.starts_with(p))).collect()
 }
 
 #[test]

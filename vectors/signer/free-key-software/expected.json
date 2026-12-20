@@ -1,0 +1,9 @@
+{
+  "kid": "tgfree:su-sandbox1:1",
+  "opens_for": "su-sandbox1",
+  "refused_for": [
+    "su-sandbox2",
+    "lab1"
+  ],
+  "spki": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEGcBhmD3E54RX-Pqdk7GSt_TMDZLSeldkmSxZaco3FKgUBSBXtRojy53DTUZE-0ErdLopcrs2Oaf99tBllgYc_Q"
+}

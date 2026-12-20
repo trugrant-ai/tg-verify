@@ -28,6 +28,7 @@
     "response_over_scan_cap": "the answer to this call is too large for TruGrant to check and needs an approval",
     "review_overdue": "the agent's periodic owner review is overdue",
     "rule_denied": "a rule denies this call",
+    "sandbox_limit": "this sandbox has reached a limit of its plan",
     "session_ended": "this session was ended; open a new one",
     "spend_cap": "a spending cap for this agent is reached",
     "unknown_agent": "this agent is not registered"

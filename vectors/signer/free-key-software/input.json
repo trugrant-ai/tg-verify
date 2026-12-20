@@ -1,0 +1,14 @@
+{
+  "request": {
+    "n": 1,
+    "tenant": "su-sandbox1",
+    "v": 1
+  },
+  "response": {
+    "alg": "ECDSA-P256",
+    "kid": "tgfree:su-sandbox1:1",
+    "spki": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEGcBhmD3E54RX-Pqdk7GSt_TMDZLSeldkmSxZaco3FKgUBSBXtRojy53DTUZE-0ErdLopcrs2Oaf99tBllgYc_Q",
+    "wrapped": "AQkJCQkJCQkJCQkJCWLXnln_gkz7xfCK60kP4RW0ZHvLQAk04Qb_LCOqE815eORfcqC_cje8jqeL-QgXYD4jY_ETDDMCd6p99uS9YITAno9YA0SeT7AutYqBcyyWxhivDMWp2qiq409qIchRpDWfH5diq6GNIyJlOlfPFSxpof0UihFycVnMxHeaJw66b6SOzmS1hkSPojiCK_xTiL2ayWjgPSYYRqw"
+  },
+  "wrap_key_hex": "53043bface9477abebe1ed20da2c18cb7f5f6af025e10d89c53fb653b33bee63"
+}

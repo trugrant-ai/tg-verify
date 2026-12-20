@@ -9,7 +9,7 @@
 
 This is the published format that tg-verify reads: an export file and a public-keys file. It is
 sections 3 to 7, 10 and 11 of the TruGrant interface contract, version 1.7, copied word for word,
-plus the lab note in 19.1, the report rules in 20.1, 20.2 and 20.23, the RS256 passkey rules of
+plus the lab note in 19.1, the report rules in 20.1, 20.2, 20.23 and 20.61, the RS256 passkey rules of
 version 1.9 (20.20, in 3.4 and 3.6 below), and the transparency log's optional check V5 of
 version 1.37 (20.145). Section numbers inside the text, such as "plan 6.4" or "8.4", point to
 the TruGrant design plan and to other contract sections that are not published here. The
@@ -490,6 +490,17 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
   Witness in force, or one without comes after one with: "V3 not applicable: no Witness in
   force". If every checkpoint has a Witness in force: no note. Vectors:
   checkpoint/witness-added-by-key-change (before checkpoint 18), export/lab-no-witness.
+20.61 Key custody (FN-17 sign-up paths; contract 1.41, vectors 1.34). a) Key objects in a
+  genesis customer_keys[] and a key.change change.add_customer_keys[] may carry "custody":
+  "free" | "managed" | "customer" (absent = not stated, as in older records). A Free key's
+  kid is "tgfree:<tenant>:<n>". b) Once V2 passes, the report gets one note per run of
+  consecutive checkpoints (V2's list and order) whose customer keys in force (7.4) all say
+  the same custody: "free" gives "Not for production: checkpoints N1..N2 signed with Free
+  keys", "managed" gives "TruGrant-managed keys: checkpoints N1..N2", where N1 and N2 are the
+  sizes of the run's first and last checkpoints (equal for a run of one). "customer", absent,
+  any other value or a mix gives no note and ends a run. Custody is reported, never checked:
+  it never changes PASS or FAIL, and a value that is not one of the three is read as not
+  stated. These notes come before the V3 note. Vectors: export/custody-*.
 20.30 V4 flags line (step 11; wording DEFAULT, Mo to confirm). One note per approval
   checked, in seq order: "V4 seq=S: UV=u BE=b BS=s". No new
   failure; vectors pin only the V3 note, so no vector changes.
@@ -679,6 +690,10 @@ Layout (`bad_order`):
   3. For each signature: a `kid` not in force gives `key_not_in_force`. A signature that
      does not check gives `bad_signature`.
   4. Then, every key in force without a valid signature gives `missing_signature`.
+- Once every checkpoint passes, the custody notes of contract 20.61 b go into `notes`, one
+  per run of checkpoints whose customer keys in force all say custody `free` (`Not for
+  production: checkpoints N1..N2 signed with Free keys`) or all say `managed`
+  (`TruGrant-managed keys: checkpoints N1..N2`), N1 and N2 being checkpoint sizes.
 
 ## V-5. V3
 

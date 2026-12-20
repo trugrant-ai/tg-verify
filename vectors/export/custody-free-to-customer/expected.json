@@ -1,0 +1,16 @@
+{
+  "approvals_checked": 3,
+  "check": null,
+  "checkpoints_checked": 4,
+  "code": null,
+  "entries_checked": 30,
+  "exit": 0,
+  "key_change_seq": 12,
+  "line": null,
+  "notes": [
+    "Not for production: checkpoints 1..20 signed with Free keys"
+  ],
+  "result": "PASS",
+  "seq": null,
+  "stdout": "PASS tenant=lab1 entries=0..29 checkpoints=4 approvals=3"
+}
