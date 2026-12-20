@@ -1,0 +1,1 @@
+{"action_hash":"3e9b8aed2703f5282b3d01d7a131a5ab6da7b14ac038456e6ce59245d8fce734","approver_set":"admins","decision_ref":"gate:g1-4c9e/35","expires_at":"2026-12-14T15:10:16.000Z","hold_id":"h_sa1","origin":"mandate:m1-7b2d","required":1,"self_approval":true,"tenant":"lab1","time":"2026-12-14T15:00:16.000Z","type":"hold.created","v":1}

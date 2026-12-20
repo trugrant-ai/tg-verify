@@ -1,0 +1,23 @@
+{
+  "action_hash": "b693d209eac043f9f31f912a67f1a8a1f550b9c465f88cd1785f6b7e02f3193c",
+  "agent_owner": "p_owner",
+  "approvals": [],
+  "approver_set": "as-finance",
+  "chain": [
+    {
+      "agent_id": "a_watcher",
+      "decision_ref": "gate:g1-4c9e/7",
+      "on_behalf_of": {
+        "idp_sub": "ben@idp.example.com",
+        "person_id": "p_ben"
+      },
+      "session_id": "s_1",
+      "via": "delegate"
+    }
+  ],
+  "expires_at": "2026-12-14T16:00:00.000Z",
+  "hold_id": "h_q4k9TQx1VbW3mF0aZr2c8A",
+  "required": 1,
+  "state": "pending",
+  "v": 1
+}

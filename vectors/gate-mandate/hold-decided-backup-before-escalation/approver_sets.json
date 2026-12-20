@@ -1,0 +1,20 @@
+[
+  {
+    "id": "as-finance",
+    "idp_groups": [],
+    "outside_confirmers": [],
+    "person_ids": [],
+    "roles": [
+      "approver"
+    ]
+  },
+  {
+    "id": "as-backup",
+    "idp_groups": [],
+    "outside_confirmers": [],
+    "person_ids": [
+      "p_dee"
+    ],
+    "roles": []
+  }
+]

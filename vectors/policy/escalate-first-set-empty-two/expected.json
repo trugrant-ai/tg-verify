@@ -1,0 +1,20 @@
+{
+  "approver_set": "admins",
+  "autonomy_applied": "act_on_own",
+  "escalate": {
+    "after_s": 0,
+    "approvers": "as-approvers"
+  },
+  "hold_ttl_s": 600,
+  "limit_ids": [],
+  "mode": "enforce",
+  "outcome": "hold",
+  "reason": null,
+  "required": 2,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-hold-purge"
+  ],
+  "suspend_agent": false
+}

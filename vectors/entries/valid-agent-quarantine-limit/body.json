@@ -1,0 +1,1 @@
+{"agent_id":"a_critical","by":"limit","origin":"gate:g1-4c9e","reason":"limit_session","source_ref":"gate:g1-4c9e/88","tenant":"lab1","time":"2026-12-14T15:00:12.100Z","type":"agent.quarantine","v":1}

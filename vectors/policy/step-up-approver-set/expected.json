@@ -1,0 +1,17 @@
+{
+  "approver_set": "as-approvers",
+  "autonomy_applied": "act_on_own",
+  "hold_kind": "step_up",
+  "hold_ttl_s": 300,
+  "limit_ids": [],
+  "mode": "enforce",
+  "outcome": "hold",
+  "reason": "step_up",
+  "required": 1,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-allow-step-up"
+  ],
+  "suspend_agent": false
+}
