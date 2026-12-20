@@ -1,0 +1,17 @@
+{
+  "approvals": [
+    {
+      "person_id": "p_owner",
+      "statement": "{\"decision\":\"approve\",\"kind\":\"order\",\"order_hash\":\"6476893cb1d55db5207a858c191c9cbd59c4fb1f98020712396258e35e7e74b6\",\"person_id\":\"p_owner\",\"tenant\":\"lab1\",\"time\":\"2026-12-14T15:00:05.000Z\",\"v\":1}",
+      "webauthn": {
+        "authenticator_data": "1VD-x4vJyq4p25SvArrKBLKsnbs8gG_5Hxr9JkFc1zsFAAAAAA",
+        "client_data_json": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiSWRDWVl5QzJCWnlQN2dHQ00wTEVPaE9ERlhlYlhiRlpuVzlZUXJuREIyWSIsIm9yaWdpbiI6Imh0dHBzOi8vYXBwLmV4YW1wbGUtdGcuY29tIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ",
+        "credential_id": "1w8DATnzwi85Ucip88iukg",
+        "signature": "MEYCIQDL_P97cj59vZhxenul-mxTXCXjyE6xciwIQYaL486gfgIhAN2X3gFHMr5FeUGhK3fb9kXKGl_sHAJig3L955vXEoVO"
+      }
+    }
+  ],
+  "order": "{\"agent_id\":\"a_billing_bot\",\"kind\":\"unquarantine\",\"tenant\":\"lab1\",\"time\":\"2026-12-14T15:00:05.000Z\",\"v\":1}",
+  "tenant": "lab1",
+  "v": 1
+}

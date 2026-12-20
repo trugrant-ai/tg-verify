@@ -1,0 +1,14 @@
+{
+  "action_hash": "b693d209eac043f9f31f912a67f1a8a1f550b9c465f88cd1785f6b7e02f3193c",
+  "approvals": [],
+  "approver_set": "as-finance",
+  "escalate": {
+    "approvers": "as-backup",
+    "at": "2026-12-14T15:00:30.000Z"
+  },
+  "expires_at": "2026-12-14T16:00:00.000Z",
+  "hold_id": "h_q4k9TQx1VbW3mF0aZr2c8A",
+  "required": 1,
+  "state": "pending",
+  "v": 1
+}

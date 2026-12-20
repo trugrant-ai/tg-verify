@@ -1,0 +1,6 @@
+{
+  "approvals": [],
+  "order": "{\"agent_id\":\"a_billing_bot\",\"kind\":\"unquarantine\",\"tenant\":\"lab1\",\"time\":\"2026-12-14T15:00:05.000Z\",\"v\":1}",
+  "tenant": "lab1",
+  "v": 1
+}

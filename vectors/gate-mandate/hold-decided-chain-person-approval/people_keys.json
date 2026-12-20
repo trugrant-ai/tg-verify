@@ -1,0 +1,34 @@
+[
+  {
+    "credential_id": "1w8DATnzwi85Ucip88iukg",
+    "person_id": "p_owner",
+    "public_key_cose": "pQECAyYgASFYICSFDp068ysf8fiNBT21A46xkzKgQuoRcOUN5G4KSxtPIlggnz_uCy2Jgyy55t007CvQ4rrEnCq1PL7B6LbPa1j7ERw",
+    "roles": [
+      "admin"
+    ]
+  },
+  {
+    "credential_id": "Lbq10Nm4KI-5BjB61gwrPg",
+    "person_id": "p_dee",
+    "public_key_cose": "pQECAyYgASFYIMo-CUoYrZ8MHpl5fM5vky84z3vK-AUoPk8FUqeCGEhdIlggb6bFX7KlinrQtu3T63PzQQzpJw3FjuFCF4uRZYyfhiU",
+    "roles": [
+      "admin"
+    ]
+  },
+  {
+    "credential_id": "-n52cICde29Z9G02dQ4XLw",
+    "person_id": "p_ana",
+    "public_key_cose": "pQECAyYgASFYIF6afdCP-0nC_g6gvhKAS4jsoeDacpu64pDvwvWyR3h9IlggOD7H8mSuUGFjKMK8C5f8VUBVPNxEXJXHh9XUtPWYXZM",
+    "roles": [
+      "approver"
+    ]
+  },
+  {
+    "credential_id": "pB0dYRWls5jGoEZcT0t2SQ",
+    "person_id": "p_ben",
+    "public_key_cose": "pAEBAycgBiFYIJj3PIHWhB6wuWHfsQtm8uS-i0l5fB2_yAvYKBbYEm16",
+    "roles": [
+      "approver"
+    ]
+  }
+]

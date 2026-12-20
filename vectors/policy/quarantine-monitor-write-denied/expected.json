@@ -1,0 +1,14 @@
+{
+  "approver_set": null,
+  "autonomy_applied": "act_on_own",
+  "hold_ttl_s": null,
+  "limit_ids": [],
+  "mode": "monitor",
+  "outcome": "deny",
+  "reason": "agent_quarantined",
+  "required": null,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [],
+  "suspend_agent": false
+}
