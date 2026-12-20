@@ -1,0 +1,6 @@
+{
+  "body": "{\"max_completion_tokens\":300,\"messages\":[{\"content\":\"Where is order O-5001?\",\"role\":\"user\"}],\"model\":\"gpt-4o-deploy\"}",
+  "kind": "azure_openai",
+  "method": "POST",
+  "path": "/openai/v1/chat/completions"
+}

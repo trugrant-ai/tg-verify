@@ -1,0 +1,17 @@
+{
+  "calls": [
+    {
+      "args": {
+        "command": [
+          "bash",
+          "-lc",
+          "rm -rf build"
+        ],
+        "workdir": "/home/ana/repo"
+      },
+      "id": "call_1",
+      "name": "shell"
+    }
+  ],
+  "text": ""
+}

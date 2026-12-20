@@ -1,0 +1,10 @@
+{
+  "body": "{\"output\":{\"message\":{\"content\":[{\"text\":\"ok\"}],\"role\":\"assistant\"}},\"stopReason\":\"end_turn\",\"usage\":{\"cacheReadInputTokens\":10,\"inputTokens\":90,\"outputTokens\":12,\"totalTokens\":102}}",
+  "content_type": "application/json",
+  "kind": "bedrock",
+  "path": "/model/amazon.nova-pro-v1%3A0/converse",
+  "prices": [
+    3000000,
+    15000000
+  ]
+}

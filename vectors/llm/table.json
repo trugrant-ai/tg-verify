@@ -73,6 +73,140 @@
         "verbosity"
       ],
       "hosted": [],
+      "kind": "azure_openai",
+      "max_tokens_field": "max_completion_tokens",
+      "method": "POST",
+      "name": "chat.completions",
+      "path": "/openai/v1/chat/completions",
+      "required": [
+        "messages",
+        "model"
+      ]
+    },
+    {
+      "fields": [
+        "include",
+        "input",
+        "instructions",
+        "max_output_tokens",
+        "max_tool_calls",
+        "metadata",
+        "model",
+        "parallel_tool_calls",
+        "previous_response_id",
+        "prompt_cache_key",
+        "reasoning",
+        "safety_identifier",
+        "service_tier",
+        "store",
+        "stream",
+        "stream_options",
+        "temperature",
+        "text",
+        "tool_choice",
+        "tools",
+        "top_logprobs",
+        "top_p",
+        "truncation",
+        "user"
+      ],
+      "hosted": [
+        "code_interpreter",
+        "computer_use_preview",
+        "file_search",
+        "image_generation",
+        "mcp",
+        "web_search",
+        "web_search_preview",
+        "web_search_preview_"
+      ],
+      "kind": "azure_openai",
+      "max_tokens_field": "max_output_tokens",
+      "method": "POST",
+      "name": "responses",
+      "path": "/openai/v1/responses",
+      "required": [
+        "model"
+      ]
+    },
+    {
+      "fields": [
+        "additionalModelRequestFields",
+        "additionalModelResponseFieldPaths",
+        "guardrailConfig",
+        "inferenceConfig",
+        "messages",
+        "performanceConfig",
+        "promptVariables",
+        "requestMetadata",
+        "system",
+        "toolConfig"
+      ],
+      "hosted": [],
+      "kind": "bedrock",
+      "max_tokens_field": "inferenceConfig",
+      "method": "POST",
+      "name": "converse",
+      "path": "/model/{model}/converse",
+      "required": [
+        "messages"
+      ]
+    },
+    {
+      "fields": [
+        "additionalModelRequestFields",
+        "additionalModelResponseFieldPaths",
+        "guardrailConfig",
+        "inferenceConfig",
+        "messages",
+        "performanceConfig",
+        "promptVariables",
+        "requestMetadata",
+        "system",
+        "toolConfig"
+      ],
+      "hosted": [],
+      "kind": "bedrock",
+      "max_tokens_field": "inferenceConfig",
+      "method": "POST",
+      "name": "converse-stream",
+      "path": "/model/{model}/converse-stream",
+      "required": [
+        "messages"
+      ]
+    },
+    {
+      "fields": [
+        "frequency_penalty",
+        "logit_bias",
+        "logprobs",
+        "max_completion_tokens",
+        "max_tokens",
+        "messages",
+        "metadata",
+        "model",
+        "n",
+        "parallel_tool_calls",
+        "presence_penalty",
+        "prompt_cache_key",
+        "reasoning_effort",
+        "response_format",
+        "safety_identifier",
+        "seed",
+        "service_tier",
+        "stop",
+        "store",
+        "stream",
+        "stream_options",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_logprobs",
+        "top_p",
+        "user",
+        "verbosity"
+      ],
+      "hosted": [],
       "kind": "openai_compatible",
       "max_tokens_field": "max_completion_tokens",
       "method": "POST",
@@ -130,5 +264,5 @@
       ]
     }
   ],
-  "version": "2026-12-18.1"
+  "version": "2026-12-20.1"
 }

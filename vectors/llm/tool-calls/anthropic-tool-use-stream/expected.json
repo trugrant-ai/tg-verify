@@ -1,0 +1,12 @@
+{
+  "calls": [
+    {
+      "args": {
+        "command": "ls -la"
+      },
+      "id": "toolu_02",
+      "name": "Bash"
+    }
+  ],
+  "text": "Listing."
+}

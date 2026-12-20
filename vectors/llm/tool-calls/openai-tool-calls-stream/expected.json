@@ -1,0 +1,12 @@
+{
+  "calls": [
+    {
+      "args": {
+        "command": "ls -la"
+      },
+      "id": "call_2",
+      "name": "shell"
+    }
+  ],
+  "text": ""
+}

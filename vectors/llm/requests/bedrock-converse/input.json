@@ -1,0 +1,6 @@
+{
+  "body": "{\"inferenceConfig\":{\"maxTokens\":512},\"messages\":[{\"content\":[{\"text\":\"Where is O-5001?\"}],\"role\":\"user\"}],\"toolConfig\":{\"tools\":[{\"toolSpec\":{\"inputSchema\":{\"json\":{\"type\":\"object\"}},\"name\":\"get_order\"}}]}}",
+  "kind": "bedrock",
+  "method": "POST",
+  "path": "/model/anthropic.claude-sonnet-4-v1%3A0/converse"
+}

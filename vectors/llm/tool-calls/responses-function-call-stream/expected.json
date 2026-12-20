@@ -1,0 +1,16 @@
+{
+  "calls": [
+    {
+      "args": {
+        "command": [
+          "bash",
+          "-lc",
+          "git push --force origin main"
+        ]
+      },
+      "id": "call_r1",
+      "name": "shell"
+    }
+  ],
+  "text": "Pushing."
+}
