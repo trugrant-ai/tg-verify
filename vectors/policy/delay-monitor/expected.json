@@ -1,0 +1,19 @@
+{
+  "approver_set": "as-approvers",
+  "autonomy_applied": "act_on_own",
+  "delay_s": 300,
+  "hold_kind": "delay",
+  "hold_ttl_s": 3900,
+  "limit_ids": [],
+  "mode": "monitor",
+  "outcome": "hold",
+  "reason": "delay",
+  "required": 0,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-allow-wire",
+    "r-allow-wire-short"
+  ],
+  "suspend_agent": false
+}
