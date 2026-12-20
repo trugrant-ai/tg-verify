@@ -1,0 +1,1 @@
+{"actor":"github_secret_scanning","after_hash":"6614e6da5faa5378ea2cc505d085393505a12cc9542dbe749718538704aff905","before_hash":null,"origin":"mandate:m1-7b2d","target":"tgp0a5c84fa996a13d1","tenant":"lab1","time":"2026-12-14T15:00:12.200Z","type":"admin.action","v":1,"what":"token.leak_revoke"}
