@@ -1,0 +1,9 @@
+{
+  "check": "V2",
+  "code": "missing_signature",
+  "exit": 1,
+  "line": null,
+  "result": "FAIL",
+  "seq": 19,
+  "stdout_prefix": "FAIL V2 seq=19 missing_signature"
+}

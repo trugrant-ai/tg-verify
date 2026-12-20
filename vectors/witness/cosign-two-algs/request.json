@@ -1,0 +1,48 @@
+{
+  "checkpoint_body": "{\"head\":\"2f2b403f5d4bb451e68e1c937de279beb17e0561ade4067fd709f123df8085c4\",\"key_count\":1,\"key_head\":\"8a46e0e0224b193ae35fdfb032728b1f04c9df64ef79baadf084e8849fbbb7cb\",\"prev\":\"9cab7e11a13ebbebf896c28499a42ce391a7f79a4e56d80e59a15b1c0c0db975\",\"size\":6,\"tenant\":\"lab1\",\"time\":\"2026-12-14T15:00:00.020Z\",\"v\":1}",
+  "entries": [
+    {
+      "body_hash": "5650882b68af46c07ad29e395bfafca7f108a1812ebb42256d4ff07d6de18962",
+      "is_key": false,
+      "seq": 1
+    },
+    {
+      "body_hash": "6cab09a8fda5d5874dbf56f4daf0c4f6e2238ccc7bc5fcbc3030aa552daf8e9a",
+      "is_key": false,
+      "seq": 2
+    },
+    {
+      "body_hash": "b04cbb0696b9b59cc31d2fac19a4ca261d10b39d7874d17096a16618209b8cc6",
+      "is_key": false,
+      "seq": 3
+    },
+    {
+      "body_hash": "a082e85b6ea006a6c3e8d2fadae82c91f210f4b78db3190f7a6fe57a4568162e",
+      "is_key": false,
+      "seq": 4
+    },
+    {
+      "body_hash": "97cfda58ed248c7552280936e93cb70081f81ef7205e2a0dd8004c5555238789",
+      "is_key": false,
+      "seq": 5
+    }
+  ],
+  "key_bodies": [],
+  "key_change_approvals": [],
+  "prev_checkpoint": {
+    "body_hash": "9cab7e11a13ebbebf896c28499a42ce391a7f79a4e56d80e59a15b1c0c0db975",
+    "head": "c55a80591ea3b8d7b7b8a69a751675fa6ef8d5ab2b2ef9b03a5b49261e637b09",
+    "key_count": 1,
+    "key_head": "8a46e0e0224b193ae35fdfb032728b1f04c9df64ef79baadf084e8849fbbb7cb",
+    "size": 1
+  },
+  "sigs": [
+    {
+      "alg": "ECDSA-P256",
+      "kid": "arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000001",
+      "sig": "MEYCIQDGveLSY9agyEMAT7zFvzRYDyeBKDmw7-RJf6El27jRDgIhAJGIL5yxbxQLLLNLEBhbvABw2-f3KYcSFnwX9hSlzseM"
+    }
+  ],
+  "tenant": "lab1",
+  "v": 1
+}

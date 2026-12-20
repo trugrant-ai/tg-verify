@@ -43,6 +43,28 @@ const SPKI_P256: [u8; 26] = [
     0x48, 0xce, 0x3d, 0x03, 0x01, 0x07, 0x03, 0x42, 0x00,
 ];
 
+/// DER SPKI prefix for ML-DSA-65 (OID 2.16.840.1.101.3.4.3.18), before the 1,952-byte key.
+const SPKI_ML_DSA_65: [u8; 22] = [
+    0x30, 0x82, 0x07, 0xb2, 0x30, 0x0b, 0x06, 0x09, 0x60, 0x86, 0x48, 0x01, 0x65, 0x03, 0x04, 0x03, 0x12,
+    0x03, 0x82, 0x07, 0xa1, 0x00,
+];
+
+/// A signature by a key of `alg` (FORMAT.md 3.6): ECDSA-P256 (DER) or ML-DSA-65 (FIPS 204 pure
+/// mode, empty context, the 3,309-byte encoding). Any other alg never checks.
+pub fn spki_verify(alg: &str, spki_b64u: &str, msg: &[u8], sig: &[u8]) -> bool {
+    use ml_dsa::{EncodedVerifyingKey as Ek, MlDsa65, Signature, VerifyingKey};
+    match (alg, unb64u(spki_b64u)) {
+        ("ECDSA-P256", _) => p256_spki_verify(spki_b64u, msg, sig),
+        ("ML-DSA-65", Some(d)) if d.len() == 22 + 1952 && d[..22] == SPKI_ML_DSA_65 => {
+            match (Ek::<MlDsa65>::try_from(&d[22..]), Signature::<MlDsa65>::try_from(sig)) {
+                (Ok(pk), Ok(s)) => VerifyingKey::<MlDsa65>::decode(&pk).verify_with_context(msg, &[], &s),
+                _ => false,
+            }
+        }
+        _ => false,
+    }
+}
+
 /// ECDSA-P256 over SHA-256, DER signature (strict), high or low S accepted.
 pub fn p256_spki_verify(spki_b64u: &str, msg: &[u8], sig_der: &[u8]) -> bool {
     let Some(spki) = unb64u(spki_b64u) else {

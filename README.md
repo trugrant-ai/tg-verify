@@ -11,6 +11,10 @@ tg-verify <export.jsonl> <public-keys.json> [--report <path>] [--tlog <anchors.j
 Four checks, in order: V1 chain, V2 checkpoint signatures, V3 Witness cosignatures, V4 passkey
 approvals. Exit codes: 0 PASS, 1 FAIL, 2 bad input.
 
+Signatures: ECDSA-P256 and ML-DSA-65 (FIPS 204, post-quantum; the RustCrypto `ml-dsa` crate,
+pure Rust). A record whose checkpoints carry both is checked for both. A tg-verify older than
+1.9.0 reports `unknown_alg` (exit 2) on an ML-DSA-65 signature, never a pass.
+
 Optional V5, with `--tlog`: the anchors file (`tg export --tlog` writes it next to the export)
 proves offline that each anchored checkpoint is in a batch signed by the Witness and recorded
 in a public transparency log (Sigstore's Rekor v2). It needs the `tlog` object in the

@@ -1,6 +1,6 @@
 //! The input pass and the four checks (FORMAT.md 11.2 and "Verification details").
 
-use crate::crypto::{b64u, cose_key, hex, p256_spki_verify, sha256, unb64u, unhex32, Cose};
+use crate::crypto::{b64u, cose_key, hex, sha256, spki_verify, unb64u, unhex32, Cose};
 use crate::json::{is_jcs, parse, J};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -17,7 +17,8 @@ const KEY_TYPES: [&str; 8] = [
 ];
 /// FORMAT.md 20.45: the shortest recovery wait, in seconds.
 const MIN_WAIT_S: i64 = 86_400;
-const ALG: &str = "ECDSA-P256";
+/// FORMAT.md 3.6: every live alg; anything else is unknown_alg (exit 2), never a pass.
+const ALGS: [&str; 2] = ["ECDSA-P256", "ML-DSA-65"];
 
 #[derive(Debug)]
 pub struct Fail {
@@ -92,6 +93,7 @@ struct Body {
 struct Sig {
     wid: Option<String>,
     kid: String,
+    alg: String,
     sig: Vec<u8>,
 }
 
@@ -146,12 +148,11 @@ fn sigs(line: u64, rec: &J, k: &str, witness: bool) -> R<Vec<Sig>> {
     let list = rec.arr(k).ok_or_else(|| bad(line, "bad_encoding", format!("{k} is not a list")))?;
     let mut out = vec![];
     for s in list {
-        ensure!(s.str("alg") == Some(ALG), bad(line, "unknown_alg", format!("{k}: alg {:?}", s.get("alg"))));
+        let alg = s.str("alg").filter(|a| ALGS.contains(a));
+        let alg = alg.ok_or_else(|| bad(line, "unknown_alg", format!("{k}: alg {:?}", s.get("alg"))))?.into();
         let wid = s.str("wid").map(str::to_string);
         match (s.str("kid"), s.str("sig").and_then(unb64u)) {
-            (Some(kid), Some(sig)) if wid.is_some() == witness => {
-                out.push(Sig { wid, kid: kid.to_string(), sig })
-            }
+            (Some(kid), Some(sig)) if wid.is_some() == witness => out.push(Sig { wid, kid: kid.into(), alg, sig }),
             _ => return Err(bad(line, "bad_encoding", format!("{k}: bad signature object"))),
         }
     }
@@ -524,7 +525,7 @@ fn v2(ex: &Export, pk: &J, out: &mut Outcome) -> R<()> {
             let Some((_, spki)) = keys.customer.iter().find(|(k, _)| *k == g.kid) else {
                 return Err(fail("V2", s, "key_not_in_force", format!("kid {} is not in force", g.kid)));
             };
-            let ok = p256_spki_verify(spki, &msg, &g.sig);
+            let ok = spki_verify(&g.alg, spki, &msg, &g.sig);
             ensure!(ok, fail("V2", s, "bad_signature", format!("signature by {} does not check", g.kid)));
             good.insert(g.kid.as_str());
         }
@@ -571,7 +572,7 @@ fn v3(ex: &Export, out: &mut Outcome) -> R<()> {
                 .witness
                 .iter()
                 .find(|(w, k, _)| w == wid && *k == g.kid)
-                .is_some_and(|(_, _, spki)| p256_spki_verify(spki, &msg, &g.sig));
+                .is_some_and(|(_, _, spki)| spki_verify(&g.alg, spki, &msg, &g.sig));
             ensure!(
                 ok,
                 fail("V3", s, "bad_cosignature", format!("cosignature by {wid}/{} does not check", g.kid))
@@ -849,7 +850,7 @@ fn binding(ex: &Export, b: &Body) -> R<()> {
     for g in b.v.arr("binding_sigs").unwrap_or(&[]) {
         let (kid, sig) = (g.str("kid").unwrap_or(""), g.str("sig").and_then(unb64u).unwrap_or_default());
         let spki = live_a.iter().chain(live_b.iter().flatten()).find(|(k, _)| k == kid).map(|(_, p)| p);
-        if g.str("alg") != Some(ALG) || !spki.is_some_and(|p| p256_spki_verify(p, &msg, &sig)) {
+        if !spki.is_some_and(|p| spki_verify(g.str("alg").unwrap_or(""), p, &msg, &sig)) {
             return Err(fail("V4", s, "bad_binding", format!("binding signature by {kid:?} does not check")));
         }
         kids.insert(kid.to_string());
@@ -922,7 +923,8 @@ fn read_keys(data: &[u8]) -> R<J> {
         return Err(bad_keys("unsupported_version", "format or v"));
     }
     for k in v.arr("customer_keys").unwrap_or(&[]).iter().chain(v.arr("witness_keys").unwrap_or(&[])) {
-        ensure!(k.str("alg") == Some(ALG), bad_keys("unknown_alg", format!("alg {:?}", k.get("alg"))));
+        let ok = k.str("alg").is_some_and(|a| ALGS.contains(&a));
+        ensure!(ok, bad_keys("unknown_alg", format!("alg {:?}", k.get("alg"))));
     }
     Ok(v)
 }

@@ -61,8 +61,16 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
   No other prefixes exist. A signature made with one prefix never checks under another.
 3.6 Algorithm tags
     "ECDSA-P256"   ECDSA on NIST P-256 with SHA-256 (KMS key spec ECC_NIST_P256, signing
-                   algorithm ECDSA_SHA_256). Lab build: the only one.
-    "ML-DSA-65"    FIPS 204, pure mode, empty context (plan 6.4). After the lab test.
+                   algorithm ECDSA_SHA_256).
+    "ML-DSA-65"    FIPS 204 ML-DSA-65, pure mode, empty context (20.113 a). spki: DER
+                   SubjectPublicKeyInfo with the OID 2.16.840.1.101.3.4.3.18 and the
+                   1,952-byte public key (RFC 9881); sig: the 3,309-byte FIPS 204 encoding.
+                   KMS key spec ML_DSA_65, signing algorithm ML_DSA_SHAKE_256 (RAW up to
+                   4,096 bytes, else EXTERNAL_MU: the signature is the same pure ML-DSA-65
+                   signature over the message either way).
+    A signature checks only under a key of the same alg. A tenant adds its ML-DSA-65 key by
+    a normal key.change (20.113 c): from the checkpoint after the one covering that entry,
+    every checkpoint carries one signature per key in force, both algs.
     WebAuthn passkeys use COSE numbers: -7 ES256, -8 EdDSA, -257 RS256 (RSASSA-PKCS1-v1_5
     with SHA-256). Mandate offers them in that order of preference (20.20).
     RS256 keys (20.20): modulus 2048 to 4096 bits inclusive, public exponent 65537 only.
@@ -348,8 +356,10 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
   "signer signs checkpoint 0 -> Witness registers the tenant"). No checkpoint has size 0.
   Each later checkpoint has size > the previous one's.
 7.3 Signatures
-  Customer: sigs = [sig], each over "TG-CHECKPOINT-V1\n" || body. Lab: one ECDSA-P256.
-  Witness:  cosigs = [cosig], each over "TG-COSIGN-V1\n" || body. Lab: one ECDSA-P256.
+  Customer: sigs = [sig], each over "TG-CHECKPOINT-V1\n" || body: one per key in force
+            (ECDSA-P256, and ML-DSA-65 once added, 20.113).
+  Witness:  cosigs = [cosig], each over "TG-COSIGN-V1\n" || body: one per key of the
+            Witness in force.
 7.4 Keys in force (from plan 6.4, written as a rule):
   - A key is added by a key entry at seq n (genesis: n = 0) and retired by a later
     key.change at seq m.
@@ -643,7 +653,7 @@ The same text as trugrant/docs/vector-rules.md, sections 1 to 7 and 9.
 | Header `format`/`v`, body `v` ≠ 1, public-keys `format`/`v` | `unsupported_version` |
 | `rec: "hash"` without a valid `seq`, `body_hash` or `entry_hash` (hex32), or `why` other than "expired" or "erased" (1.38) | `bad_encoding` |
 | Unknown `rec` | `unknown_rec` |
-| A signature or cosignature `alg` other than `ECDSA-P256` (lab) | `unknown_alg` |
+| A signature or cosignature `alg` other than `ECDSA-P256` or `ML-DSA-65` (20.113) | `unknown_alg` |
 | A body over 204,800 bytes (contract 5.6, 20.1) | `entry_too_large` |
 | Strict-JSON failures inside a body (float, exponent, int out of range, duplicate key, lone surrogate), bad `created` time, bad signature encoding, an entry line without a valid `entry_hash` | `bad_encoding` |
 | Layout (below) | `bad_order` |
