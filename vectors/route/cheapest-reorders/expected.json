@@ -1,0 +1,15 @@
+{
+  "attempts": 2,
+  "candidates": [
+    {
+      "model": "small",
+      "provider": "llm-cheap"
+    },
+    {
+      "model": "model-a",
+      "provider": "llm-test"
+    }
+  ],
+  "classified": null,
+  "route_id": "rt-auto"
+}

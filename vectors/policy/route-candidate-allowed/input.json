@@ -1,0 +1,36 @@
+{
+  "action": {
+    "access": "read",
+    "agent_id": "a_routed",
+    "chain": [],
+    "channel": "llm",
+    "data_classes": [],
+    "llm": {
+      "est_cost_micros": 50000,
+      "max_tokens": 1000,
+      "model": "small",
+      "provider": "llm-cheap",
+      "provider_tools": []
+    },
+    "on_behalf_of": null,
+    "params": {},
+    "server_or_service": "llm-cheap",
+    "session_id": "s_7f3a",
+    "target": "small",
+    "tool_or_operation": "chat.completions",
+    "trace": null,
+    "volume": {
+      "bytes": 400,
+      "records": 0
+    }
+  },
+  "agent_state": {
+    "account_halted": false,
+    "on_behalf_of_groups": [],
+    "owner_groups": [],
+    "owner_lapsed": false,
+    "suspended": false
+  },
+  "counters": {},
+  "now": "2026-12-14T15:00:04.217Z"
+}
