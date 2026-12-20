@@ -1,0 +1,25 @@
+{
+  "action": "blocked",
+  "filter_ids": [
+    "block-secret",
+    "redact-pci"
+  ],
+  "hits": [
+    {
+      "class": "card_number",
+      "count": 1,
+      "where": "prompt"
+    },
+    {
+      "class": "secret",
+      "count": 1,
+      "where": "prompt"
+    },
+    {
+      "class": "us_ssn",
+      "count": 1,
+      "where": "prompt"
+    }
+  ],
+  "prompt": null
+}

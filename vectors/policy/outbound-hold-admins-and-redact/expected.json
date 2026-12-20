@@ -1,0 +1,26 @@
+{
+  "approver_set": "admins",
+  "autonomy_applied": "act_on_own",
+  "content": {
+    "action": "held",
+    "filter_ids": [
+      "hold-email",
+      "redact-pci"
+    ],
+    "redact": [
+      "card_number"
+    ]
+  },
+  "hold_ttl_s": 3600,
+  "limit_ids": [],
+  "mode": "enforce",
+  "outcome": "hold",
+  "reason": "content_hold",
+  "required": 1,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-github-issues"
+  ],
+  "suspend_agent": false
+}

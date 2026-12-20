@@ -1,0 +1,56 @@
+{
+  "filters": [
+    {
+      "action": "block",
+      "agents": "all",
+      "classes": [
+        "secret"
+      ],
+      "direction": "outbound",
+      "id": "block-secret"
+    },
+    {
+      "action": "redact",
+      "agents": "all",
+      "classes": [
+        "pci"
+      ],
+      "direction": "outbound",
+      "id": "redact-pci"
+    }
+  ],
+  "prompt": {
+    "max_tokens": 100,
+    "messages": [
+      {
+        "content": [
+          {
+            "text": "Card 4111111111111111",
+            "type": "text"
+          },
+          {
+            "content": [
+              {
+                "text": "ssn 123-45-6789",
+                "type": "text"
+              }
+            ],
+            "tool_use_id": "t1",
+            "type": "tool_result"
+          }
+        ],
+        "role": "user"
+      }
+    ],
+    "metadata": {
+      "user_id": "ana@example.com"
+    },
+    "model": "model-b",
+    "system": [
+      {
+        "text": "Key AKIAIOSFODNN7EXAMPLE is internal.",
+        "type": "text"
+      }
+    ]
+  }
+}
