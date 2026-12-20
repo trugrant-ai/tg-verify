@@ -1,0 +1,25 @@
+{
+  "claims_supported": [
+    "iss",
+    "sub",
+    "aud",
+    "iat",
+    "nbf",
+    "exp",
+    "jti",
+    "tenant_id",
+    "gate_id",
+    "action_id"
+  ],
+  "id_token_signing_alg_values_supported": [
+    "ES256"
+  ],
+  "issuer": "https://id.trugrant.com/t/lab1",
+  "jwks_uri": "https://id.trugrant.com/t/lab1/jwks.json",
+  "response_types_supported": [
+    "id_token"
+  ],
+  "subject_types_supported": [
+    "public"
+  ]
+}
