@@ -1,0 +1,1 @@
+{"action":"hold","agent_id":"a_billing_bot","baseline":209,"detail":"2000 in the current hour; usual for this hour 209 (p95 of 28 days), factor 5","factor":5,"kind":"volume_reads","observed":2000,"origin":"mandate:m1-7b2d","tenant":"lab1","time":"2026-12-14T15:00:11.400Z","type":"baseline.deviation","v":1,"window_s":2419200}

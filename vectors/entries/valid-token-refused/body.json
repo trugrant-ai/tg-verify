@@ -1,0 +1,1 @@
+{"address":"198.51.100.9","credential_id":"tgp0a5c84fa996a13d1","method":"GET","origin":"mandate:m1-7b2d","path":"/api/v1/tenants/lab1/rules","person_id":"p_ana","reason":"ip_not_allowed","tenant":"lab1","time":"2026-12-14T15:00:12.000Z","type":"token.refused","v":1}
