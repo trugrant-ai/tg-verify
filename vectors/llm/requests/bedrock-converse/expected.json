@@ -1,0 +1,9 @@
+{
+  "ok": {
+    "endpoint": "converse",
+    "max_tokens": 512,
+    "model": "anthropic.claude-sonnet-4-v1:0",
+    "provider_tools": [],
+    "stream": false
+  }
+}
