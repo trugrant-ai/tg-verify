@@ -1,0 +1,30 @@
+{
+  "action": "redacted",
+  "body": {
+    "structuredContent": {
+      "rows": [
+        {
+          "id": 1,
+          "name": "[redacted:customer]"
+        },
+        {
+          "id": 2,
+          "name": null
+        },
+        {
+          "id": 3,
+          "name": "[redacted:customer]"
+        }
+      ]
+    }
+  },
+  "filter_ids": [
+    "redact-customer"
+  ],
+  "hits": [
+    {
+      "class": "customer",
+      "count": 2
+    }
+  ]
+}

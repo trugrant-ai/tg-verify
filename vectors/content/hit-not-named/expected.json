@@ -1,0 +1,13 @@
+{
+  "action": "passed",
+  "body": {
+    "user": "ana@example.com"
+  },
+  "filter_ids": [],
+  "hits": [
+    {
+      "class": "email",
+      "count": 1
+    }
+  ]
+}

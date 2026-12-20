@@ -1,0 +1,16 @@
+{
+  "body": {
+    "user": "ana@example.com"
+  },
+  "filters": [
+    {
+      "action": "block",
+      "agents": "all",
+      "classes": [
+        "secret"
+      ],
+      "direction": "response",
+      "id": "block-secret"
+    }
+  ]
+}

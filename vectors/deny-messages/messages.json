@@ -8,6 +8,8 @@
     "agent_suspended": "this agent is suspended",
     "autonomy_ceiling": "the agent's autonomy does not allow this call",
     "bad_credential": "the credential for this call is not valid",
+    "content_blocked": "a content check does not let this data through",
+    "content_hold": "this call carries data that needs an approval before it is sent",
     "credential_expired": "the credential for this call has expired",
     "credential_replayed": "the credential for this call was used already",
     "data_flow_new_destination": "this call sends to a new destination after a sensitive read and needs an approval",

@@ -1,0 +1,32 @@
+{
+  "body": {
+    "4111111111111111": "a key",
+    "orders": [
+      {
+        "id": "O-1",
+        "pay": {
+          "card": "4111 1111 1111 1111",
+          "last": [
+            5500005555555559
+          ]
+        }
+      },
+      {
+        "id": "O-2",
+        "note": "paid by 4111-1111-1111-1111, ok"
+      }
+    ],
+    "text": "{\"card\":\"4111111111111111\"}"
+  },
+  "filters": [
+    {
+      "action": "redact",
+      "agents": "all",
+      "classes": [
+        "card_number"
+      ],
+      "direction": "response",
+      "id": "redact-card"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "action": "redacted",
+  "filter_ids": [
+    "redact-email"
+  ],
+  "hits": [
+    {
+      "class": "email",
+      "count": 2
+    }
+  ],
+  "text": "café [redacted:email] [redacted:email] ü"
+}

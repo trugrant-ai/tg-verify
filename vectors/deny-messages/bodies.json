@@ -7,6 +7,8 @@
     "agent_suspended": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this agent is suspended\",\"reason\":\"agent_suspended\",\"tg_outcome\":\"deny\"}",
     "autonomy_ceiling": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the agent's autonomy does not allow this call\",\"reason\":\"autonomy_ceiling\",\"tg_outcome\":\"deny\"}",
     "bad_credential": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the credential for this call is not valid\",\"reason\":\"bad_credential\",\"tg_outcome\":\"deny\"}",
+    "content_blocked": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"a content check does not let this data through\",\"reason\":\"content_blocked\",\"tg_outcome\":\"deny\"}",
+    "content_hold": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this call carries data that needs an approval before it is sent\",\"reason\":\"content_hold\",\"tg_outcome\":\"deny\"}",
     "credential_expired": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the credential for this call has expired\",\"reason\":\"credential_expired\",\"tg_outcome\":\"deny\"}",
     "credential_replayed": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the credential for this call was used already\",\"reason\":\"credential_replayed\",\"tg_outcome\":\"deny\"}",
     "data_flow_new_destination": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this call sends to a new destination after a sensitive read and needs an approval\",\"reason\":\"data_flow_new_destination\",\"tg_outcome\":\"deny\"}",

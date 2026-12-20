@@ -36,6 +36,7 @@ section 15): every piece must give exactly the results in `expected.json`.
 | verify | `<area>--<case>/` copies of every record case above | tg-verify end to end (11.7) |
 | tlog | `hashes/`, `tree/<n>-leaves/`, `batch/<case>/`, `log-entry/<case>/`; `verify/<case>/`: `export.jsonl`, `public-keys.json`, `anchors.json`, `expected.json`; `check/<case>/`: plus `batches/<seq>.json` | the public transparency log (20.145, OB-17): salt, tags and batch trees, the batch signature, the log entry check, tg-verify `--tlog` (V5) and the fork check of `tg tlog check` |
 | vet | `tools.json`, `expected.json`; `compare/` also `approval.json` | the MCP server tool list fingerprint (20.130 a, GR-26): `hash` of the list and of each tool, and each tool's state against an approval |
+| content | `input.json`, `expected.json` | content checks with the built-in detectors (20.73, DP-5): the hits, what the filters do and the answer as the agent gets it |
 | samples | `samples.json` | the contract's samples, regenerated with the 15.2 keys |
 
 `expected.json` for record cases holds `exit`, `result`, `check`, `seq`, `line` and `code` (contract 11.7).
