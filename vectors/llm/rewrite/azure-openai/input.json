@@ -1,0 +1,5 @@
+{
+  "body": "{\"model\":\"a\",\"input\":\"x\"}",
+  "kind": "azure_openai",
+  "model": "b"
+}

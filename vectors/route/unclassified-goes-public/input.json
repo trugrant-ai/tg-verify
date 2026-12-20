@@ -1,0 +1,36 @@
+{
+  "action": {
+    "access": "read",
+    "agent_id": "a_classified",
+    "chain": [],
+    "channel": "llm",
+    "data_classes": [
+      "financial"
+    ],
+    "llm": {
+      "est_cost_micros": 50000,
+      "max_tokens": 1000,
+      "model": "model-a",
+      "provider": "llm-test",
+      "provider_tools": []
+    },
+    "on_behalf_of": null,
+    "params": {},
+    "server_or_service": "llm-test",
+    "session_id": "s_7f3a",
+    "target": "model-a",
+    "tool_or_operation": "chat.completions",
+    "trace": null,
+    "volume": {
+      "bytes": 400,
+      "records": 0
+    }
+  },
+  "agent_state": {
+    "account_halted": false,
+    "on_behalf_of_groups": [],
+    "owner_groups": [],
+    "owner_lapsed": false,
+    "suspended": false
+  }
+}

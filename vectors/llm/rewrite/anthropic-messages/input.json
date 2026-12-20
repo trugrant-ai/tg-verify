@@ -1,0 +1,5 @@
+{
+  "body": "{\"model\":\"tg-auto\",\"max_tokens\":100,\"messages\":[]}",
+  "kind": "anthropic",
+  "model": "claude-x"
+}

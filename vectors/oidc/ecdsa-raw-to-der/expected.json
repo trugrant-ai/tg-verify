@@ -1,0 +1,4 @@
+{
+  "note": "raw r || s (64 bytes) to strict DER of two INTEGERs; the signer never normalises s (3.4 readers accept both)",
+  "ok": true
+}

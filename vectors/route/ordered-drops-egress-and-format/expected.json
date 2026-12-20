@@ -1,0 +1,15 @@
+{
+  "attempts": 1,
+  "candidates": [
+    {
+      "model": "model-a",
+      "provider": "llm-backup"
+    },
+    {
+      "model": "model-a",
+      "provider": "llm-test"
+    }
+  ],
+  "classified": null,
+  "route_id": "rt-gpt"
+}
