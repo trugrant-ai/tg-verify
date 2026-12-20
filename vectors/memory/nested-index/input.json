@@ -1,0 +1,22 @@
+{
+  "mark": {
+    "item_id_path": "$.upserted[0].ids[*]",
+    "kind": "write",
+    "store": "kb-vectors"
+  },
+  "result": {
+    "upserted": [
+      {
+        "ids": [
+          "v-1",
+          "v-2"
+        ]
+      },
+      {
+        "ids": [
+          "v-9"
+        ]
+      }
+    ]
+  }
+}

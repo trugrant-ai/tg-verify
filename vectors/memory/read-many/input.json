@@ -1,0 +1,29 @@
+{
+  "mark": {
+    "item_id_path": "$.items[*].id",
+    "kind": "read",
+    "store": "notes"
+  },
+  "result": {
+    "items": [
+      {
+        "id": "m-1"
+      },
+      {
+        "id": 42
+      },
+      {
+        "id": "m-1"
+      },
+      {
+        "id": null
+      },
+      {
+        "id": ""
+      },
+      {
+        "id": "m-3"
+      }
+    ]
+  }
+}

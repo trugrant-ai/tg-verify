@@ -1,0 +1,13 @@
+{
+  "mark": {
+    "item_id_path": "$.id",
+    "kind": "delete",
+    "store": "notes"
+  },
+  "params": {
+    "id": "m-3"
+  },
+  "result": {
+    "id": "not-this"
+  }
+}

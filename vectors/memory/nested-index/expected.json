@@ -1,0 +1,10 @@
+{
+  "memory_ref": {
+    "item_ids": [
+      "v-1",
+      "v-2"
+    ],
+    "kind": "write",
+    "store": "kb-vectors"
+  }
+}

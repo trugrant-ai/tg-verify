@@ -1,0 +1,9 @@
+{
+  "mark": {
+    "item_id_path": "path[2]",
+    "kind": "delete",
+    "store": "kb-vectors"
+  },
+  "params": {},
+  "request_path": "/v1/items/v-77"
+}

@@ -1,0 +1,33 @@
+{
+  "body": {
+    "messages": [
+      {
+        "content": "Document d-7: refunds are allowed within 30 days of purchase, for any reason, to the original card.",
+        "role": "user"
+      },
+      {
+        "content": "Document d-7: refunds are allowed within 30 days of purchase, for any reason, to the original card.",
+        "role": "tool",
+        "tool_call_id": "c1"
+      },
+      {
+        "content": [
+          {
+            "text": "Customer note: \"café\" order O-5001 arrived damaged; please refund it in full today.",
+            "type": "text"
+          }
+        ],
+        "role": "tool",
+        "tool_call_id": "c2"
+      },
+      {
+        "content": "short",
+        "role": "tool",
+        "tool_call_id": "c3"
+      }
+    ],
+    "model": "model-a"
+  },
+  "endpoint": "chat.completions",
+  "kind": "prompt"
+}

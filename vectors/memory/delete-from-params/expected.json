@@ -1,0 +1,9 @@
+{
+  "memory_ref": {
+    "item_ids": [
+      "m-3"
+    ],
+    "kind": "delete",
+    "store": "notes"
+  }
+}

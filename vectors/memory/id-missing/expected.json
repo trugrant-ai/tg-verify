@@ -1,0 +1,8 @@
+{
+  "memory_ref": {
+    "id_missing": true,
+    "item_ids": [],
+    "kind": "write",
+    "store": "notes"
+  }
+}

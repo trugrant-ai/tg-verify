@@ -1,0 +1,13 @@
+{
+  "mark": {
+    "item_id_path": "$.id",
+    "kind": "write",
+    "store": "notes"
+  },
+  "params": {
+    "text": "remember this"
+  },
+  "result": {
+    "id": "m-1"
+  }
+}
