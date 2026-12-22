@@ -1,0 +1,8 @@
+{
+  "aud": "https://acme.okta.com/oauth2/v1/token",
+  "exp": 1797897900,
+  "iat": 1797897600,
+  "iss": "0oasyncapp9",
+  "jti": "1827364554637281",
+  "sub": "0oasyncapp9"
+}

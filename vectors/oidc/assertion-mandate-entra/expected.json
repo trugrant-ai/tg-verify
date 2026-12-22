@@ -1,0 +1,6 @@
+{
+  "kid": "mandate-1",
+  "result": "accept",
+  "signing_input": "eyJhbGciOiJFUzI1NiIsImtpZCI6Im1hbmRhdGUtMSIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJhcGk6Ly9BenVyZUFEVG9rZW5FeGNoYW5nZSIsImV4cCI6MTc5Nzg5NzkwMCwiaWF0IjoxNzk3ODk3NjAwLCJpc3MiOiJodHRwczovL2lkLnRydWdyYW50LmNvbS9tL2xhYjEiLCJqdGkiOiJhMWIyYzNkNGU1ZjYwNzE4IiwibmJmIjoxNzk3ODk3NjAwLCJzdWIiOiJtYW5kYXRlOmxhYjEiLCJ0ZW5hbnRfaWQiOiJsYWIxIn0",
+  "spki": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE62Pel6AKnO_ZvWjmpr0TwKnKuS2GtOiqXc8nC_Hq_XQJHj0g_mTbFstJkhZ9loMf3IhTipsuE6YpkucHhkYeLg"
+}
