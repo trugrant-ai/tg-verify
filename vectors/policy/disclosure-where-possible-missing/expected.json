@@ -1,0 +1,17 @@
+{
+  "approver_set": null,
+  "autonomy_applied": "act_on_own",
+  "disclosure": "not_possible",
+  "hold_ttl_s": null,
+  "limit_ids": [],
+  "mode": "enforce",
+  "outcome": "allow",
+  "reason": null,
+  "required": null,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-chat"
+  ],
+  "suspend_agent": false
+}
