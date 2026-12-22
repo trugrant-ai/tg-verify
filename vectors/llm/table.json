@@ -177,6 +177,76 @@
     },
     {
       "fields": [
+        "cacheControl",
+        "cachedContent",
+        "contents",
+        "generationConfig",
+        "labels",
+        "modelArmorConfig",
+        "safetySettings",
+        "serviceTier",
+        "store",
+        "systemInstruction",
+        "toolConfig",
+        "tools"
+      ],
+      "hosted": [
+        "codeExecution",
+        "computerUse",
+        "enterpriseWebSearch",
+        "fileSearch",
+        "googleMaps",
+        "googleSearch",
+        "googleSearchRetrieval",
+        "retrieval",
+        "urlContext"
+      ],
+      "kind": "gemini",
+      "max_tokens_field": "generationConfig",
+      "method": "POST",
+      "name": "generate-content",
+      "path": "/v1beta/models/{model}:generateContent",
+      "required": [
+        "contents"
+      ]
+    },
+    {
+      "fields": [
+        "cacheControl",
+        "cachedContent",
+        "contents",
+        "generationConfig",
+        "labels",
+        "modelArmorConfig",
+        "safetySettings",
+        "serviceTier",
+        "store",
+        "systemInstruction",
+        "toolConfig",
+        "tools"
+      ],
+      "hosted": [
+        "codeExecution",
+        "computerUse",
+        "enterpriseWebSearch",
+        "fileSearch",
+        "googleMaps",
+        "googleSearch",
+        "googleSearchRetrieval",
+        "retrieval",
+        "urlContext"
+      ],
+      "kind": "gemini",
+      "max_tokens_field": "generationConfig",
+      "method": "POST",
+      "name": "stream-generate-content",
+      "path": "/v1beta/models/{model}:streamGenerateContent",
+      "required": [
+        "contents"
+      ]
+    },
+    {
+      "fields": [
         "frequency_penalty",
         "logit_bias",
         "logprobs",
@@ -264,5 +334,5 @@
       ]
     }
   ],
-  "version": "2026-12-20.1"
+  "version": "2026-12-22.1"
 }

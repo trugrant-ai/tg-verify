@@ -1,0 +1,9 @@
+{
+  "ok": {
+    "endpoint": "stream-generate-content",
+    "max_tokens": 4096,
+    "model": "gemini-2.5-pro",
+    "provider_tools": [],
+    "stream": true
+  }
+}

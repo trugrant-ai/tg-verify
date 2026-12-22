@@ -1,0 +1,10 @@
+{
+  "body": "data: {\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"o\"}]}}],\"usageMetadata\":{\"promptTokenCount\":7}}\n\ndata: {\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"k\"}]},\"finishReason\":\"STOP\"}],\"usageMetadata\":{\"candidatesTokenCount\":3,\"promptTokenCount\":7,\"totalTokenCount\":10}}\n\n",
+  "content_type": "text/event-stream",
+  "kind": "gemini",
+  "path": "/v1beta/models/gemini-2.5-flash:streamGenerateContent?alt=sse",
+  "prices": [
+    3000000,
+    15000000
+  ]
+}

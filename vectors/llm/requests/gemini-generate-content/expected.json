@@ -1,0 +1,14 @@
+{
+  "ok": {
+    "endpoint": "generate-content",
+    "max_tokens": 512,
+    "model": "gemini-2.5-flash",
+    "provider_tools": [
+      {
+        "target": null,
+        "type": "googleSearch"
+      }
+    ],
+    "stream": false
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "body": {
+    "contents": [
+      {
+        "parts": [
+          {
+            "text": "hi"
+          }
+        ],
+        "role": "user"
+      }
+    ],
+    "systemInstruction": {
+      "parts": [
+        {
+          "text": "You are the billing agent."
+        }
+      ]
+    }
+  },
+  "endpoint": "generate-content"
+}
