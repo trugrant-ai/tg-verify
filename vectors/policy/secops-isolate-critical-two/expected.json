@@ -1,0 +1,28 @@
+{
+  "approver_set": "as-approvers",
+  "autonomy_applied": "act_on_own",
+  "change": {
+    "response": {
+      "asset": "dev-crit",
+      "case": {
+        "case_id": "case_7",
+        "state": "open"
+      },
+      "class": "isolate_device",
+      "kind": "contain",
+      "urgent": true
+    }
+  },
+  "hold_ttl_s": 600,
+  "limit_ids": [],
+  "mode": "enforce",
+  "outcome": "hold",
+  "reason": null,
+  "required": 2,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-edr-critical"
+  ],
+  "suspend_agent": false
+}

@@ -1,0 +1,31 @@
+{
+  "approver_set": "as-approvers",
+  "autonomy_applied": "act_on_own",
+  "change": {
+    "response": {
+      "asset": "dev-7",
+      "class": "isolate_device",
+      "kind": "contain"
+    },
+    "ticket": {
+      "covers": true,
+      "in_window": true,
+      "source": "snow",
+      "stale": false,
+      "state": "approved",
+      "ticket_id": "CHG7"
+    }
+  },
+  "hold_ttl_s": 900,
+  "limit_ids": [],
+  "mode": "enforce",
+  "outcome": "hold",
+  "reason": "case_missing",
+  "required": 1,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-edr-contain"
+  ],
+  "suspend_agent": false
+}

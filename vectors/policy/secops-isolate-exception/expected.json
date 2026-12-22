@@ -1,0 +1,29 @@
+{
+  "approver_set": null,
+  "autonomy_applied": "act_on_own",
+  "change": {
+    "response": {
+      "asset": "dev-7",
+      "case": {
+        "case_id": "case_7",
+        "state": "open"
+      },
+      "class": "isolate_device",
+      "kind": "contain",
+      "urgent": true
+    }
+  },
+  "exception_id": "x_iso",
+  "hold_ttl_s": null,
+  "limit_ids": [],
+  "mode": "enforce",
+  "outcome": "allow",
+  "reason": null,
+  "required": null,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-edr-contain"
+  ],
+  "suspend_agent": false
+}
