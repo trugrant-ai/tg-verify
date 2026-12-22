@@ -1,0 +1,25 @@
+{
+  "approver_set": null,
+  "autonomy_applied": "act_on_own",
+  "hold_ttl_s": null,
+  "limit_ids": [],
+  "mode": "enforce",
+  "outcome": "wait",
+  "reason": "waiting_for_fact",
+  "required": null,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-refund-kyc"
+  ],
+  "suspend_agent": false,
+  "wait": {
+    "facts": [
+      {
+        "fact": "kyc_passed",
+        "key": "A-1"
+      }
+    ],
+    "within_s": 60
+  }
+}

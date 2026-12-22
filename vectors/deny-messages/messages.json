@@ -32,6 +32,7 @@
     "dpop_invalid": "the proof of possession sent with this call is not valid",
     "dpop_required": "this agent must send a proof of possession (DPoP) with a token bound to its key",
     "egress_denied": "the agent may not reach this server",
+    "fact_not_arrived": "this call waited for information that did not come in time",
     "gate_restart": "the Gate restarted while the call waited; call again with the hold id",
     "hold_cancelled": "someone cancelled this call while it waited",
     "hold_denied": "the approvers denied this call",
