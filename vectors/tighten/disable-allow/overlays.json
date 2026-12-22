@@ -1,0 +1,8 @@
+[
+  {
+    "kind": "disable_allow",
+    "object_id": "r-github-issues",
+    "rule_id": "r-github-issues",
+    "tighten_id": "tt_04"
+  }
+]
