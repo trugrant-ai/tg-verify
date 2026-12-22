@@ -1,0 +1,29 @@
+{
+  "class": "email",
+  "data_key": "d5fdf8914841f662065da5061cf6063146422d7270526ae74de1878cd669473a",
+  "kid": "sk_e7bb7d7e7f05acfcce8bf4b3517117f4",
+  "name": "to",
+  "nonce": "a2tra2tra2tra2tr",
+  "seal_key": {
+    "encryption_context": {
+      "trugrant:tenant": "lab1"
+    },
+    "key_arn": "vault:transit/lab1-seal",
+    "key_ref": {
+      "kid": "vault:transit/lab1-seal",
+      "provider": "vault"
+    },
+    "kid": "sk_e7bb7d7e7f05acfcce8bf4b3517117f4",
+    "origin": "gate:g1-4c9e",
+    "tenant": "lab1",
+    "time": "2026-12-22T10:00:00.000Z",
+    "type": "seal.key",
+    "v": 1,
+    "valid_from": "2026-12-22T10:00:00.000Z",
+    "valid_until": "2026-12-22T11:00:00.000Z",
+    "wrap": "vault-transit",
+    "wrapped_key": "dmF1bHQ6djE6QlF3VEdpRW9Melk5UkV0U1dXQm5iblY4ZzRxUm1KK21yYlM3d3NuUTE5N2w3UFA2QVFnUEZoMGtLekk1UUVkT1ZWeGphbkY0ZjRhTmxKdWlxYkMzdnNYTTA5cmg2Ty8yL1FRTEVnPT0"
+  },
+  "tenant": "lab1",
+  "value": "dana.example@example.com"
+}
