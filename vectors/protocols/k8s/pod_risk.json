@@ -1,0 +1,104 @@
+{
+  "cases": [
+    {
+      "body": {
+        "kind": "Pod",
+        "spec": {
+          "containers": [
+            {
+              "image": "x",
+              "name": "a"
+            }
+          ]
+        }
+      },
+      "pod_risk": []
+    },
+    {
+      "body": {
+        "kind": "Pod",
+        "spec": {
+          "containers": [
+            {
+              "name": "a",
+              "securityContext": {
+                "privileged": true
+              }
+            }
+          ],
+          "hostNetwork": true,
+          "volumes": [
+            {
+              "hostPath": {
+                "path": "/"
+              },
+              "name": "r"
+            }
+          ]
+        }
+      },
+      "pod_risk": [
+        "privileged",
+        "hostPath",
+        "hostNetwork"
+      ]
+    },
+    {
+      "body": {
+        "kind": "Deployment",
+        "spec": {
+          "template": {
+            "spec": {
+              "containers": [],
+              "hostIPC": true,
+              "hostPID": true
+            }
+          }
+        }
+      },
+      "pod_risk": [
+        "hostPID",
+        "hostIPC"
+      ]
+    },
+    {
+      "body": {
+        "spec": {
+          "containers": [
+            {
+              "securityContext": {
+                "privileged": false
+              }
+            }
+          ],
+          "hostNetwork": false
+        }
+      },
+      "pod_risk": []
+    },
+    {
+      "body": [
+        {
+          "op": "add",
+          "path": "/spec/hostPID",
+          "value": true
+        }
+      ],
+      "pod_risk": [
+        "hostPID"
+      ]
+    },
+    {
+      "body": [
+        {
+          "op": "replace",
+          "path": "/spec/containers/0/securityContext/privileged",
+          "value": true
+        }
+      ],
+      "pod_risk": [
+        "privileged"
+      ]
+    }
+  ]
+}

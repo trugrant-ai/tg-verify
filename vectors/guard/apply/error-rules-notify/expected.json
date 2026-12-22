@@ -1,0 +1,23 @@
+{
+  "decision": {
+    "approver_set": null,
+    "autonomy_applied": "act_on_own",
+    "hold_ttl_s": null,
+    "limit_ids": [],
+    "mode": "enforce",
+    "outcome": "notify",
+    "reason": "guard_unavailable",
+    "required": null,
+    "review_window_s": 3600,
+    "reviewers": "admins",
+    "rule_ids": [
+      "r-github-issues"
+    ],
+    "suspend_agent": false
+  },
+  "notify": {
+    "reviewers": "admins",
+    "window_s": 3600
+  },
+  "outage_mode": "rules_notify"
+}

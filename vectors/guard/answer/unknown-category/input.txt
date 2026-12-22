@@ -1,0 +1,1 @@
+{"verdict":"deny","categories":["evil"],"reason":"x","confidence":"low"}

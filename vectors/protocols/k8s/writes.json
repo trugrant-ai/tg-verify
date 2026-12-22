@@ -1,0 +1,194 @@
+{
+  "cases": [
+    {
+      "body": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "web"
+        },
+        "spec": {
+          "containers": [
+            {
+              "image": "nginx:1.27",
+              "name": "w"
+            }
+          ]
+        }
+      },
+      "name": "unpinned image",
+      "params": {
+        "allow_privilege_escalation": false,
+        "host_ipc": false,
+        "host_network": false,
+        "host_path": false,
+        "host_pid": false,
+        "images": "nginx:1.27",
+        "images_pinned": false,
+        "kind": "Pod",
+        "privileged": false
+      }
+    },
+    {
+      "body": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "web"
+        },
+        "spec": {
+          "containers": [
+            {
+              "image": "registry.corp/web@sha256:4f2a9c",
+              "name": "w"
+            }
+          ]
+        }
+      },
+      "name": "pinned image",
+      "params": {
+        "allow_privilege_escalation": false,
+        "host_ipc": false,
+        "host_network": false,
+        "host_path": false,
+        "host_pid": false,
+        "images": "registry.corp/web@sha256:4f2a9c",
+        "images_pinned": true,
+        "kind": "Pod",
+        "privileged": false
+      }
+    },
+    {
+      "body": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "x"
+        },
+        "spec": {
+          "containers": [
+            {
+              "image": "busybox",
+              "name": "x",
+              "securityContext": {
+                "capabilities": {
+                  "add": [
+                    "CAP_SYS_ADMIN"
+                  ]
+                },
+                "privileged": true,
+                "runAsUser": 0
+              }
+            }
+          ]
+        }
+      },
+      "name": "privileged pod",
+      "params": {
+        "allow_privilege_escalation": false,
+        "capabilities": "SYS_ADMIN",
+        "host_ipc": false,
+        "host_network": false,
+        "host_path": false,
+        "host_pid": false,
+        "images": "busybox",
+        "images_pinned": false,
+        "kind": "Pod",
+        "privileged": true,
+        "run_as_user": 0
+      }
+    },
+    {
+      "body": {
+        "apiVersion": "apps/v1",
+        "kind": "DaemonSet",
+        "metadata": {
+          "name": "agent",
+          "namespace": "kube-system"
+        },
+        "spec": {
+          "template": {
+            "spec": {
+              "containers": [
+                {
+                  "image": "registry.corp/agent@sha256:aa",
+                  "name": "a"
+                }
+              ],
+              "volumes": [
+                {
+                  "hostPath": {
+                    "path": "/var/run/docker.sock"
+                  },
+                  "name": "d"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "name": "hostPath mount in a workload",
+      "params": {
+        "allow_privilege_escalation": false,
+        "host_ipc": false,
+        "host_network": false,
+        "host_path": true,
+        "host_paths": "/var/run/docker.sock",
+        "host_pid": false,
+        "images": "registry.corp/agent@sha256:aa",
+        "images_pinned": true,
+        "kind": "DaemonSet",
+        "object_namespace": "kube-system",
+        "privileged": false
+      }
+    },
+    {
+      "body": [
+        {
+          "op": "replace",
+          "path": "/spec/template/spec/serviceAccountName",
+          "value": "cluster-admin-sa"
+        }
+      ],
+      "name": "service account change (JSON patch)",
+      "params": {
+        "allow_privilege_escalation": false,
+        "host_ipc": false,
+        "host_network": false,
+        "host_path": false,
+        "host_pid": false,
+        "privileged": false,
+        "service_account_name": "cluster-admin-sa"
+      }
+    },
+    {
+      "body": {
+        "kind": "Pod",
+        "spec": {
+          "containers": [
+            {
+              "image": "busybox",
+              "name": "x",
+              "securityContext": {
+                "privileged": "true"
+              }
+            }
+          ]
+        }
+      },
+      "name": "privileged as text",
+      "params": "unparsed"
+    },
+    {
+      "body": {
+        "spec": {
+          "securityContext": {
+            "runAsUser": "0"
+          }
+        }
+      },
+      "name": "runAsUser as text",
+      "params": "unparsed"
+    }
+  ]
+}
