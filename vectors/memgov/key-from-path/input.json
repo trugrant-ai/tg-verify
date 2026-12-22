@@ -1,0 +1,17 @@
+{
+  "mark": {
+    "item_id_path": "$.id",
+    "key_path": "path[2]",
+    "kind": "read",
+    "store": "kb-vectors"
+  },
+  "params": {},
+  "quarantine_classes": [
+    "secret"
+  ],
+  "request_path": "/v1/items/v-7",
+  "result": {
+    "id": "v-7",
+    "text": "key AKIAIOSFODNN7EXAMPLE"
+  }
+}

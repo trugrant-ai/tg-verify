@@ -1,0 +1,18 @@
+{
+  "ds": "ds-e48574e1ab85",
+  "items": [
+    {
+      "classes": [],
+      "content_hash": "3ad4b520fc09cf14fc053adf8396ec2ff4b5b208d23186c769fa16f0ddd5fe0b",
+      "item_id": "a-1",
+      "quarantining": []
+    },
+    {
+      "classes": [],
+      "content_hash": "3ad4b520fc09cf14fc053adf8396ec2ff4b5b208d23186c769fa16f0ddd5fe0b",
+      "item_id": "a-2",
+      "quarantining": []
+    }
+  ],
+  "key": null
+}
