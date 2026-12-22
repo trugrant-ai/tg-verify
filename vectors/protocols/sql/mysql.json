@@ -297,7 +297,86 @@
         "tables": [],
         "verb": "SET"
       },
+      "statement": "SET sql_mode = 'STRICT_TRANS_TABLES'"
+    },
+    {
+      "expected": {
+        "detail": "session_setting",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
       "statement": "SET sql_mode = 'ANSI_QUOTES'"
+    },
+    {
+      "expected": {
+        "detail": "session_setting",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "SET SESSION sql_mode = 'NO_BACKSLASH_ESCAPES'"
+    },
+    {
+      "expected": {
+        "detail": "session_setting",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "SET @@session.sql_mode = 'ANSI'"
+    },
+    {
+      "expected": {
+        "detail": "session_setting",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "SET GLOBAL sql_mode = 'STRICT_ALL_TABLES,NO_BACKSLASH_ESCAPES'"
+    },
+    {
+      "expected": {
+        "detail": "session_setting",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "SET sql_mode = CONCAT(@@sql_mode, ',ANSI_QUOTES')"
+    },
+    {
+      "expected": {
+        "detail": "session_setting",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "SET NAMES gbk"
+    },
+    {
+      "expected": {
+        "detail": "session_setting",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "SET character_set_client = sjis"
+    },
+    {
+      "expected": {
+        "detail": "session_setting",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "SET @@character_set_connection = 'big5'"
+    },
+    {
+      "expected": {
+        "detail": "session_setting",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "SET collation_connection = gbk_chinese_ci"
+    },
+    {
+      "expected": {
+        "kind": "pass",
+        "pass": "set"
+      },
+      "statement": "SET character_set_client = utf8mb4"
     },
     {
       "expected": {

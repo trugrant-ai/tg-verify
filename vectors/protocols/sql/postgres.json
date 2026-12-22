@@ -565,6 +565,66 @@
     },
     {
       "expected": {
+        "class": "write",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "DELETE"
+      },
+      "statement": "EXPLAIN (ANALYZE) DELETE FROM orders WHERE id = 3"
+    },
+    {
+      "expected": {
+        "class": "write",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "UPDATE"
+      },
+      "statement": "EXPLAIN (ANALYZE true, COSTS off) UPDATE orders SET total = 0"
+    },
+    {
+      "expected": {
+        "class": "schema",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "DROP"
+      },
+      "statement": "explain (verbose, analyze on, format json) DROP TABLE orders"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "EXPLAIN"
+      },
+      "statement": "EXPLAIN (ANALYZE false, BUFFERS) DELETE FROM orders"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "EXPLAIN"
+      },
+      "statement": "EXPLAIN (COSTS off) SELECT * FROM orders"
+    },
+    {
+      "expected": {
         "class": "schema",
         "kind": "action",
         "main_table": "public.t",
@@ -892,6 +952,13 @@
     },
     {
       "expected": {
+        "kind": "pass",
+        "pass": "set"
+      },
+      "statement": "SET NAMES 'UTF8'"
+    },
+    {
+      "expected": {
         "detail": "unparsed",
         "kind": "refused",
         "reason": "db_statement_unparsed"
@@ -1041,6 +1108,110 @@
         "reason": "db_statement_unparsed"
       },
       "statement": "/*! DELETE FROM orders */ SELECT 1"
+    },
+    {
+      "expected": {
+        "detail": "explain_option",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "EXPLAIN (RUN_IT) DELETE FROM orders"
+    },
+    {
+      "expected": {
+        "detail": "explain_option",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "EXPLAIN (ANALYZE maybe) DELETE FROM orders"
+    },
+    {
+      "expected": {
+        "detail": "session_setting",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "SET standard_conforming_strings = off"
+    },
+    {
+      "expected": {
+        "detail": "session_setting",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "SET standard_conforming_strings TO on"
+    },
+    {
+      "expected": {
+        "detail": "session_setting",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "SET LOCAL standard_conforming_strings = off"
+    },
+    {
+      "expected": {
+        "detail": "session_setting",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "RESET standard_conforming_strings"
+    },
+    {
+      "expected": {
+        "detail": "session_setting",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "SET client_encoding = 'SJIS'"
+    },
+    {
+      "expected": {
+        "detail": "session_setting",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "SET NAMES 'GBK'"
+    },
+    {
+      "expected": {
+        "detail": "session_setting",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "RESET client_encoding"
+    },
+    {
+      "expected": {
+        "detail": "session_setting",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "SELECT set_config('standard_conforming_strings', 'off', false)"
+    },
+    {
+      "expected": {
+        "detail": "session_setting",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "SELECT pg_catalog.set_config('client_encoding', 'BIG5', true)"
+    },
+    {
+      "expected": {
+        "detail": "session_setting",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "SELECT set_config(name, setting, false) FROM pg_settings"
+    },
+    {
+      "expected": {
+        "detail": "session_setting",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "UPDATE pg_settings SET setting = 'off' WHERE name = 'standard_conforming_strings'"
     },
     {
       "expected": {
