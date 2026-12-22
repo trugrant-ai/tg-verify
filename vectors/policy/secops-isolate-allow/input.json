@@ -1,0 +1,60 @@
+{
+  "action": {
+    "access": "write",
+    "agent_id": "a_responder",
+    "chain": [],
+    "channel": "http",
+    "data_classes": [],
+    "llm": null,
+    "on_behalf_of": null,
+    "params": {},
+    "server_or_service": "edr",
+    "session_id": "s_7f3a",
+    "target": "dev-7",
+    "tool_or_operation": "isolate_machine",
+    "trace": null,
+    "volume": {
+      "bytes": 412,
+      "records": 1
+    }
+  },
+  "agent_state": {
+    "account_halted": false,
+    "change": {
+      "case": {
+        "agent_id": "a_responder",
+        "case_id": "case_7",
+        "state": "open"
+      },
+      "case_declared": "case_7",
+      "impact": {
+        "change": 0,
+        "session": 0
+      },
+      "sources": [
+        {
+          "id": "snow",
+          "synced_at": "2026-12-14T14:59:30.000Z"
+        }
+      ],
+      "ticket": {
+        "ci": [
+          "edr/dev-7",
+          "edr/dev-crit"
+        ],
+        "end": "2026-12-14T18:00:00Z",
+        "source": "snow",
+        "start": "2026-12-14T14:00:00Z",
+        "state": "approved",
+        "ticket_id": "CHG7"
+      },
+      "ticket_declared": "CHG7"
+    },
+    "on_behalf_of_groups": [],
+    "owner_groups": [],
+    "owner_lapsed": false,
+    "suspended": false
+  },
+  "counters": {},
+  "now": "2026-12-14T15:00:04.217Z"
+}
