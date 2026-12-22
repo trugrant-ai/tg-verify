@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-15T15:00:10.000Z",
+  "code": "expired",
+  "exit": 1,
+  "status": false,
+  "stdout_prefix": "FAIL passport expired"
+}

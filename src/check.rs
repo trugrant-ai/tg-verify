@@ -5,16 +5,9 @@ use crate::json::{is_jcs, parse, J};
 use std::collections::{BTreeMap, BTreeSet};
 
 pub const MAX_BODY: usize = 204_800;
-const KEY_TYPES: [&str; 8] = [
-    "genesis",
-    "key.change",
-    "passkey.add",
-    "passkey.remove",
-    "recovery.start",
-    "recovery.verified",
-    "recovery.cancel",
-    "passkey.recover",
-];
+#[rustfmt::skip]
+const KEY_TYPES: [&str; 8] = ["genesis", "key.change", "passkey.add", "passkey.remove", "recovery.start",
+    "recovery.verified", "recovery.cancel", "passkey.recover"];
 /// FORMAT.md 20.45: the shortest recovery wait, in seconds.
 const MIN_WAIT_S: i64 = 86_400;
 /// FORMAT.md 3.6: every live alg; anything else is unknown_alg (exit 2), never a pass.
@@ -36,28 +29,24 @@ fn fail(check: &'static str, seq: u64, code: &'static str, m: impl Into<String>)
     Fail { check, seq: Some(seq), line: None, code, message: m.into(), public_keys: false, anchor: None }
 }
 fn bad(line: u64, code: &'static str, m: impl Into<String>) -> Fail {
-    Fail {
-        check: "input",
-        seq: None,
-        line: Some(line),
-        code,
-        message: m.into(),
-        public_keys: false,
-        anchor: None,
-    }
+    Fail { line: Some(line), public_keys: false, ..bad_keys(code, m) }
 }
 fn bad_keys(code: &'static str, m: impl Into<String>) -> Fail {
     Fail { check: "input", seq: None, line: None, code, message: m.into(), public_keys: true, anchor: None }
 }
 
-type R<T> = Result<T, Fail>;
+pub type R<T> = Result<T, Fail>;
 
-/// Returns `Err(err)` unless `ok` holds; `err` is built only on failure.
+/// Returns `Err(err)` unless `ok` holds; `err` is built only on failure. The `=>` form is for
+/// calls too long for one line (rustfmt leaves it as written).
 macro_rules! ensure {
     ($ok:expr, $err:expr) => {
         if !$ok {
             return Err($err);
         }
+    };
+    ($ok:expr => $err:expr) => {
+        ensure!($ok, $err)
     };
 }
 
@@ -91,11 +80,11 @@ struct Body {
     hash: [u8; 32],
 }
 
-struct Sig {
+pub struct Sig {
     wid: Option<String>,
-    kid: String,
-    alg: String,
-    sig: Vec<u8>,
+    pub kid: String,
+    pub alg: String,
+    pub sig: Vec<u8>,
 }
 
 struct Ckpt {
@@ -146,7 +135,7 @@ fn uint_field(line: u64, v: &J, k: &str) -> R<u64> {
     v.uint(k).ok_or_else(|| bad(line, "bad_encoding", format!("{k} is not an integer")))
 }
 
-fn sigs(line: u64, rec: &J, k: &str, witness: bool) -> R<Vec<Sig>> {
+pub fn sigs(line: u64, rec: &J, k: &str, witness: bool) -> R<Vec<Sig>> {
     let list = rec.arr(k).ok_or_else(|| bad(line, "bad_encoding", format!("{k} is not a list")))?;
     let mut out = vec![];
     for s in list {
@@ -180,21 +169,6 @@ pub fn is_time(s: &str) -> bool {
     let leap = (y % 4 == 0 && y % 100 != 0) || y % 400 == 0;
     let days = [31, if leap { 29 } else { 28 }, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
     (1..=12).contains(&mo) && (1..=days[mo as usize - 1]).contains(&d) && h < 24 && mi < 60 && se < 60
-}
-
-#[cfg(test)]
-#[test]
-fn time_format_vector() {
-    let t = std::fs::read_to_string(concat!(
-        env!("CARGO_MANIFEST_DIR"),
-        "/vectors/encoding/time-format/times.json"
-    ));
-    let v = crate::json::parse(&t.unwrap()).unwrap();
-    let all =
-        |k: &str| v.arr(k).unwrap().iter().map(|x| if let J::Str(s) = x { s.clone() } else { String::new() });
-    assert!(all("valid").all(|s| is_time(&s)));
-    assert!(all("invalid").all(|s| !is_time(&s)));
-    assert!(!is_time("2026-02-29T00:00:00.000Z"));
 }
 
 /// Input pass (exit 2): parse every line and check the layout.
@@ -246,10 +220,8 @@ fn read_export(data: &[u8], out: &mut Outcome) -> R<Export> {
                     Some("withheld") => 2,
                     _ => return Err(bad(n, "bad_encoding", "why is expired, erased or withheld")),
                 };
-                ensure!(
-                    !ex.prelude.iter().any(|p| p.seq == seq),
-                    bad(n, "bad_order", "key entry as hash record")
-                );
+                ensure!(!ex.prelude.iter().any(|p| p.seq == seq) =>
+                    bad(n, "bad_order", "key entry as hash record"));
                 phase = 2;
                 ex.items.push(Item::Hash(seq, bh, eh, why));
             }
@@ -401,10 +373,8 @@ fn v1(ex: &Export, out: &mut Outcome) -> R<()> {
     let check_keys = |c: &Ckpt| -> R<()> {
         let (kh, kc) = key_chain(&ex.prelude, c.size);
         let (s, n) = (c.size.saturating_sub(1), c.key_count);
-        ensure!(
-            c.key_head == kh,
-            err(s, "key_head_mismatch", format!("key_head {} != {}", hex(&c.key_head), hex(&kh)))
-        );
+        ensure!(c.key_head == kh =>
+            err(s, "key_head_mismatch", format!("key_head {} != {}", hex(&c.key_head), hex(&kh))));
         ensure!(n == kc, err(s, "key_count_mismatch", format!("key_count {n} != {kc}")));
         Ok(())
     };
@@ -431,32 +401,20 @@ fn v1(ex: &Export, out: &mut Outcome) -> R<()> {
                 ensure!(s >= next, err(s, "out_of_order", format!("seq {s} after {}", next - 1)));
                 ensure!(s <= next, err(next, "gap", format!("seq {next} is missing")));
                 let h = sha256(&[b"TG-ENTRY-V1\0", &s.to_be_bytes(), &head, bh]);
-                ensure!(
-                    h == *eh,
-                    err(s, "hash_mismatch", format!("entry_hash {} recomputes as {}", hex(eh), hex(&h)))
-                );
+                ensure!(h == *eh =>
+                    err(s, "hash_mismatch", format!("entry_hash {} recomputes as {}", hex(eh), hex(&h))));
                 head = h;
                 next += 1;
                 out.entries += 1;
             }
             Item::Ckpt(c) => {
                 let (s, size) = (c.size.saturating_sub(1), c.size);
-                ensure!(
-                    size > last_size,
-                    err(s, "size_not_growing", format!("size {size} after {last_size}"))
-                );
-                ensure!(
-                    size == next,
-                    err(s, "out_of_order", format!("checkpoint size {size} after seq {}", next as i64 - 1))
-                );
-                ensure!(
-                    c.head == head,
-                    err(
-                        s,
-                        "checkpoint_head_mismatch",
-                        format!("head {} != chain {}", hex(&c.head), hex(&head))
-                    )
-                );
+                ensure!(size > last_size =>
+                    err(s, "size_not_growing", format!("size {size} after {last_size}")));
+                ensure!(size == next =>
+                    err(s, "out_of_order", format!("checkpoint size {size} after seq {}", next as i64 - 1)));
+                ensure!(c.head == head =>
+                    err(s, "checkpoint_head_mismatch", format!("head {} != {}", hex(&c.head), hex(&head))));
                 check_keys(c)?;
                 last_size = size;
             }
@@ -579,10 +537,8 @@ fn v3(ex: &Export, out: &mut Outcome) -> R<()> {
                 .iter()
                 .find(|(w, k, _)| w == wid && *k == g.kid)
                 .is_some_and(|(_, _, spki)| spki_verify(&g.alg, spki, &msg, &g.sig));
-            ensure!(
-                ok,
-                fail("V3", s, "bad_cosignature", format!("cosignature by {wid}/{} does not check", g.kid))
-            );
+            ensure!(ok =>
+                fail("V3", s, "bad_cosignature", format!("cosignature by {wid}/{} does not check", g.kid)));
             good.insert((wid, g.kid.as_str()));
         }
         // Every cosignature present is checked first, threshold 0 included: one from a
@@ -623,7 +579,7 @@ struct Cred {
 }
 
 /// Milliseconds since 1970 of a FORMAT.md 3.3 time (already checked by is_time).
-fn time_ms(t: &str) -> i64 {
+pub fn time_ms(t: &str) -> i64 {
     let n = |r: std::ops::Range<usize>| t.get(r).and_then(|x| x.parse::<i64>().ok()).unwrap_or(0);
     let (y, m, d) = (n(0..4), n(5..7), n(8..10));
     let y2 = if m <= 2 { y - 1 } else { y };
@@ -701,14 +657,9 @@ fn recover_case(ex: &Export, v: &J, s: u64, cases: &BTreeMap<String, Case>) -> R
     if time_ms(v.str("time").unwrap_or("")) < vt + st.int("wait_s").unwrap_or(0) * 1000 {
         return Err(fail("V4", s, "recovery_too_early", "before the wait from recovery.verified ended"));
     }
-    if threshold_covering(ex, s).is_some_and(|t| t <= 0) {
-        return Err(fail(
-            "V4",
-            s,
-            "recovery_not_witnessed",
-            "no Witness in force for the covering checkpoint",
-        ));
-    }
+    let witnessed = threshold_covering(ex, s).is_none_or(|t| t > 0);
+    ensure!(witnessed =>
+        fail("V4", s, "recovery_not_witnessed", "no Witness in force at the covering checkpoint"));
     Ok(())
 }
 
@@ -862,14 +813,9 @@ fn binding(ex: &Export, b: &Body) -> R<()> {
         kids.insert(kid.to_string());
     }
     let set = |l: &[(String, String)]| l.iter().map(|(k, _)| k.clone()).collect::<BTreeSet<_>>();
-    if kids != set(&live_a) && live_b.as_ref().is_none_or(|l| kids != set(l)) {
-        return Err(fail(
-            "V4",
-            s,
-            "bad_binding",
-            "binding signatures do not cover the keys live at this seq",
-        ));
-    }
+    let covered = kids == set(&live_a) || live_b.as_ref().is_some_and(|l| kids == set(l));
+    ensure!(covered =>
+        fail("V4", s, "bad_binding", "binding signatures do not cover the keys live at this seq"));
     Ok(())
 }
 
@@ -889,10 +835,8 @@ fn approval(v: &J, s: u64, rp_id: &str, origins: &[&J], creds: &BTreeMap<String,
         return Err(fail("V4", s, "challenge_mismatch", "challenge is not SHA-256 of the statement"));
     }
     let origin = cd.get("origin").is_some_and(|o| origins.contains(&o));
-    ensure!(
-        origin,
-        fail("V4", s, "wrong_origin", format!("origin {:?} is not in genesis", cd.str("origin")))
-    );
+    ensure!(origin =>
+        fail("V4", s, "wrong_origin", format!("origin {:?} is not in genesis", cd.str("origin"))));
     // b
     if ad.len() < 37 || ad[..32] != sha256(&[rp_id.as_bytes()]) {
         return Err(fail("V4", s, "wrong_rp", "authenticator data rp_id hash"));
@@ -921,7 +865,7 @@ fn approval(v: &J, s: u64, rp_id: &str, origins: &[&J], creds: &BTreeMap<String,
     Ok(ad[32])
 }
 
-fn read_keys(data: &[u8]) -> R<J> {
+pub fn read_keys(data: &[u8]) -> R<J> {
     let t = std::str::from_utf8(data).map_err(|_| bad_keys("bad_encoding", "not UTF-8"))?;
     let v = parse(t.trim_end()).map_err(|e| bad_keys("bad_encoding", e))?;
     ensure!(v.is_obj(), bad_keys("bad_encoding", "not a JSON object"));

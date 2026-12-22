@@ -1,0 +1,13 @@
+{
+  "response": {
+    "sigs": [
+      {
+        "alg": "ECDSA-P256",
+        "kid": "arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000002",
+        "sig": "MEQCIC-_ZgLVfAsKYt94NOgTC2t8h8vyfYA-x4iEIF75Bw91AiBj6cu-3R6vsEY4NzY9tTPp7zFKhKOEPtwks6BYMqwDTA"
+      }
+    ],
+    "v": 1
+  },
+  "status": 200
+}

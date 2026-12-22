@@ -1,11 +1,13 @@
 //! tg-verify: checks a TruGrant export file offline (FORMAT.md 11).
 //!
 //! tg-verify <export.jsonl> <public-keys.json> [--report <path>] [--tlog <anchors.json>] [--tlog-require]
+//! tg-verify passport <passport.json> <public-keys.json> [--status <status.json>] [--at <time>]
 //! Exit 0 PASS, 1 FAIL, 2 bad input. One line on stdout; a JSON report beside the export.
 
 mod check;
 mod crypto;
 mod json;
+mod passport;
 mod tlog;
 
 use json::J;
@@ -16,6 +18,22 @@ const USAGE: &str =
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
+    let r =
+        if args.first().is_some_and(|a| a == "passport") { passport::run(&args[1..]) } else { export(&args) };
+    match r {
+        Ok((line, code)) => {
+            println!("{line}");
+            ExitCode::from(code)
+        }
+        Err(e) => {
+            eprintln!("{e}");
+            ExitCode::from(2)
+        }
+    }
+}
+
+/// The export check: the stdout line and exit code, or what goes to stderr (exit 2).
+fn export(args: &[String]) -> Result<(String, u8), String> {
     let (mut pos, mut report, mut anchors, mut require, mut ok) = (vec![], None, None, false, true);
     let mut it = args.iter();
     while let Some(a) = it.next() {
@@ -35,36 +53,20 @@ fn main() -> ExitCode {
     let ([export, keys], Some(report)) =
         (pos.as_slice(), report.or_else(|| pos.first().map(|e| format!("{e}.report.json"))))
     else {
-        eprintln!("{USAGE}");
-        return ExitCode::from(2);
+        return Err(USAGE.into());
     };
     if !ok || require && anchors.is_none() {
-        eprintln!("{USAGE}");
-        return ExitCode::from(2);
+        return Err(USAGE.into());
     }
     let read = |p: &str| std::fs::read(p).map_err(|e| format!("cannot read {p}: {e}"));
-    let tlog_bytes = match anchors.as_deref().map(read).transpose() {
-        Ok(b) => b,
-        Err(e) => {
-            eprintln!("{e}");
-            return ExitCode::from(2);
-        }
-    };
-    let (export_bytes, key_bytes) = match (read(export), read(keys)) {
-        (Ok(a), Ok(b)) => (a, b),
-        (Err(e), _) | (_, Err(e)) => {
-            eprintln!("{e}");
-            return ExitCode::from(2);
-        }
-    };
+    let tlog_bytes = anchors.as_deref().map(read).transpose()?;
     let (line, code, report_json) =
-        run(&export_bytes, &key_bytes, tlog_bytes.as_deref().map(|b| (b, require)));
-    println!("{line}");
+        run(&read(export)?, &read(keys)?, tlog_bytes.as_deref().map(|b| (b, require)));
     if let Err(e) = std::fs::write(&report, report_json + "\n") {
-        eprintln!("cannot write report {report}: {e}");
-        return ExitCode::from(2);
+        println!("{line}");
+        return Err(format!("cannot write report {report}: {e}"));
     }
-    ExitCode::from(code)
+    Ok((line, code))
 }
 
 /// Runs every check (V5 too with `tlog`: the anchors file and --tlog-require); returns the

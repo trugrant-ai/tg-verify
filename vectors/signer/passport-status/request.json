@@ -1,0 +1,5 @@
+{
+  "body": "{\"exp\":\"2026-12-15T15:00:20.000Z\",\"iat\":\"2026-12-14T15:00:20.000Z\",\"key_size\":11,\"kind\":\"passport_status\",\"revoked\":[{\"agent_id\":\"a_old_bot\",\"since\":\"2026-12-14T15:00:05.000Z\",\"state\":\"suspended\"}],\"tenant\":\"lab1\",\"v\":1}",
+  "tenant": "lab1",
+  "v": 1
+}
