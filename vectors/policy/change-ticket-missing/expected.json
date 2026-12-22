@@ -1,0 +1,28 @@
+{
+  "approver_set": null,
+  "autonomy_applied": "act_on_own",
+  "change": {
+    "impact": {
+      "count": 1,
+      "session": 0
+    },
+    "step": 2,
+    "window": {
+      "calendar": "cal-prod",
+      "frozen": false,
+      "in_window": true
+    }
+  },
+  "hold_ttl_s": null,
+  "limit_ids": [],
+  "mode": "enforce",
+  "outcome": "deny",
+  "reason": "ticket_missing",
+  "required": null,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-github-issues"
+  ],
+  "suspend_agent": false
+}

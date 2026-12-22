@@ -1,0 +1,37 @@
+{
+  "approver_set": "admins",
+  "autonomy_applied": "act_on_own",
+  "change": {
+    "impact": {
+      "change": 0,
+      "count": 1,
+      "session": 3
+    },
+    "step": 2,
+    "ticket": {
+      "covers": true,
+      "in_window": true,
+      "source": "snow",
+      "stale": false,
+      "state": "approved",
+      "ticket_id": "CHG100"
+    },
+    "window": {
+      "calendar": "cal-prod",
+      "frozen": false,
+      "in_window": true
+    }
+  },
+  "hold_ttl_s": 3600,
+  "limit_ids": [],
+  "mode": "enforce",
+  "outcome": "hold",
+  "reason": "impact_limit_exceeded",
+  "required": 1,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-github-issues"
+  ],
+  "suspend_agent": false
+}
