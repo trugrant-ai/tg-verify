@@ -1,0 +1,1 @@
+{"actor":"p_ana","after_hash":"b7269a078090f432f7ed2365ba961a06907503040eff6dee6003ea7619ee4e03","before_hash":"717fc0ce4f3fe71214c63f4b37debb0ffe731bcf0049e888a420ec753b6646e7","origin":"mandate:m1-7b2d","target":"dpop","tenant":"lab1","time":"2026-12-14T15:00:12.300Z","type":"admin.action","v":1,"what":"settings.dpop_act_on_own"}

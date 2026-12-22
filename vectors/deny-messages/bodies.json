@@ -25,6 +25,8 @@
     "data_flow_new_destination": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this call sends to a new destination after a sensitive read and needs an approval\",\"reason\":\"data_flow_new_destination\",\"tg_outcome\":\"deny\"}",
     "data_flow_over_volume": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this call sends more than allowed after a sensitive read and needs an approval\",\"reason\":\"data_flow_over_volume\",\"tg_outcome\":\"deny\"}",
     "delay": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this call waits out a delay before it runs; call again with the hold id after release_at\",\"reason\":\"delay\",\"tg_outcome\":\"deny\"}",
+    "dpop_invalid": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the proof of possession sent with this call is not valid\",\"reason\":\"dpop_invalid\",\"tg_outcome\":\"deny\"}",
+    "dpop_required": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this agent must send a proof of possession (DPoP) with a token bound to its key\",\"reason\":\"dpop_required\",\"tg_outcome\":\"deny\"}",
     "egress_denied": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the agent may not reach this server\",\"reason\":\"egress_denied\",\"tg_outcome\":\"deny\"}",
     "fail_closed_counters": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"TruGrant could not check this call, so nothing was sent\",\"reason\":\"fail_closed_counters\",\"tg_outcome\":\"deny\"}",
     "fail_closed_record": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"TruGrant could not check this call, so nothing was sent\",\"reason\":\"fail_closed_record\",\"tg_outcome\":\"deny\"}",
