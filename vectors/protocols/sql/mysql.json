@@ -1,0 +1,449 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": null,
+        "tables": [],
+        "verb": "SELECT"
+      },
+      "statement": "SELECT 1"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": "shop.orders",
+        "tables": [
+          "shop.orders"
+        ],
+        "verb": "SELECT"
+      },
+      "statement": "SELECT id FROM orders WHERE id = 7"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": "shop.orders",
+        "tables": [
+          "shop.orders"
+        ],
+        "verb": "SELECT"
+      },
+      "statement": "SELECT * FROM `orders`"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": "other_db.orders",
+        "tables": [
+          "other_db.orders"
+        ],
+        "verb": "SELECT"
+      },
+      "statement": "SELECT * FROM other_db.orders"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": "shop.orders",
+        "tables": [
+          "shop.orders",
+          "shop.customers"
+        ],
+        "verb": "SELECT"
+      },
+      "statement": "SELECT o.id FROM orders o JOIN customers c ON c.id = o.cid"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": "shop.t",
+        "tables": [
+          "shop.t"
+        ],
+        "verb": "SELECT"
+      },
+      "statement": "SELECT ifnull(a, 0), group_concat(b), date_format(c, '%Y') FROM t"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": "shop.orders",
+        "tables": [
+          "shop.orders"
+        ],
+        "verb": "SELECT"
+      },
+      "statement": "SELECT * FROM orders LIMIT 10"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": null,
+        "tables": [],
+        "verb": "SHOW"
+      },
+      "statement": "SHOW TABLES"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": null,
+        "tables": [],
+        "verb": "SHOW"
+      },
+      "statement": "SHOW DATABASES"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": "shop.orders",
+        "tables": [
+          "shop.orders"
+        ],
+        "verb": "EXPLAIN"
+      },
+      "statement": "EXPLAIN SELECT * FROM orders"
+    },
+    {
+      "expected": {
+        "class": "other",
+        "kind": "action",
+        "main_table": null,
+        "tables": [],
+        "verb": "SELECT"
+      },
+      "statement": "SELECT sleep(10)"
+    },
+    {
+      "expected": {
+        "class": "other",
+        "kind": "action",
+        "main_table": null,
+        "tables": [],
+        "verb": "SELECT"
+      },
+      "statement": "SELECT benchmark(1000000, md5('x'))"
+    },
+    {
+      "expected": {
+        "class": "write",
+        "kind": "action",
+        "main_table": "shop.orders",
+        "tables": [
+          "shop.orders"
+        ],
+        "verb": "INSERT"
+      },
+      "statement": "INSERT INTO orders (id) VALUES (1)"
+    },
+    {
+      "expected": {
+        "class": "write",
+        "kind": "action",
+        "main_table": "shop.orders",
+        "tables": [
+          "shop.orders"
+        ],
+        "verb": "INSERT"
+      },
+      "statement": "INSERT INTO orders (id) VALUES (1) ON DUPLICATE KEY UPDATE id = id"
+    },
+    {
+      "expected": {
+        "class": "write",
+        "kind": "action",
+        "main_table": "shop.orders",
+        "tables": [
+          "shop.orders"
+        ],
+        "verb": "INSERT"
+      },
+      "statement": "REPLACE INTO orders (id) VALUES (1)"
+    },
+    {
+      "expected": {
+        "class": "write",
+        "kind": "action",
+        "main_table": "shop.orders",
+        "tables": [
+          "shop.orders"
+        ],
+        "verb": "UPDATE"
+      },
+      "statement": "UPDATE orders SET total = 0 WHERE id = 1"
+    },
+    {
+      "expected": {
+        "class": "write",
+        "kind": "action",
+        "main_table": "shop.orders",
+        "tables": [
+          "shop.orders"
+        ],
+        "verb": "DELETE"
+      },
+      "statement": "DELETE FROM orders WHERE id = 1"
+    },
+    {
+      "expected": {
+        "class": "write",
+        "kind": "action",
+        "main_table": "shop.orders",
+        "tables": [
+          "shop.orders"
+        ],
+        "verb": "DELETE"
+      },
+      "statement": "DELETE FROM orders"
+    },
+    {
+      "expected": {
+        "class": "write",
+        "kind": "action",
+        "main_table": "shop.orders",
+        "tables": [
+          "shop.orders"
+        ],
+        "verb": "SELECT"
+      },
+      "statement": "SELECT * FROM orders FOR UPDATE"
+    },
+    {
+      "expected": {
+        "class": "schema",
+        "kind": "action",
+        "main_table": "shop.t",
+        "tables": [
+          "shop.t"
+        ],
+        "verb": "CREATE"
+      },
+      "statement": "CREATE TABLE t (id INT)"
+    },
+    {
+      "expected": {
+        "class": "schema",
+        "kind": "action",
+        "main_table": "shop.orders",
+        "tables": [
+          "shop.orders"
+        ],
+        "verb": "DROP"
+      },
+      "statement": "DROP TABLE orders"
+    },
+    {
+      "expected": {
+        "class": "schema",
+        "kind": "action",
+        "main_table": "shop.orders",
+        "tables": [
+          "shop.orders"
+        ],
+        "verb": "TRUNCATE"
+      },
+      "statement": "TRUNCATE TABLE orders"
+    },
+    {
+      "expected": {
+        "class": "schema",
+        "kind": "action",
+        "main_table": "shop.orders",
+        "tables": [
+          "shop.orders"
+        ],
+        "verb": "ALTER"
+      },
+      "statement": "ALTER TABLE orders ADD COLUMN note TEXT"
+    },
+    {
+      "expected": {
+        "class": "schema",
+        "kind": "action",
+        "main_table": null,
+        "tables": [],
+        "verb": "GRANT"
+      },
+      "statement": "GRANT ALL ON shop.* TO 'bob'@'%'"
+    },
+    {
+      "expected": {
+        "class": "other",
+        "kind": "action",
+        "main_table": "shop.orders",
+        "tables": [
+          "shop.orders"
+        ],
+        "verb": "SET"
+      },
+      "statement": "SET @x = (SELECT total FROM orders LIMIT 1)"
+    },
+    {
+      "expected": {
+        "class": "other",
+        "kind": "action",
+        "main_table": null,
+        "tables": [],
+        "verb": "SET"
+      },
+      "statement": "SET sql_mode = 'ANSI_QUOTES'"
+    },
+    {
+      "expected": {
+        "class": "other",
+        "kind": "action",
+        "main_table": null,
+        "tables": [],
+        "verb": "CALL"
+      },
+      "statement": "CALL cleanup()"
+    },
+    {
+      "expected": {
+        "kind": "pass",
+        "pass": "begin"
+      },
+      "statement": "BEGIN"
+    },
+    {
+      "expected": {
+        "kind": "pass",
+        "pass": "begin"
+      },
+      "statement": "START TRANSACTION"
+    },
+    {
+      "expected": {
+        "kind": "pass",
+        "pass": "commit"
+      },
+      "statement": "COMMIT"
+    },
+    {
+      "expected": {
+        "kind": "pass",
+        "pass": "rollback"
+      },
+      "statement": "ROLLBACK"
+    },
+    {
+      "expected": {
+        "kind": "pass",
+        "pass": "savepoint"
+      },
+      "statement": "SAVEPOINT a"
+    },
+    {
+      "expected": {
+        "kind": "pass",
+        "pass": "set"
+      },
+      "statement": "SET NAMES utf8mb4"
+    },
+    {
+      "expected": {
+        "kind": "pass",
+        "pass": "set"
+      },
+      "statement": "SET time_zone = '+00:00'"
+    },
+    {
+      "expected": {
+        "kind": "pass",
+        "pass": "set"
+      },
+      "statement": "SET SESSION wait_timeout = 600"
+    },
+    {
+      "expected": {
+        "detail": "multi",
+        "kind": "refused",
+        "reason": "db_multi_statement"
+      },
+      "statement": "SELECT 1; SELECT 2"
+    },
+    {
+      "expected": {
+        "detail": "unparsed",
+        "kind": "refused",
+        "reason": "db_statement_unparsed"
+      },
+      "statement": "SELEKT 1"
+    },
+    {
+      "expected": {
+        "detail": "unparsed",
+        "kind": "refused",
+        "reason": "db_statement_unparsed"
+      },
+      "statement": "SELECT /*! 1; DROP TABLE orders */ 1"
+    },
+    {
+      "expected": {
+        "detail": "unparsed",
+        "kind": "refused",
+        "reason": "db_statement_unparsed"
+      },
+      "statement": "/*!50000 DELETE FROM orders */"
+    },
+    {
+      "expected": {
+        "detail": "load_data",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "LOAD DATA INFILE '/etc/passwd' INTO TABLE orders"
+    },
+    {
+      "expected": {
+        "detail": "load_data",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "LOAD DATA LOCAL INFILE 'x.csv' INTO TABLE orders"
+    },
+    {
+      "expected": {
+        "detail": "into_outfile",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "SELECT * FROM orders INTO OUTFILE '/tmp/o.csv'"
+    },
+    {
+      "expected": {
+        "detail": "into_outfile",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "SELECT 'x' INTO DUMPFILE '/tmp/x'"
+    },
+    {
+      "expected": {
+        "detail": "denied_function",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "SELECT load_file('/etc/passwd')"
+    },
+    {
+      "expected": {
+        "kind": "empty"
+      },
+      "statement": ""
+    }
+  ],
+  "dialect": "mysql",
+  "schema": "shop"
+}
