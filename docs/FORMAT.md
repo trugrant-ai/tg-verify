@@ -431,7 +431,8 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
    "witness_keys":  [{"wid","kid","alg","spki","valid_from_seq","valid_from_time"}]}
   valid_from_seq = seq of the key entry that added the key (genesis keys: 0). When a key is
   in force is decided by 7.4 from the log; the file only has to agree with the log's key
-  entries (same kid, alg and spki). Retirement comes from the log only.
+  entries (same kid, alg and spki). For an export, retirement comes from the log only; the
+  file's "retired_seq" and "retired_time" (20.144 d) are for agent passports.
 10.4 Vectors (vectors/export/): full-from-0, mid-range (from > 0, with key prelude, previous
   and start checkpoints), range-with-key-change, range-lowered-from (Q2);
   bad: missing-header, header-not-first, key-prelude-missing-entry, key-prelude-extra,
@@ -444,6 +445,8 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
 11.1 Command (PINNED HERE): tg-verify <export.jsonl> <public-keys.json> [--report <path>]
   No network, no config, no other input. Default report path: <export.jsonl>.report.json.
   1.37: optional [--tlog <anchors.json>] [--tlog-require] and check V5 (20.145 j).
+  1.118: tg-verify passport <passport.json> <public-keys.json> [--status <status.json>]
+  [--at <time>] checks an agent passport (20.144).
 11.2 Checks, in order, stopping at the first failure: V1 chains (6, 7.1), V2 checkpoint
   signatures and prev links (7.3, 7.4, 10.3), V3 Witness threshold (7.4), V4 passkeys and
   approvals (4.6 for each passkey.add, 4.3 a-e for each approval). Matches plan 6.8 v1.5.
@@ -521,6 +524,47 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
   checked, in seq order: "V4 seq=S: UV=u BE=b BS=s". No new
   failure; vectors pin only the V3 note, so no vector changes.
 
+20.144 Agent passports, as a verifier needs them (contract 1.118; vectors 1.85; tg-verify
+  1.11.0; requirement ID-24).
+  a) Document (one JSON object, JCS, one line): {"format": "trugrant-passport", "v": 1,
+     "body": str (JCS text of the body), "sigs": [{"kid", "alg", "sig"}]}. Each signature is
+     over "TG-PASSPORT-V1\n" || body bytes, by a customer key (3.6 algs).
+  b) Passport body: {"v": 1, "kind": "passport", "tenant", "agent_id", "name", "owner"
+     (person_id), "purpose", "autonomy", "environment", "mode", "allowed": [{"rule", "hold"
+     (bool), "channel", "server", "tools": [str], "targets": [str]}] ("*" = any), "limits":
+     [{"id", "kind" (limit | cap), "scope", "measure", "max", "window_s" (int | null),
+     "period" (str | null), "on_trip"}], "bundle_version", "bundle_hash" (hex32 of SHA-256 of
+     the bundle bytes), "iat", "exp" (times, iat < exp; 24 hours), "key_size" (the size of the
+     last signed checkpoint, whose customer keys sign)}.
+  c) Status list body: {"v": 1, "kind": "passport_status", "tenant", "revoked": [{"agent_id",
+     "state" (suspended | retired), "since" (time)}], "iat", "exp", "key_size"}.
+  d) Public-keys file (10.3) gains, on each customer and Witness key a key.change has since
+     retired, "retired_seq" (that entry's seq) and "retired_time" (its time). A key is in force
+     at time T when valid_from_time <= T and there is no retired_time <= T (times compare as
+     text; 3.3 is fixed width). A kid added again after a retirement is listed again (1.25).
+     For an export, keys in force still come from the log (7.4); the export check ignores both.
+  e) Command: tg-verify passport <passport.json> <public-keys.json> [--status <status.json>]
+     [--at <time>] (default: the computer's clock). One line on stdout, no report file. Exit
+     0 PASS, 1 FAIL, 2 bad input; a usage error or an unreadable file goes to stderr, exit 2.
+  f) Input (exit 2, stdout "BAD_INPUT <where> <code>: ...", where public-keys, passport or
+     status), in order: the public-keys file as 11.6 (bad_encoding, unsupported_version,
+     unknown_alg); then the passport, then the status list: a JSON object (bad_encoding);
+     format and v (unsupported_version); body a string that is JCS and holds every field of
+     (b) or (c) with v 1 and its kind (bad_encoding); sigs a list whose items have an alg of
+     3.6 (unknown_alg), a kid and a b64u sig (bad_encoding).
+  g) Checks (exit 1, stdout "FAIL <where> <code>: ..."), stopping at the first failure; for
+     the passport, then the status list: tenant_mismatch (the body's tenant is not the
+     public-keys file's); key_not_in_force (a signature's kid is not a customer key in force
+     at the body's iat, d); bad_signature (it does not check, or its alg is not the key's);
+     missing_signature (no signature at all, or a key in force at iat did not sign); expired
+     (the time checked is at or after exp); not_yet_valid (it is more than 5 minutes before
+     iat). Then revoked (where status): the status list names the passport's agent_id.
+  h) PASS: "PASS passport tenant=<t> agent=<agent_id> bundle=<bundle_version> exp=<exp>",
+     and " status=<the status list's iat>" when one was checked.
+  i) What a passport is not: it describes what the agent may do when it was issued; the
+     tenant's Gate still decides every call. A passport is not reissued for a suspended or
+     retired agent; relying parties that need revocation sooner than the 24 hours check the
+     status list.
 20.145 Public transparency log, as a verifier needs it (contract 1.37; parts e, f, g, l,
   m and n are about TruGrant's services and are left out here).
   a) Hashes (all SHA-256; "||" is byte concatenation; hour and times are 3.3 text bytes):
@@ -830,6 +874,22 @@ approvals are named; the signer counts them.
   `rekor-test-log` (Ed25519, origin `rekor.test.example`). `vectors/tlog/log-entry/
   valid-sigstore-staging/answer.json` is one real answer of Sigstore's staging Rekor v2,
   frozen.
+
+## V-10. Agent passports (contract 1.118, 20.144; vectors/passport/verify/)
+
+- Each case is a directory with `passport.json`, `public-keys.json`, `status.json` when
+  `expected.json` has `"status": true`, and `expected.json` with `at` (the time to check at,
+  passed as `--at`), `exit`, `code`, and `stdout` for PASS or `stdout_prefix` (the line up to
+  the colon) otherwise.
+- Cases: valid, valid-with-status, valid-ml-dsa (a classic and a post-quantum key, both
+  sign), before-key-change and after-key-change (customer-1 retired at 16:06:40.001 by a
+  key.change adding customer-2), retired-key (customer-1 signs after its retirement:
+  key_not_in_force), unlisted-key, changed-field (bad_signature), missing-signature (two keys
+  in force, one signs), other-tenant, expired (checked exactly at exp), not-yet-valid,
+  revoked, status-bad-signature, status-expired, and the bad inputs not-canonical,
+  unknown-alg and unsupported-version.
+- vectors/signer/passport-*: /signer/v1/passport (contract 20.144 c) for signer
+  implementations, in the signer vectors' shape; not for verifiers.
 
 ## V-9. Names and test data the vectors pin
 

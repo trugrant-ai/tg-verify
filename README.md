@@ -27,6 +27,21 @@ public-keys file: the genesis pin, the Witness's batch keys and the log keys. Ke
 copy of that object from onboarding. `--tlog-require` fails when nothing is anchored.
 FORMAT.md 20.145 also describes the fork check (`tg tlog check`), which anyone can write.
 
+Agent passports (1.11.0): a passport is the signed summary of what one agent may do (its
+owner, purpose, autonomy, allowed servers, tools, targets and holds, limits, and the rules
+bundle it came from), valid for 24 hours. The status list names the agents that are suspended
+or retired.
+
+```
+tg-verify passport <passport.json> <public-keys.json> [--status <status.json>] [--at <time>]
+```
+
+It checks the signatures against the customer keys in force when the passport was issued
+(key changes included, from the public-keys file's `valid_from_time` and `retired_time`), that
+every one of those keys signed, that it has not expired and, with `--status`, that the
+status list is signed the same way, current, and does not list the agent. A passport
+describes what the agent may do; TruGrant still decides each call. FORMAT.md 20.144.
+
 - Format: [`docs/FORMAT.md`](docs/FORMAT.md).
 - Golden test vectors: [`vectors/`](vectors/README.md). They are a byte-exact copy of the
   TruGrant contract's vectors, and `vectors/MANIFEST.sha256` lists every file.

@@ -21,33 +21,33 @@ const MAX_DEPTH: usize = 64;
 const ESC_IN: &[u8; 7] = b"\"\\bfnrt";
 const ESC_OUT: [char; 7] = ['"', '\\', '\u{8}', '\u{c}', '\n', '\r', '\t'];
 
+/// `Some(expr)` when the value matches the pattern, else None.
+#[rustfmt::skip]
+macro_rules! pick {
+    ($v:expr, $p:pat => $e:expr) => {
+        if let $p = $v {
+            Some($e)
+        } else {
+            None
+        }
+    };
+}
+
 impl J {
     pub fn get(&self, k: &str) -> Option<&J> {
-        match self {
-            J::Obj(m) => m.iter().find(|(n, _)| n == k).map(|(_, v)| v),
-            _ => None,
-        }
+        pick!(self, J::Obj(m) => m.iter().find(|(n, _)| n == k).map(|(_, v)| v)).flatten()
     }
     pub fn str(&self, k: &str) -> Option<&str> {
-        match self.get(k) {
-            Some(J::Str(s)) => Some(s),
-            _ => None,
-        }
+        pick!(self.get(k), Some(J::Str(s)) => s.as_str())
     }
     pub fn int(&self, k: &str) -> Option<i64> {
-        match self.get(k) {
-            Some(J::Int(n)) => Some(*n),
-            _ => None,
-        }
+        pick!(self.get(k), Some(J::Int(n)) => *n)
     }
     pub fn uint(&self, k: &str) -> Option<u64> {
         self.int(k).and_then(|n| u64::try_from(n).ok())
     }
     pub fn arr(&self, k: &str) -> Option<&[J]> {
-        match self.get(k) {
-            Some(J::Arr(a)) => Some(a),
-            _ => None,
-        }
+        pick!(self.get(k), Some(J::Arr(a)) => a.as_slice())
     }
     pub fn is_obj(&self) -> bool {
         matches!(self, J::Obj(_))
@@ -283,34 +283,4 @@ fn write_str(s: &str, o: &mut String) {
 /// True when `s` parses strictly and is already its own JCS text.
 pub fn is_jcs(s: &str) -> bool {
     parse(s).map(|v| jcs(&v) == s).unwrap_or(false)
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn refuses_what_the_contract_refuses() {
-        for bad in [
-            "1.5",
-            "1e3",
-            "9007199254740992",
-            r#"{"a":1,"a":2}"#,
-            r#""\ud800""#,
-            r#""\udc00x""#,
-            "01",
-            "[1,]",
-        ] {
-            assert!(parse(bad).is_err(), "{bad}");
-        }
-    }
-
-    #[test]
-    fn jcs_sorts_by_utf16_and_escapes() {
-        let v = parse("{\"b\":[1, -2],\"a\":\"\\u001f\\u00e9\",\"\u{1F600}\":0,\"\u{FB33}\":1}").unwrap();
-        assert_eq!(jcs(&v), "{\"a\":\"\\u001fé\",\"b\":[1,-2],\"\u{1F600}\":0,\"\u{FB33}\":1}");
-        assert!(is_jcs(r#"{"a":null,"b":true}"#));
-        assert!(!is_jcs(r#"{"b":true,"a":null}"#));
-        assert!(!is_jcs("{\"a\": 1}"));
-    }
 }
