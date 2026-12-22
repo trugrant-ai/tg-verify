@@ -1,0 +1,8 @@
+[
+  {
+    "kind": "disable_allow",
+    "object_id": "r-deny-delete",
+    "rule_id": "r-deny-delete",
+    "tighten_id": "tt_05"
+  }
+]

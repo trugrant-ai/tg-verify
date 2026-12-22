@@ -1,0 +1,11 @@
+{
+  "data": {
+    "folded_into": 4,
+    "seq": 13,
+    "tenant": "lab1",
+    "tighten_id": "tt_01",
+    "v": 1
+  },
+  "ok": true,
+  "type": "TightenEnd"
+}
