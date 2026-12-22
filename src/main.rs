@@ -145,7 +145,8 @@ pub fn run(export: &[u8], keys: &[u8], tlog: Option<(&[u8], bool)>) -> (String, 
         ("failure".into(), failure),
         ("notes".into(), J::Arr(o.notes.iter().cloned().map(J::Str).collect())),
     ];
-    for (k, n) in [("expired", o.expired), ("erased", o.erased)].into_iter().filter(|x| x.1 > 0) {
+    let counts = [("expired", o.expired), ("erased", o.erased), ("withheld", o.withheld)];
+    for (k, n) in counts.into_iter().filter(|x| x.1 > 0) {
         report.push((k.into(), J::Int(n as i64)));
     }
     if tlog.is_some() {
