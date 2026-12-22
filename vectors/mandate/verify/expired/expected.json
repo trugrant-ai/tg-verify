@@ -1,0 +1,6 @@
+{
+  "at": "2026-12-14T23:00:10.000Z",
+  "code": "expired",
+  "exit": 1,
+  "stdout_prefix": "FAIL mandate expired"
+}

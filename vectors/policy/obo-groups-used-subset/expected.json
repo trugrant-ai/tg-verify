@@ -1,0 +1,21 @@
+{
+  "approver_set": null,
+  "autonomy_applied": "act_on_own",
+  "groups_used": [
+    "cfo-office"
+  ],
+  "hold_ttl_s": null,
+  "limit_ids": [],
+  "mode": "enforce",
+  "obo_cap": "rule_scope",
+  "outcome": "allow",
+  "reason": null,
+  "required": null,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-fin-any",
+    "r-fin-cfo"
+  ],
+  "suspend_agent": false
+}
