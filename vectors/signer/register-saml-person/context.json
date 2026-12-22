@@ -1,0 +1,39 @@
+{
+  "idp": {
+    "audience": "trugrant:lab1",
+    "client_id": "https://app.example-tg.com/auth/lab1/saml",
+    "groups_claim": "groups",
+    "issuer": "https://idp.example-saml.com/lab1",
+    "jwks_uri": "",
+    "saml": {
+      "acs_url": "https://app.example-tg.com/auth/lab1/saml/acs",
+      "certs": [
+        "MIHfMIHFoAMCAQICAQEwCgYIKoZIzj0EAwIwGTEXMBUGA1UEAwwOdGctdmVjdG9ycy1pZHAwHhcNMjYxMjAxMDAwMDAwWhcNMzYxMjAxMDAwMDAwWjAZMRcwFQYDVQQDDA50Zy12ZWN0b3JzLWlkcDBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABAjfzwHblUtIVauROPJqyrlJcBMKy0w4WMhBNhpjGUomFRLUq/hdfDpCNqfVBzOfJ6NCusvnLBqFZ2uvq3ceoBQwCgYIKoZIzj0EAwIDCQAAAAAAAAAAAA=="
+      ]
+    }
+  },
+  "jwks": null,
+  "now": "2026-12-14T16:23:20.000Z",
+  "people": [
+    {
+      "idp_sub": "sub-p_owner",
+      "person_id": "p_owner"
+    },
+    {
+      "idp_sub": "sub-p_dee",
+      "person_id": "p_dee"
+    },
+    {
+      "idp_sub": "sub-p_ana",
+      "person_id": "p_ana"
+    },
+    {
+      "idp_sub": "sub-p_ben",
+      "person_id": "p_ben"
+    },
+    {
+      "idp_sub": "sub-p_cara",
+      "person_id": "p_cara"
+    }
+  ]
+}

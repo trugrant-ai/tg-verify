@@ -1,0 +1,15 @@
+{
+  "approvals": [],
+  "idp_id_token": "",
+  "idp_saml_response": "<samlp:Response xmlns:samlp=\"urn:oasis:names:tc:SAML:2.0:protocol\" xmlns:saml=\"urn:oasis:names:tc:SAML:2.0:assertion\" Destination=\"https://app.example-tg.com/auth/lab1/saml/acs\" ID=\"R1\" InResponseTo=\"tgk_5b35583b824fb88a3cb71cc183413ddc039278d51ae53784a8048c8a3054a797\" IssueInstant=\"2026-12-14T16:21:20.000Z\" Version=\"2.0\"><saml:Issuer>https://idp.example-saml.com/lab1</saml:Issuer><samlp:Status><samlp:StatusCode Value=\"urn:oasis:names:tc:SAML:2.0:status:Success\"></samlp:StatusCode></samlp:Status><saml:Assertion xmlns:saml=\"urn:oasis:names:tc:SAML:2.0:assertion\" ID=\"A1\" IssueInstant=\"2026-12-14T16:21:20.000Z\" Version=\"2.0\"><saml:Issuer>https://idp.example-saml.com/lab1</saml:Issuer><ds:Signature xmlns:ds=\"http://www.w3.org/2000/09/xmldsig#\"><ds:SignedInfo><ds:CanonicalizationMethod Algorithm=\"http://www.w3.org/2001/10/xml-exc-c14n#\"></ds:CanonicalizationMethod><ds:SignatureMethod Algorithm=\"http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256\"></ds:SignatureMethod><ds:Reference URI=\"#A1\"><ds:Transforms><ds:Transform Algorithm=\"http://www.w3.org/2000/09/xmldsig#enveloped-signature\"></ds:Transform><ds:Transform Algorithm=\"http://www.w3.org/2001/10/xml-exc-c14n#\"></ds:Transform></ds:Transforms><ds:DigestMethod Algorithm=\"http://www.w3.org/2001/04/xmlenc#sha256\"></ds:DigestMethod><ds:DigestValue>iRCKq16DiDSDn43NNDn3n1h8Qoqa4heMuyNW8umylX8=</ds:DigestValue></ds:Reference></ds:SignedInfo><ds:SignatureValue>SaheVw8MVd4PwOH3guXGdU0bbaiHi5+y2/dY1VjT5fTi3HcDUoSAemz09uCEvtDpvvBdN+5UsrfIR9ucdphqrg==</ds:SignatureValue></ds:Signature><saml:Subject><saml:NameID Format=\"urn:oasis:names:tc:SAML:2.0:nameid-format:persistent\">sub-p_ana</saml:NameID><saml:SubjectConfirmation Method=\"urn:oasis:names:tc:SAML:2.0:cm:bearer\"><saml:SubjectConfirmationData InResponseTo=\"tgk_5b35583b824fb88a3cb71cc183413ddc039278d51ae53784a8048c8a3054a797\" NotOnOrAfter=\"2026-12-14T16:22:20.000Z\" Recipient=\"https://app.example-tg.com/auth/lab1/saml/acs\"></saml:SubjectConfirmationData></saml:SubjectConfirmation></saml:Subject><saml:Conditions NotBefore=\"2026-12-14T16:21:20.000Z\" NotOnOrAfter=\"2026-12-14T16:22:20.000Z\"><saml:AudienceRestriction><saml:Audience>https://app.example-tg.com/auth/lab1/saml</saml:Audience></saml:AudienceRestriction></saml:Conditions></saml:Assertion></samlp:Response>",
+  "person_id": "p_ana",
+  "registration": {
+    "attestation_object": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YViU1VD-x4vJyq4p25SvArrKBLKsnbs8gG_5Hxr9JkFc1ztFAAAAAAAAAAAAAAAAAAAAAAAAAAAAEGYecZvhv3OJWaHkyFyItlylAQIDJiABIVgg_Og657kSvA7dh9yqqlFz5iiJnQhKtPtndMXZhrP4PLkiWCC_AjfUIx_7OQlKootZ6JYQkhAj3y_qaXPPICnqSWLqxw",
+    "client_data_json": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiYjI1bExYUnBiV1VnWTJoaGJHeGxibWRsSUdaeWIyMGdUV0Z1WkdGMFpRIiwib3JpZ2luIjoiaHR0cHM6Ly9hcHAuZXhhbXBsZS10Zy5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9"
+  },
+  "roles": [
+    "approver"
+  ],
+  "tenant": "lab1",
+  "v": 1
+}
