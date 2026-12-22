@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-15T20:45:00.000Z",
+  "exit": 1,
+  "findings": [
+    {
+      "hour": "2026-12-15T18:00:00.000Z",
+      "kind": "export_truncated",
+      "last_hour": "2026-12-15T20:00:00.000Z",
+      "seq": 28
+    }
+  ],
+  "hours_checked": 30,
+  "through": "2026-12-15T20:00:00.000Z",
+  "until": null
+}

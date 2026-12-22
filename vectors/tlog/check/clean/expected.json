@@ -1,5 +1,8 @@
 {
+  "at": "2026-12-14T19:00:00.000Z",
   "exit": 0,
   "findings": [],
-  "hours_checked": 4
+  "hours_checked": 4,
+  "through": "2026-12-14T18:00:00.000Z",
+  "until": null
 }

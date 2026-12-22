@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-15T20:45:00.000Z",
+  "exit": 1,
+  "findings": [
+    {
+      "hour": "2026-12-15T02:00:00.000Z",
+      "kind": "missing_hours",
+      "last_hour": "2026-12-15T17:00:00.000Z",
+      "seq": null
+    }
+  ],
+  "hours_checked": 27,
+  "through": "2026-12-15T17:00:00.000Z",
+  "until": null
+}

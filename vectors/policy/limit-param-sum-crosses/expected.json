@@ -1,0 +1,18 @@
+{
+  "approver_set": "as-approvers",
+  "autonomy_applied": "act_on_own",
+  "hold_ttl_s": 600,
+  "limit_ids": [
+    "l-refund-sum"
+  ],
+  "mode": "enforce",
+  "outcome": "hold",
+  "reason": "limit_session",
+  "required": 1,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-billing"
+  ],
+  "suspend_agent": false
+}
