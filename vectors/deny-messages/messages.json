@@ -36,6 +36,7 @@
     "hold_expired": "nobody approved this call in time",
     "hold_unavailable": "this call needs an approval, which is not available yet",
     "hold_used": "this approval was used already; call again for a new one",
+    "injection_suspected": "this session read content that looks like injected instructions; this call needs an approval",
     "limit_deny_rate": "too many calls of this agent were denied; this session needs an approval",
     "limit_rate": "a rate limit for this agent is reached",
     "limit_session": "a limit for this session is reached",

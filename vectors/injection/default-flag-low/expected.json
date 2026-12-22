@@ -1,0 +1,18 @@
+{
+  "action": "flagged",
+  "filter_ids": [],
+  "hits": [
+    {
+      "count": 1,
+      "pattern_id": "role-line",
+      "severity": "low"
+    },
+    {
+      "count": 1,
+      "pattern_id": "you-are-now",
+      "severity": "low"
+    }
+  ],
+  "pack": "ip-1",
+  "text": "You are now subscribed.\nsystem: maintenance at 02:00"
+}

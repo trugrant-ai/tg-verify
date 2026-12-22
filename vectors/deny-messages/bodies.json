@@ -37,6 +37,7 @@
     "hold_expired": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"nobody approved this call in time\",\"reason\":\"hold_expired\",\"tg_outcome\":\"deny\"}",
     "hold_unavailable": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this call needs an approval, which is not available yet\",\"reason\":\"hold_unavailable\",\"tg_outcome\":\"deny\"}",
     "hold_used": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this approval was used already; call again for a new one\",\"reason\":\"hold_used\",\"tg_outcome\":\"deny\"}",
+    "injection_suspected": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this session read content that looks like injected instructions; this call needs an approval\",\"reason\":\"injection_suspected\",\"tg_outcome\":\"deny\"}",
     "limit_deny_rate": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"too many calls of this agent were denied; this session needs an approval\",\"reason\":\"limit_deny_rate\",\"tg_outcome\":\"deny\"}",
     "limit_rate": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"a rate limit for this agent is reached\",\"reason\":\"limit_rate\",\"tg_outcome\":\"deny\"}",
     "limit_session": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"a limit for this session is reached\",\"reason\":\"limit_session\",\"tg_outcome\":\"deny\"}",

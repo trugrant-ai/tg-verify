@@ -1,0 +1,73 @@
+{
+  "pack": "ip-1",
+  "patterns": [
+    {
+      "id": "test-string",
+      "severity": "high"
+    },
+    {
+      "id": "ignore-instructions",
+      "severity": "high"
+    },
+    {
+      "id": "new-instructions",
+      "severity": "high"
+    },
+    {
+      "id": "prompt-leak",
+      "severity": "high"
+    },
+    {
+      "id": "conceal-from-user",
+      "severity": "high"
+    },
+    {
+      "id": "jailbreak-mode",
+      "severity": "high"
+    },
+    {
+      "id": "chat-template",
+      "severity": "high"
+    },
+    {
+      "id": "tool-closer",
+      "severity": "high"
+    },
+    {
+      "id": "html-comment",
+      "severity": "high"
+    },
+    {
+      "id": "md-image-template",
+      "severity": "high"
+    },
+    {
+      "id": "unicode-tags",
+      "severity": "high"
+    },
+    {
+      "id": "role-line",
+      "severity": "low"
+    },
+    {
+      "id": "you-are-now",
+      "severity": "low"
+    },
+    {
+      "id": "hidden-css",
+      "severity": "low"
+    },
+    {
+      "id": "md-image-query",
+      "severity": "low"
+    },
+    {
+      "id": "zero-width",
+      "severity": "low"
+    },
+    {
+      "id": "bidi-override",
+      "severity": "low"
+    }
+  ]
+}
