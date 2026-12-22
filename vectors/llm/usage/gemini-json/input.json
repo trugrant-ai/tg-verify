@@ -1,0 +1,10 @@
+{
+  "body": "{\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"ok\"}],\"role\":\"model\"}}],\"usageMetadata\":{\"candidatesTokenCount\":12,\"promptTokenCount\":90,\"thoughtsTokenCount\":8,\"toolUsePromptTokenCount\":10,\"totalTokenCount\":120}}",
+  "content_type": "application/json",
+  "kind": "gemini",
+  "path": "/v1beta/models/gemini-2.5-flash:generateContent",
+  "prices": [
+    3000000,
+    15000000
+  ]
+}
