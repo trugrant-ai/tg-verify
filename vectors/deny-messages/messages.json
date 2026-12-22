@@ -62,6 +62,7 @@
     "route_no_private_model": "this model call carries classified data and no private model is set for it; it needs an approval",
     "rule_denied": "a rule denies this call",
     "sandbox_limit": "this sandbox has reached a limit of its plan",
+    "schema_mismatch": "the call or its answer does not fit the tool's approved schema",
     "session_ended": "this session was ended; open a new one",
     "session_taken": "this session id belongs to another agent; use your own session id",
     "spend_cap": "a spending cap for this agent is reached",
