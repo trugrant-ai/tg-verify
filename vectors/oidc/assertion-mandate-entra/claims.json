@@ -1,0 +1,10 @@
+{
+  "aud": "api://AzureADTokenExchange",
+  "exp": 1797897900,
+  "iat": 1797897600,
+  "iss": "https://id.trugrant.com/m/lab1",
+  "jti": "a1b2c3d4e5f60718",
+  "nbf": 1797897600,
+  "sub": "mandate:lab1",
+  "tenant_id": "lab1"
+}
