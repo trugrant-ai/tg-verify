@@ -565,7 +565,7 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
      tenant's Gate still decides every call. A passport is not reissued for a suspended or
      retired agent; relying parties that need revocation sooner than the 24 hours check the
      status list.
-20.145 Public transparency log, as a verifier needs it (contract 1.37; parts e, f, g, l,
+20.145 Public transparency log, as a verifier needs it (contract 1.37, o 1.146; parts e, f, g, l,
   m and n are about TruGrant's services and are left out here).
   a) Hashes (all SHA-256; "||" is byte concatenation; hour and times are 3.3 text bytes):
      salt     = SHA-256("TG-TLOG-SALT-V1" 0x00 || the genesis entry's body bytes)
@@ -667,9 +667,35 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
      last checkpoint time the exports cover: the tenant's tag must appear exactly once
      (duplicate_tag: a fork) and its commit_h must match a checkpoint of the tenant's own
      history (foreign_leaf: a fork) whose time is at or before the batch cut; an hour with
-     no batch is missing_hour (a gap); hours outside the exports are "not checked". Output
-     one line per finding with the batch seq, the log index and the hour; exit 0 clean, 1
-     a finding, 2 bad input.
+     no batch is missing_hour (a gap); hours before the exports' first are "not checked";
+     the hours after their last checkpoint up to the check's end: o. Output one line per
+     finding with the batch seq, the log index and the hour; exit 0 clean, 1 a finding, 2
+     bad input.
+  o) The export's tail (1.146; before it, an export with its last hours cut off was
+     CLEAN). tg tlog check gains [--at <time>] [--until <time>] (3.3
+     times). End: --until if given, else --at (DEFAULT the time of the check); --at or
+     --until before the exports' last checkpoint, or --until after --at: bad input (exit
+     2). Batches are read up to the end. Tail hours: each hour after the last
+     checkpoint's hour up to the end's hour. In a tail hour the rules of k hold, except:
+     1. a single leaf under the tag whose commit_h matches no checkpoint of the exports
+        (time at or before the cut) is not foreign_leaf; all such hours make one finding
+        export_truncated: seq and log index of the first such batch, hour the first,
+        last_hour the last, message naming the exports' last checkpoint time (and the
+        --until time when given);
+     2. an hour with no logged batch whose start is at least 3 h (DEFAULT, the Witness's
+        receipt-overdue time) before --at is missing; each run of consecutive missing
+        hours is one finding missing_hours (seq and log index null, hour the first,
+        last_hour the last); newer hours are a note, not checked;
+     3. with --until, a tail batch cut after --until is not checked (a note).
+     DEFAULT: the export header's to and created are not an end (Mandate writes them);
+     only --until states an earlier end. Finding lines gain " last_hour=<hour>" when set.
+     Result line (DEFAULT wording): "CLEAN|FINDINGS <n> hours checked, <b> batches read,
+     <f> findings, through <last hour checked, or ->", and with --until "; export ends at
+     <until> (--until): later hours not checked". hours_checked counts every covered or
+     tail hour checked, missing ones included. Vectors (vector rules 21): check cases gain
+     expected "at", "until" (null or a time) and "through"; findings may carry
+     "last_hour"; new cases tail-full, tail-cut-1h, tail-cut-3h, tail-cut-24h, tail-idle,
+     tail-fresh, tail-withheld, tail-until-end, tail-until-late.
 ```
 
 # Verification details (contract 1.7)
@@ -869,7 +895,7 @@ approvals are named; the signer counts them.
   e.g. `["--tlog-require"]`), `anchors_checked` for PASS and `anchor` for a failure.
 - The fork check of 20.145 k is not part of tg-verify (it needs the published batch files as
   a third input); its vectors are in `vectors/tlog/check/`, each with `batches/<seq>.json`
-  and the findings `tg tlog check` reports. Anyone can write the check from 20.145 k.
+  and the findings `tg tlog check` reports. Anyone can write the check from 20.145 k and o.
 - Test names: transparency key `witness-tlog-1` (wid `w1`, kid `w1-tlog-1`), test log key
   `rekor-test-log` (Ed25519, origin `rekor.test.example`). `vectors/tlog/log-entry/
   valid-sigstore-staging/answer.json` is one real answer of Sigstore's staging Rekor v2,
