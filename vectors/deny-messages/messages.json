@@ -26,6 +26,8 @@
     "data_flow_new_destination": "this call sends to a new destination after a sensitive read and needs an approval",
     "data_flow_over_volume": "this call sends more than allowed after a sensitive read and needs an approval",
     "delay": "this call waits out a delay before it runs; call again with the hold id after release_at",
+    "dpop_invalid": "the proof of possession sent with this call is not valid",
+    "dpop_required": "this agent must send a proof of possession (DPoP) with a token bound to its key",
     "egress_denied": "the agent may not reach this server",
     "gate_restart": "the Gate restarted while the call waited; call again with the hold id",
     "hold_cancelled": "someone cancelled this call while it waited",

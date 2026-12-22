@@ -1,0 +1,9 @@
+{
+  "access_token": "Q2xpZW50VG9rZW4tZm9yLWRwb3AtdmVjdG9ycy0wMDAx",
+  "bound_jkt": "vAogx5K0OJkBrOjZSWrvf5umxBPejA-n2BWbeP7dgjo",
+  "htm": "POST",
+  "htu": "https://lab1.gate.example/mcp/github",
+  "now": 1765724400,
+  "proof": "eyJhbGciOiJFUzI1NiIsImp3ayI6eyJjcnYiOiJQLTI1NiIsImt0eSI6IkVDIiwieCI6IkZrRWdnRDFFVF9LWE5jQkFiM2J3cU16bXpJaFVPRVNESlh5eVNpNDBwTG8iLCJ5IjoiTk9BMUNpWkZSX3lLcVZ1RXdLNzA5am5jYTQwV0tsQl84aElBczRWc1pHOCJ9LCJ0eXAiOiJkcG9wK2p3dCJ9.eyJhdGgiOiJIWjlrbmlyakV2RkhFTnRoQks4X3dfZjVxZ1IydlR0dGlfMXVwUVVtMl9zIiwiaHRtIjoiUE9TVCIsImh0dSI6Imh0dHBzOi8vbGFiMS5nYXRlLmV4YW1wbGUvbWNwL2dpdGh1YiIsImlhdCI6MTc2NTcyNDQwMCwianRpIjoiYy0xMiJ9.GaRwqw0Xm9o_oQ9ev2xP-cU-GpPinIY2xTAuKw0_gNX8jtu8Rkd75b8cldMDq3jtNFCH8gzp0joDeiBKR9F6aQ",
+  "seen_jtis": []
+}

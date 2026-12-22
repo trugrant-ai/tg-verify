@@ -43,6 +43,7 @@ section 15): every piece must give exactly the results in `expected.json`.
 | a2a-card | `input.json` (`card`, `jwks`, `approved_hash`), `expected.json` | a remote A2A agent card check (20.137 b, ID-22): `ok` with the card hash (SHA-256 of the JCS of the card without `signatures`), else `agent_card_unsigned`, `agent_card_unknown` (no signature verifies, as JWS with a detached JCS payload, under a key of the set) or `agent_card_changed` |
 | memory | `input.json` (`mark`, and `result`, `params` or `request_path`), `expected.json` | memory_ref of a marked memory call (20.76 b, c, DP-7): the item ids at the mark's item_id_path, each once, at most 100; `id_missing` when none |
 | gate-mandate (20.97) | `undo-approved-<case>/`: `event.json`, `people_keys.json`, `webauthn.json`, `context.json`, `expected.json` | the Gate's checks on UndoApproved (CO-8): admin passkey approvals of kind `undo` naming the undo, the write's result and the undo action's hash, within the hour |
+| dpop | `input.json` (`proof`, `htm`, `htu`, `access_token`, `now`, `bound_jkt`, `seen_jtis`), `expected.json` | DPoP proofs (20.173, ID-15 Full; RFC 9449): `{"ok": true, "jkt"}` (the RFC 7638 thumbprint) or `{"ok": false, "reason"}` (`dpop_invalid`, `credential_replayed`) |
 | samples | `samples.json` | the contract's samples, regenerated with the 15.2 keys |
 
 `expected.json` for record cases holds `exit`, `result`, `check`, `seq`, `line` and `code` (contract 11.7).
