@@ -1,0 +1,12 @@
+{
+  "outputs": {
+    "gate_service_account": "tg-gate-seal@acme-keys.iam.gserviceaccount.com",
+    "gate_wif_provider": "projects/123456789012/locations/global/workloadIdentityPools/trugrant/providers/trugrant-gate",
+    "key_id": "projects/acme-keys/locations/us/keyRings/trugrant/cryptoKeys/tg-sign-classic/cryptoKeyVersions/1",
+    "seal_key_id": "projects/acme-keys/locations/us/keyRings/trugrant/cryptoKeys/tg-seal",
+    "signer_service_account": "tg-signer@acme-keys.iam.gserviceaccount.com",
+    "wif_provider": "projects/123456789012/locations/global/workloadIdentityPools/trugrant/providers/trugrant-signer"
+  },
+  "setup_token": "q3VJc2V0dXAtdG9rZW4tZXhhbXBsZS0wMTIzNDU2Nzg5YWI",
+  "v": 1
+}

@@ -1,0 +1,29 @@
+{
+  "class": "email",
+  "data_key": "d5fdf8914841f662065da5061cf6063146422d7270526ae74de1878cd669473a",
+  "kid": "sk_39e3d7b6b5d075d37d053ad89b24b41b",
+  "name": "to",
+  "nonce": "a2tra2tra2tra2tr",
+  "seal_key": {
+    "encryption_context": {
+      "trugrant:tenant": "lab1"
+    },
+    "key_arn": "projects/acme-keys/locations/us/keyRings/trugrant/cryptoKeys/tg-seal",
+    "key_ref": {
+      "kid": "projects/acme-keys/locations/us/keyRings/trugrant/cryptoKeys/tg-seal",
+      "provider": "gcp"
+    },
+    "kid": "sk_39e3d7b6b5d075d37d053ad89b24b41b",
+    "origin": "gate:g1-4c9e",
+    "tenant": "lab1",
+    "time": "2026-12-22T10:00:00.000Z",
+    "type": "seal.key",
+    "v": 1,
+    "valid_from": "2026-12-22T10:00:00.000Z",
+    "valid_until": "2026-12-22T11:00:00.000Z",
+    "wrap": "gcp-kms",
+    "wrapped_key": "AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dzj6vH4_wYNFBsiKTA3PkVMU1phaG92fYSLkpmgp661vA"
+  },
+  "tenant": "lab1",
+  "value": "dana.example@example.com"
+}
