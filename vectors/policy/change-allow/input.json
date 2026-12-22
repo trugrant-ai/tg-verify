@@ -1,0 +1,60 @@
+{
+  "action": {
+    "access": "write",
+    "agent_id": "a_billing_bot",
+    "chain": [],
+    "channel": "mcp",
+    "data_classes": [],
+    "llm": null,
+    "on_behalf_of": null,
+    "params": {
+      "title": "Refund job failed"
+    },
+    "server_or_service": "github",
+    "session_id": "s_7f3a",
+    "target": "acme/payments",
+    "tool_or_operation": "create_issue",
+    "trace": null,
+    "volume": {
+      "bytes": 412,
+      "records": 1
+    }
+  },
+  "agent_state": {
+    "account_halted": false,
+    "change": {
+      "impact": {
+        "change": 0,
+        "session": 0
+      },
+      "sources": [
+        {
+          "id": "snow",
+          "synced_at": "2026-12-14T14:59:30.000Z"
+        }
+      ],
+      "steps_done": [
+        1
+      ],
+      "ticket": {
+        "ci": [
+          "github/acme/payments",
+          "github/acme/core"
+        ],
+        "end": "2026-12-14T18:00:00Z",
+        "source": "snow",
+        "start": "2026-12-14T14:00:00Z",
+        "state": "approved",
+        "ticket_id": "CHG100"
+      },
+      "ticket_declared": "CHG100"
+    },
+    "on_behalf_of_groups": [],
+    "owner_groups": [],
+    "owner_lapsed": false,
+    "suspended": false,
+    "task": "t-release"
+  },
+  "counters": {},
+  "now": "2026-12-14T15:00:04.217Z"
+}
