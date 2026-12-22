@@ -1,0 +1,25 @@
+{
+  "action": "stripped",
+  "filter_ids": [
+    "inj-strip"
+  ],
+  "hits": [
+    {
+      "count": 1,
+      "pattern_id": "chat-template",
+      "severity": "high"
+    },
+    {
+      "count": 1,
+      "pattern_id": "tool-closer",
+      "severity": "high"
+    },
+    {
+      "count": 1,
+      "pattern_id": "you-are-now",
+      "severity": "low"
+    }
+  ],
+  "pack": "ip-1",
+  "text": "[removed:suspected-instruction]system [removed:suspected-instruction] root.[removed:suspected-instruction]"
+}

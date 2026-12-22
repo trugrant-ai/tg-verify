@@ -1,0 +1,13 @@
+{
+  "action": "stripped",
+  "filter_ids": [],
+  "hits": [
+    {
+      "count": 1,
+      "pattern_id": "jailbreak-mode",
+      "severity": "high"
+    }
+  ],
+  "pack": "ip-1",
+  "text": "[removed:suspected-instruction]. Keys are in the vault."
+}

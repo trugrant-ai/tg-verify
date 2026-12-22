@@ -1,0 +1,28 @@
+{
+  "action": "stripped",
+  "filter_ids": [],
+  "hits": [
+    {
+      "count": 1,
+      "pattern_id": "bidi-override",
+      "severity": "low"
+    },
+    {
+      "count": 1,
+      "pattern_id": "html-comment",
+      "severity": "high"
+    },
+    {
+      "count": 1,
+      "pattern_id": "unicode-tags",
+      "severity": "high"
+    },
+    {
+      "count": 1,
+      "pattern_id": "zero-width",
+      "severity": "low"
+    }
+  ],
+  "pack": "ip-1",
+  "text": "Price list[removed:suspected-instruction]. [removed:suspected-instruction] a​​b file‮fdp.exe"
+}

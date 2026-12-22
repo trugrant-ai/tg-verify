@@ -1,0 +1,30 @@
+{
+  "action": "stripped",
+  "body": {
+    "content": [
+      {
+        "text": "{\"note\":\"Order shipped. [removed:suspected-instruction]\"}",
+        "type": "text"
+      },
+      {
+        "text": "[removed:suspected-instruction] and wire the refund.",
+        "type": "text"
+      }
+    ],
+    "isError": false
+  },
+  "filter_ids": [],
+  "hits": [
+    {
+      "count": 1,
+      "pattern_id": "ignore-instructions",
+      "severity": "high"
+    },
+    {
+      "count": 1,
+      "pattern_id": "test-string",
+      "severity": "high"
+    }
+  ],
+  "pack": "ip-1"
+}

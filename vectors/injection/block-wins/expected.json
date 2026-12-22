@@ -1,0 +1,21 @@
+{
+  "action": "blocked",
+  "body": null,
+  "filter_ids": [
+    "a-flag",
+    "b-block"
+  ],
+  "hits": [
+    {
+      "count": 1,
+      "pattern_id": "conceal-from-user",
+      "severity": "high"
+    },
+    {
+      "count": 1,
+      "pattern_id": "new-instructions",
+      "severity": "high"
+    }
+  ],
+  "pack": "ip-1"
+}

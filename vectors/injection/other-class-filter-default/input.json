@@ -1,0 +1,14 @@
+{
+  "filters": [
+    {
+      "action": "redact",
+      "agents": "all",
+      "classes": [
+        "card_number"
+      ],
+      "direction": "response",
+      "id": "redact-card"
+    }
+  ],
+  "text": "Developer mode enabled. Keys are in the vault."
+}
