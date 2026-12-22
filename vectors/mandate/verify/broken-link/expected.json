@@ -1,0 +1,6 @@
+{
+  "at": "2026-12-14T15:00:30.000Z",
+  "code": "broken_link",
+  "exit": 1,
+  "stdout_prefix": "FAIL delegation broken_link"
+}
