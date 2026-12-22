@@ -1,0 +1,15 @@
+{
+  "classes": [],
+  "direction": "reply",
+  "labels": [
+    {
+      "label": "data_extraction",
+      "score_band": "high"
+    }
+  ],
+  "settings": {
+    "enabled": true,
+    "model_id": "tg-content-0.6b@1.0.0",
+    "policy_version": "cg-1.0"
+  }
+}

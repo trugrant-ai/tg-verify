@@ -1,0 +1,1 @@
+{"detail":"timeout","gate":"g1","model_id":"tg-content-0.6b@1.0.0","origin":"gate:g1-4c9e","phase":"start","policy_version":"cg-1.0","status":"timeout","tenant":"lab1","time":"2026-12-14T15:01:10.250Z","type":"content_guard.outage","v":1}

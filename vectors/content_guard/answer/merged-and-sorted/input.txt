@@ -1,0 +1,1 @@
+{"labels":[{"label":"secret_leak","score_band":"low"},{"label":"jailbreak","score_band":"medium"},{"label":"secret_leak","score_band":"high"},{"label":"safe","score_band":"high"}]}

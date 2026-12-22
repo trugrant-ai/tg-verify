@@ -1,0 +1,7 @@
+{
+  "detail": null,
+  "outcome": "redact",
+  "redact": [
+    "secret"
+  ]
+}
