@@ -1,0 +1,23 @@
+{
+  "approver_set": null,
+  "autonomy_applied": "act_on_own",
+  "hold_ttl_s": null,
+  "identity": {
+    "account": "owner@acme.test",
+    "account_of": "owner",
+    "action": "add_to_group",
+    "grant": "group:00g-normal",
+    "tier": "standard"
+  },
+  "limit_ids": [],
+  "mode": "enforce",
+  "outcome": "deny",
+  "reason": "identity_self_grant",
+  "required": null,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-identity"
+  ],
+  "suspend_agent": false
+}
