@@ -1,0 +1,22 @@
+{
+  "ds": "ds-88b6c39a109d",
+  "items": [
+    {
+      "classes": [],
+      "content_hash": "8cda3d2af6720778c4f4424f6fbbe126e05f1917d49f7613139a6b1432e41f1d",
+      "item_id": "m-1",
+      "quarantining": []
+    },
+    {
+      "classes": [
+        "injection"
+      ],
+      "content_hash": "1ba4edc827723a2be71edcd7588f96a6fcaec7fd1179f3dae7477afd976a10a1",
+      "item_id": "m-2",
+      "quarantining": [
+        "injection"
+      ]
+    }
+  ],
+  "key": "m-2"
+}

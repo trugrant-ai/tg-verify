@@ -1,0 +1,15 @@
+{
+  "ds": "ds-88b6c39a109d",
+  "items": [
+    {
+      "classes": [
+        "email",
+        "pii"
+      ],
+      "content_hash": "5e32586f8f6df2180a37f9ab1ce9febcb976ca24846d41b2427fb0b923eaba24",
+      "item_id": "m-3",
+      "quarantining": []
+    }
+  ],
+  "key": null
+}

@@ -1,0 +1,14 @@
+{
+  "mark": {
+    "item_id_path": "$.ids[*]",
+    "kind": "read",
+    "store": "notes"
+  },
+  "quarantine_classes": [],
+  "result": {
+    "ids": [
+      "a-1",
+      "a-2"
+    ]
+  }
+}

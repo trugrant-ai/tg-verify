@@ -42,6 +42,8 @@
     "limit_session": "a limit for this session is reached",
     "limit_volume": "a volume limit for this agent is reached",
     "llm_tool_denied": "this model call asks for an endpoint, field or provider tool that is not allowed",
+    "memory_quarantined": "a stored memory item in this answer is in quarantine until a person reviews it",
+    "memory_scope": "this memory item belongs to another agent, person or session",
     "model_not_allowed": "this agent may not use the model this call asks for",
     "no_rule_allows": "no rule allows this call",
     "obo_not_scoped": "this call on behalf of a person needs a rule for that person's groups",

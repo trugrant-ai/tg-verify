@@ -1,0 +1,16 @@
+{
+  "ds": "ds-0f771ec9a28b",
+  "items": [
+    {
+      "classes": [
+        "secret"
+      ],
+      "content_hash": "932267db9ec26a59d2d0a53493494bda56df3fe2850c8d858e44e7b73a041d17",
+      "item_id": "v-7",
+      "quarantining": [
+        "secret"
+      ]
+    }
+  ],
+  "key": "v-7"
+}

@@ -1,0 +1,15 @@
+{
+  "mark": {
+    "item_id_path": "$.id",
+    "kind": "read",
+    "store": "notes"
+  },
+  "quarantine_classes": [
+    "injection",
+    "secret"
+  ],
+  "result": {
+    "id": "m-3",
+    "text": "mail ana@example.com"
+  }
+}

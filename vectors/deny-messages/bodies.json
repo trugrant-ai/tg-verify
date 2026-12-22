@@ -43,6 +43,8 @@
     "limit_session": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"a limit for this session is reached\",\"reason\":\"limit_session\",\"tg_outcome\":\"deny\"}",
     "limit_volume": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"a volume limit for this agent is reached\",\"reason\":\"limit_volume\",\"tg_outcome\":\"deny\"}",
     "llm_tool_denied": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this model call asks for an endpoint, field or provider tool that is not allowed\",\"reason\":\"llm_tool_denied\",\"tg_outcome\":\"deny\"}",
+    "memory_quarantined": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"a stored memory item in this answer is in quarantine until a person reviews it\",\"reason\":\"memory_quarantined\",\"tg_outcome\":\"deny\"}",
+    "memory_scope": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this memory item belongs to another agent, person or session\",\"reason\":\"memory_scope\",\"tg_outcome\":\"deny\"}",
     "model_not_allowed": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this agent may not use the model this call asks for\",\"reason\":\"model_not_allowed\",\"tg_outcome\":\"deny\"}",
     "no_rule_allows": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"no rule allows this call\",\"reason\":\"no_rule_allows\",\"tg_outcome\":\"deny\"}",
     "obo_not_scoped": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this call on behalf of a person needs a rule for that person's groups\",\"reason\":\"obo_not_scoped\",\"tg_outcome\":\"deny\"}",
