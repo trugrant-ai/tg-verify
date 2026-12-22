@@ -63,6 +63,7 @@
     "route_no_private_model": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this model call carries classified data and no private model is set for it; it needs an approval\",\"reason\":\"route_no_private_model\",\"tg_outcome\":\"deny\"}",
     "rule_denied": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"a rule denies this call\",\"reason\":\"rule_denied\",\"tg_outcome\":\"deny\"}",
     "sandbox_limit": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this sandbox has reached a limit of its plan\",\"reason\":\"sandbox_limit\",\"tg_outcome\":\"deny\"}",
+    "schema_mismatch": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the call or its answer does not fit the tool's approved schema\",\"reason\":\"schema_mismatch\",\"tg_outcome\":\"deny\"}",
     "session_ended": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this session was ended; open a new one\",\"reason\":\"session_ended\",\"tg_outcome\":\"deny\"}",
     "session_taken": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this session id belongs to another agent; use your own session id\",\"reason\":\"session_taken\",\"tg_outcome\":\"deny\"}",
     "spend_cap": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"a spending cap for this agent is reached\",\"reason\":\"spend_cap\",\"tg_outcome\":\"deny\"}",
