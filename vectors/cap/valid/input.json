@@ -1,0 +1,29 @@
+{
+  "expect": {
+    "aud": "github",
+    "iss": "https://lab1.gate.example/cap",
+    "now": 1797940800,
+    "op": "create_issue",
+    "params": {
+      "repo": "acme/web",
+      "title": "Fix the login page"
+    }
+  },
+  "jwks": {
+    "keys": [
+      {
+        "alg": "ES256",
+        "crv": "P-256",
+        "kid": "cap-1",
+        "kty": "EC",
+        "use": "sig",
+        "x": "Tun-NiFOPJdBAaaDTs8b6smpgrCEvGQ6TLcJO3EPUIg",
+        "y": "dVdS32lfj1AgZw6TJT7u-otv1NdzC8BZGIUukjT0e_Y"
+      }
+    ]
+  },
+  "seen_jtis": [
+    "cap-j0"
+  ],
+  "token": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImNhcC0xIiwidHlwIjoidGctY2FwK2p3dCJ9.eyJhY3QiOnsic3ViIjoicF9hbmEifSwiYXRoIjoiNWYwYzFlM2E5ZDRiN2MyZThmNmExZDBiM2M1ZTdmOWEyYjRkNmM4ZTBmMWEzYjVjN2Q5ZTFmM2E1YjdjOWQwZSIsImF1ZCI6ImdpdGh1YiIsImRyZWYiOiJnYXRlOmcxLTRjOWUvODEyIiwiZXhwIjoxNzk3OTQwODUwLCJpYXQiOjE3OTc5NDA3OTAsImlzcyI6Imh0dHBzOi8vbGFiMS5nYXRlLmV4YW1wbGUvY2FwIiwianRpIjoiY2FwLWoxIiwib3AiOiJjcmVhdGVfaXNzdWUiLCJwaCI6IjRmNDlkM2Q3YmUyMmUzYzlmZTJlOTYyYzhmODUzNjU2OGM5MjAwZTc2NGUyMWQxODA1ODM3NzA5ZTM3N2FlYjEiLCJzdWIiOiJhX3N1cHBvcnQiLCJ0aWQiOiJsYWIxIn0.gAZaQ1If5f7_a6mDNrk2a-SSYnovb4GW48A0yujJSxD91GX9EsKaKTLnoxXfFe5I5-dG-ThlOQsvz6OfJvzcVg"
+}
