@@ -15,6 +15,11 @@ Signatures: ECDSA-P256 and ML-DSA-65 (FIPS 204, post-quantum; the RustCrypto `ml
 pure Rust). A record whose checkpoints carry both is checked for both. A tg-verify older than
 1.9.0 reports `unknown_alg` (exit 2) on an ML-DSA-65 signature, never a pass.
 
+Hash-only entries: a record line may stand for an entry whose body is gone, marked
+"expired" (retention), "erased" (a privacy erasure) or "withheld" (another person's entry in
+a privacy access export, 1.10.0); V1 checks each against the chain. An older tg-verify
+refuses "withheld" with exit 2, never a pass.
+
 Optional V5, with `--tlog`: the anchors file (`tg export --tlog` writes it next to the export)
 proves offline that each anchored checkpoint is in a batch signed by the Witness and recorded
 in a public transparency log (Sigstore's Rekor v2). It needs the `tlog` object in the

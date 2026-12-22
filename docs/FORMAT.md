@@ -401,7 +401,9 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
     {"rec":"hash","seq": int,"body_hash": hex32,"entry_hash": hex32,"why": "expired"|"erased"}
         (contract 20.68 g, vectors 1.38): an entry whose body is gone (retention or
         erasure), in place of its entry line; never a key entry. Before 1.38 tg-verify
-        refused it (hash_rec_not_supported, exit 2).
+        refused it (hash_rec_not_supported, exit 2). Vectors 1.80 (contract 20.143 e):
+        "why" may also be "withheld", an entry an OB-16 privacy access export leaves out
+        (another person's); before tg-verify 1.10.0 it is bad_encoding (exit 2).
   Order (plan 6.6, with the two fixes in 17 Q2 and Q3):
     1 header
     2 key prelude: every key entry from genesis up to "to", in seq order
@@ -651,7 +653,7 @@ The same text as trugrant/docs/vector-rules.md, sections 1 to 7 and 9.
 | Not newline-terminated, a line that is not a JSON object | `not_jsonl` |
 | First line is not the header (also when the header is elsewhere) | `missing_header` |
 | Header `format`/`v`, body `v` ≠ 1, public-keys `format`/`v` | `unsupported_version` |
-| `rec: "hash"` without a valid `seq`, `body_hash` or `entry_hash` (hex32), or `why` other than "expired" or "erased" (1.38) | `bad_encoding` |
+| `rec: "hash"` without a valid `seq`, `body_hash` or `entry_hash` (hex32), or `why` other than "expired", "erased" or (1.80) "withheld" (1.38) | `bad_encoding` |
 | Unknown `rec` | `unknown_rec` |
 | A signature or cosignature `alg` other than `ECDSA-P256` or `ML-DSA-65` (20.113) | `unknown_alg` |
 | A body over 204,800 bytes (contract 5.6, 20.1) | `entry_too_large` |
@@ -696,6 +698,9 @@ Layout (`bad_order`):
   hash-only). A passing report has one note, `Hash-only entries: <N> expired, <M> erased
   (seqs <ranges>)` (ranges `a-b` or `a`, merged over both kinds, comma-separated; before any
   V2 to V4 note), and the report file gains `"expired"` and `"erased"` (left out when 0).
+  With withheld lines (1.80) the note reads `Hash-only entries: <N> expired, <M> erased,
+  <K> withheld (seqs <ranges>)` (ranges merged over all three) and the report file gains
+  `"withheld"`; without them the wording is unchanged.
 
 ## V-4. V2
 

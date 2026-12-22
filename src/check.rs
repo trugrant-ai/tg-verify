@@ -78,9 +78,10 @@ pub struct Outcome {
     pub checkpoints: u64,
     pub approvals: u64,
     pub notes: Vec<String>,
-    /// Hash-only entries (contract 20.68 h): expired, erased.
+    /// Hash-only entries (contract 20.68 h, 20.143 e): expired, erased, withheld.
     pub expired: u64,
     pub erased: u64,
+    pub withheld: u64,
 }
 
 struct Body {
@@ -112,8 +113,9 @@ struct Ckpt {
 
 enum Item {
     Entry(Body, [u8; 32]),
-    /// A hash-only entry (20.68 g): seq, body_hash, entry_hash, erased.
-    Hash(u64, [u8; 32], [u8; 32], bool),
+    /// A hash-only entry (20.68 g): seq, body_hash, entry_hash, why (0 expired, 1 erased,
+    /// 2 withheld from an access export, 20.143 e).
+    Hash(u64, [u8; 32], [u8; 32], u8),
     Ckpt(Ckpt),
 }
 
@@ -238,17 +240,18 @@ fn read_export(data: &[u8], out: &mut Outcome) -> R<Export> {
                 ensure!(phase > 0, bad(n, "bad_order", "hash record before the entries"));
                 let seq = uint_field(n, r, "seq")?;
                 let (bh, eh) = (hex32_field(n, r, "body_hash")?, hex32_field(n, r, "entry_hash")?);
-                let erased = match r.str("why") {
-                    Some("expired") => false,
-                    Some("erased") => true,
-                    _ => return Err(bad(n, "bad_encoding", "why is expired or erased")),
+                let why = match r.str("why") {
+                    Some("expired") => 0,
+                    Some("erased") => 1,
+                    Some("withheld") => 2,
+                    _ => return Err(bad(n, "bad_encoding", "why is expired, erased or withheld")),
                 };
                 ensure!(
                     !ex.prelude.iter().any(|p| p.seq == seq),
                     bad(n, "bad_order", "key entry as hash record")
                 );
                 phase = 2;
-                ex.items.push(Item::Hash(seq, bh, eh, erased));
+                ex.items.push(Item::Hash(seq, bh, eh, why));
             }
             "key" | "entry" => {
                 let seq = uint_field(n, r, "seq")?;
@@ -417,8 +420,8 @@ fn v1(ex: &Export, out: &mut Outcome) -> R<()> {
             Item::Entry(..) | Item::Hash(..) => {
                 let (s, bh, eh) = match it {
                     Item::Entry(b, eh) => (b.seq, &b.hash, eh),
-                    Item::Hash(s, bh, eh, erased) => {
-                        *if *erased { &mut out.erased } else { &mut out.expired } += 1;
+                    Item::Hash(s, bh, eh, why) => {
+                        *[&mut out.expired, &mut out.erased, &mut out.withheld][*why as usize] += 1;
                         hashed.push(*s);
                         (*s, bh, eh)
                     }
@@ -471,8 +474,9 @@ fn v1(ex: &Export, out: &mut Outcome) -> R<()> {
         }
         let l: Vec<String> =
             rs.iter().map(|(a, b)| if a == b { format!("{a}") } else { format!("{a}-{b}") }).collect();
-        let (e, r) = (out.expired, out.erased);
-        out.notes.push(format!("Hash-only entries: {e} expired, {r} erased (seqs {})", l.join(", ")));
+        let (e, r, w) = (out.expired, out.erased, out.withheld);
+        let w = if w > 0 { format!(", {w} withheld") } else { String::new() };
+        out.notes.push(format!("Hash-only entries: {e} expired, {r} erased{w} (seqs {})", l.join(", ")));
     }
     Ok(())
 }

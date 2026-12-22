@@ -1,0 +1,16 @@
+{
+  "approvals_checked": 2,
+  "check": null,
+  "checkpoints_checked": 3,
+  "code": null,
+  "entries_checked": 30,
+  "erased": 2,
+  "exit": 0,
+  "line": null,
+  "notes": [
+    "Hash-only entries: 0 expired, 2 erased (seqs 10-11)"
+  ],
+  "result": "PASS",
+  "seq": null,
+  "stdout": "PASS tenant=lab1 entries=0..29 checkpoints=3 approvals=2"
+}
