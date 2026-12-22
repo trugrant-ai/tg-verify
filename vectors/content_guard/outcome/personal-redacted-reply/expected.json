@@ -1,0 +1,8 @@
+{
+  "detail": null,
+  "outcome": "redact",
+  "redact": [
+    "card_number",
+    "email"
+  ]
+}

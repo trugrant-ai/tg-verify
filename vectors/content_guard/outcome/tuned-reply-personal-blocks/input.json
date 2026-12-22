@@ -1,0 +1,26 @@
+{
+  "classes": [
+    "email"
+  ],
+  "direction": "reply",
+  "labels": [
+    {
+      "label": "personal_data",
+      "score_band": "high"
+    }
+  ],
+  "settings": {
+    "enabled": true,
+    "model_id": "tg-content-0.6b@1.0.0",
+    "outcomes": {
+      "prompts": {
+        "harmful": "hold",
+        "jailbreak": "allow"
+      },
+      "replies": {
+        "personal_data": "block"
+      }
+    },
+    "policy_version": "cg-1.0"
+  }
+}

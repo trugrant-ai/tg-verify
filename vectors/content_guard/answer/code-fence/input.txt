@@ -1,0 +1,3 @@
+```json
+{"labels":[{"label":"harmful","score_band":"high"}]}
+```

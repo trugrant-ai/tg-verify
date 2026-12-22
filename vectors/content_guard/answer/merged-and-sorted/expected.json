@@ -1,0 +1,13 @@
+{
+  "labels": [
+    {
+      "label": "jailbreak",
+      "score_band": "medium"
+    },
+    {
+      "label": "secret_leak",
+      "score_band": "high"
+    }
+  ],
+  "valid": true
+}
