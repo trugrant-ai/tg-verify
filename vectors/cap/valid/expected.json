@@ -1,0 +1,19 @@
+{
+  "claims": {
+    "act": {
+      "sub": "p_ana"
+    },
+    "ath": "5f0c1e3a9d4b7c2e8f6a1d0b3c5e7f9a2b4d6c8e0f1a3b5c7d9e1f3a5b7c9d0e",
+    "aud": "github",
+    "dref": "gate:g1-4c9e/812",
+    "exp": 1797940850,
+    "iat": 1797940790,
+    "iss": "https://lab1.gate.example/cap",
+    "jti": "cap-j1",
+    "op": "create_issue",
+    "ph": "4f49d3d7be22e3c9fe2e962c8f8536568c9200e764e21d1805837709e377aeb1",
+    "sub": "a_support",
+    "tid": "lab1"
+  },
+  "ok": true
+}

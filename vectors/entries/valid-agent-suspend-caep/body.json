@@ -1,0 +1,1 @@
+{"agent_id":"a_support","by":"caep","origin":"mandate:m1-7b2d","reason":"session-revoked","ssf":{"event":"https://schemas.openid.net/secevent/caep/event-type/session-revoked","issuer":"https://login.example.com/ssf","jti":"set-7f3a"},"tenant":"lab1","time":"2026-12-14T15:00:15.000Z","type":"agent.suspend","v":1}

@@ -1,0 +1,1 @@
+{"agent_id":"a_support_child","by":"cascade","cause":"mandate:m1-7b2d/90","origin":"mandate:m1-7b2d","parent_agent_id":"a_support","reason":"cascade: parent a_support suspended","tenant":"lab1","time":"2026-12-14T15:00:15.100Z","type":"agent.suspend","v":1}
