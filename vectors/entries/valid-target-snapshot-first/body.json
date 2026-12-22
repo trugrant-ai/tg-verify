@@ -1,0 +1,1 @@
+{"added":[],"first":true,"kind":"postgres","origin":"mandate:m1-7b2d","principals":["agent_ro"],"removed":[],"rights":1,"rights_hash":"806655841ac5ec0599233e7fc43b21f7b4ff428d21df33aadb8bedb21669e330","source":"orders-db","tenant":"lab1","time":"2026-12-14T15:00:12.000Z","truncated":false,"type":"target.snapshot","upstream":"orders","v":1}

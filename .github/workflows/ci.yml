@@ -42,4 +42,4 @@ jobs:
           diff <(find . -type f -not -name MANIFEST.sha256 | sed 's|^\./||' | LC_ALL=C sort) \
                <(awk '{print $2}' MANIFEST.sha256 | LC_ALL=C sort)
       - name: Contract version is set
-        run: test "$(cat vectors/VERSION)" = "1.106"
+        run: test "$(cat vectors/VERSION)" = "1.107"

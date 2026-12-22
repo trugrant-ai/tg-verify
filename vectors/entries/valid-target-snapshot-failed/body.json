@@ -1,0 +1,1 @@
+{"error":"access revoked: AccessDenied: not authorized to perform iam:ListRolePolicies","kind":"aws_iam","origin":"mandate:m1-7b2d","source":"billing-role","tenant":"lab1","time":"2026-12-14T15:00:13.100Z","type":"target.snapshot","upstream":"billing-api","v":1}
