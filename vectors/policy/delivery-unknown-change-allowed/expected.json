@@ -1,0 +1,21 @@
+{
+  "approver_set": null,
+  "autonomy_applied": "act_on_own",
+  "delivery": {
+    "action": "merge_change",
+    "author": "unknown",
+    "change": "github/acme/app#7"
+  },
+  "hold_ttl_s": null,
+  "limit_ids": [],
+  "mode": "enforce",
+  "outcome": "allow",
+  "reason": null,
+  "required": null,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-delivery"
+  ],
+  "suspend_agent": false
+}

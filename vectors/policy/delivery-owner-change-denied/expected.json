@@ -1,0 +1,26 @@
+{
+  "approver_set": null,
+  "autonomy_applied": "act_on_own",
+  "delivery": {
+    "action": "approve_change",
+    "author": "owner",
+    "author_ref": {
+      "agent_id": "a_watcher",
+      "at": "2026-12-14T14:30:00.000Z",
+      "owner_person_id": "p_owner"
+    },
+    "change": "github/acme/app#7"
+  },
+  "hold_ttl_s": null,
+  "limit_ids": [],
+  "mode": "enforce",
+  "outcome": "deny",
+  "reason": "own_change_approval",
+  "required": null,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-delivery"
+  ],
+  "suspend_agent": false
+}

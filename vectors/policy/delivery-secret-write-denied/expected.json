@@ -1,0 +1,19 @@
+{
+  "approver_set": null,
+  "autonomy_applied": "act_on_own",
+  "delivery": {
+    "action": "secrets_write"
+  },
+  "hold_ttl_s": null,
+  "limit_ids": [],
+  "mode": "enforce",
+  "outcome": "deny",
+  "reason": "delivery_setting_denied",
+  "required": null,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-delivery"
+  ],
+  "suspend_agent": false
+}

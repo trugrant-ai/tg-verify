@@ -1,0 +1,20 @@
+{
+  "approver_set": null,
+  "autonomy_applied": "act_on_own",
+  "delivery": {
+    "action": "deploy",
+    "environment": "staging"
+  },
+  "hold_ttl_s": null,
+  "limit_ids": [],
+  "mode": "enforce",
+  "outcome": "allow",
+  "reason": null,
+  "required": null,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-delivery"
+  ],
+  "suspend_agent": false
+}
