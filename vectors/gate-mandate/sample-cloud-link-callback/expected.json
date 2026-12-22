@@ -1,0 +1,24 @@
+{
+  "azure": {
+    "cloud": {
+      "gate_client_id": "00000000-0000-4000-8000-0000000000a7",
+      "provider": "azure",
+      "signer_client_id": "00000000-0000-4000-8000-0000000000c3",
+      "tenant_id": "00000000-0000-4000-8000-0000000000e1"
+    },
+    "key_id": "https://acme-tg.vault.azure.net/keys/tg-sign-classic/0123456789abcdef0123456789abcdef",
+    "seal_key_id": "https://acme-tg.vault.azure.net/keys/tg-seal/fedcba9876543210fedcba9876543210"
+  },
+  "gcp": {
+    "cloud": {
+      "gate_service_account": "tg-gate-seal@acme-keys.iam.gserviceaccount.com",
+      "gate_wif_provider": "projects/123456789012/locations/global/workloadIdentityPools/trugrant/providers/trugrant-gate",
+      "provider": "gcp",
+      "signer_service_account": "tg-signer@acme-keys.iam.gserviceaccount.com",
+      "wif_provider": "projects/123456789012/locations/global/workloadIdentityPools/trugrant/providers/trugrant-signer"
+    },
+    "key_id": "projects/acme-keys/locations/us/keyRings/trugrant/cryptoKeys/tg-sign-classic/cryptoKeyVersions/1",
+    "seal_key_id": "projects/acme-keys/locations/us/keyRings/trugrant/cryptoKeys/tg-seal"
+  },
+  "note": "the flip keeps the tenant's broker role (20.178 c DEFAULT 1); the key change adds kid = key_id"
+}

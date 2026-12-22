@@ -1,5 +1,5 @@
 104e9f8b3e48c4994f3c6be4d407f9dc2ae74cae67bb53262d06e25cd6df7144  README.md
-8001147676525715cd38eeb4bc904195fc218692e17cf143251df69c9ae1fc84  VERSION
+dd0f8641368bc7e40556960e77bdf4931a09085a4719de75ee89b3af8e1a61bd  VERSION
 8a04123664fb1a0bf28c2be92e7ccc7c1d834102b9d6d0538b499b33a60d7ff2  a2a-card/changed-after-signing/expected.json
 42b1b6f0dcc0b37cce9e4fd6c92feb0ad7b31023b6e193755905fd4a2023257a  a2a-card/changed-after-signing/input.json
 144e88f001e6fcc124712e80224b6f72903e4b525103260203d6f462eeb17f10  a2a-card/not-approved/expected.json
@@ -1000,6 +1000,12 @@ d7735baf81f70e6aab8cad81490b7bd22ee4aa68ffeab43001a61dc8ace33bce  export/header-
 48e920b93ec52396924bb1f09f9cd92e9754a50fa15369aa0fd6fe66db4c14d1  export/key-flip-there-and-back/expected.json
 085d9d91810eb97df0790beb956ba8cc17622f9e525759f7a43200dc69376c4c  export/key-flip-there-and-back/export.jsonl
 c5c0fda9e4dd1b991a0ecd81667c14a1c29f2210018702ed110a61e40bf054e1  export/key-flip-there-and-back/public-keys.json
+48e920b93ec52396924bb1f09f9cd92e9754a50fa15369aa0fd6fe66db4c14d1  export/key-flip-to-azure-and-back/expected.json
+22dc83c905c39cdef03b55c95590d7c70c854304f6bc8fb41af3f593b9c69c83  export/key-flip-to-azure-and-back/export.jsonl
+cb9231878641c4000e35919c8e106edbde248efd7445c3028e57a3a3c6683312  export/key-flip-to-azure-and-back/public-keys.json
+48e920b93ec52396924bb1f09f9cd92e9754a50fa15369aa0fd6fe66db4c14d1  export/key-flip-to-gcp-and-back/expected.json
+842a79fc00590bbb96df27999122b44b7015460df7e7c2b1950ffc0c87e8cf2f  export/key-flip-to-gcp-and-back/export.jsonl
+3815e36630203e7e226040de07b0d73f78b41a3567ede1417e40b8f5740e6eba  export/key-flip-to-gcp-and-back/public-keys.json
 54bf711ca37a42857a8a34eee9d85b5b06430db7620f3849d586498729ccaa31  export/key-prelude-extra/expected.json
 e501eefaf5e7a93dbe85e54daadd0b8a396fb8d796d361e91bbd064101d22f8e  export/key-prelude-extra/export.jsonl
 9de2d7213c7b40e7d1b3f1ef8ccf22b83751808a56f08752e567c8c385c993f7  export/key-prelude-extra/public-keys.json
@@ -1494,6 +1500,9 @@ a57bb9efc22eadde8857cc4bd5802fc26a8409a9abbcad1e7f711be714754618  gate-mandate/k
 0bacee8efa56dd27f05f822b474526daf26077edd0669f002958d3eb2567fc5a  gate-mandate/sample-block/expected.json
 2724830f6dcbcf4b5af3534998ddd8da1d2200ff1073dcaec3db3d9bae9dcbad  gate-mandate/sample-bundle-available/event.txt
 fb2e2876c52a8f50d3bae5004c6fd4e3434b788ef13bd47907a3ed9057464f3f  gate-mandate/sample-bundle-available/expected.json
+dcfc0576ff29fc6dc313af5ac1b836211e300ece3c6ef75ea176b7c24a5b26fd  gate-mandate/sample-cloud-link-callback/azure.json
+e55ea4b444e470db6ebe83ca3ef893a0fd52415baa2deee23fe4fcf298154f0d  gate-mandate/sample-cloud-link-callback/expected.json
+372ac9b36429a50894b052fdf048a5ff129b2022adada9df1923e894af45bdc9  gate-mandate/sample-cloud-link-callback/gcp.json
 b642f9d80c213f6be0bb5f8942733cd9917288fde125dfe74b653b029ffb68eb  gate-mandate/sample-deviation-cleared/event.txt
 b28e46123f3aea02915170b905839cd58696aa8eeb86272fd3ebafea5bbbc4cd  gate-mandate/sample-deviation-cleared/expected.json
 c2b7420c1670ed21375f393384b49bf5de37c699e9a91f59cad786d92503b13b  gate-mandate/sample-deviation/event.txt
@@ -1508,6 +1517,8 @@ f4ba915afb6003b82fae360226297767438a7343a62e50f166717f8ae2d1fcca  gate-mandate/s
 9e6cdb01d9c9c2aead2f4539eced30af4a0e55f1c9c86cb5c1bd2d41ef45f79b  gate-mandate/sample-hold-create/request.json
 9fcb34827ea288dda6c646228973fa91a0c1d4e239d0d657e643edc62141dcdf  gate-mandate/sample-key-check-message/expected.json
 e43b73b29d1c9e0447046fc154e32b0f66a0d8a20a233d365e450bc84cfd5054  gate-mandate/sample-key-check-message/message.txt
+fdbc3fb97a8a876d18473c0f38bdf6c2638736e613aff90a43d76b429705ceb6  gate-mandate/sample-key-location-cloud/expected.json
+c290861fe3c6ed7a64f2d87ae203c5c09130707bc822297e7bbe24f002cfbfe8  gate-mandate/sample-key-location-cloud/key-location.json
 8d6f1205da2ae131abdb8f5957e9f62c1b214cde0debe6b9361682a03e56367d  gate-mandate/sample-key-location/check-report.json
 88679b90fae41e7882f1d60473673ce47f3bbc7f7c44e6b8f303cfcfa539ea6f  gate-mandate/sample-key-location/event.txt
 0039da0a3fb781cc561c92b9eaddce9b99db145afc6207bd67020234c3eb8c26  gate-mandate/sample-key-location/expected.json
@@ -2806,6 +2817,10 @@ d301cc393456dc09a9dec3a0cf5bd14fb0e9936d22a39f765186c629eb3d29c6  seal/open-othe
 b1d407882a75d1eab699b32219c5798f1670b18a398c51c061f9a291aff79cc8  seal/open-other-tenant/input.json
 467483ad4afd4d5551061cd22ed3e250721f60316ffab2f1b36c77b451e78135  seal/open-wrong-key/expected.json
 228bb1889dd46667a3b48ebb528dd27eaa6d43964d6ce9d49619cfed3a050c96  seal/open-wrong-key/input.json
+60186e311fdb4da1330d806d1e7ed93828dc6216c04b5e0c4aa2ad170450bddb  seal/seal-key-azure-rsa-oaep/expected.json
+2779d6bf5e494f859c65760363f8dba9e8c307906ab5b49d55ca59d5c294ff2d  seal/seal-key-azure-rsa-oaep/input.json
+e056aff217d4c5e9d38d9b753759c0e83a11aafb10d0d1159e38616d8ca40240  seal/seal-key-gcp/expected.json
+179daf7163ac714611d84c0fe9f656454e463be5daa31bedbed706699ce2c1ca  seal/seal-key-gcp/input.json
 42b2d3b79309430b095d7392d7b53f8866146d848c5b99132ba79ce2f1e0e157  seal/unicode-string/expected.json
 64a4888e4c09c631f6748e38b7e0474ab2be4e4b3542563cc1602af8577d3a5e  seal/unicode-string/input.json
 d51f0469efb96420679bec07f4b4a1ad94138436347129b260df06710d8cd419  shadow/agree/bundle.json
@@ -3586,6 +3601,12 @@ d7735baf81f70e6aab8cad81490b7bd22ee4aa68ffeab43001a61dc8ace33bce  verify/export-
 48e920b93ec52396924bb1f09f9cd92e9754a50fa15369aa0fd6fe66db4c14d1  verify/export--key-flip-there-and-back/expected.json
 085d9d91810eb97df0790beb956ba8cc17622f9e525759f7a43200dc69376c4c  verify/export--key-flip-there-and-back/export.jsonl
 c5c0fda9e4dd1b991a0ecd81667c14a1c29f2210018702ed110a61e40bf054e1  verify/export--key-flip-there-and-back/public-keys.json
+48e920b93ec52396924bb1f09f9cd92e9754a50fa15369aa0fd6fe66db4c14d1  verify/export--key-flip-to-azure-and-back/expected.json
+22dc83c905c39cdef03b55c95590d7c70c854304f6bc8fb41af3f593b9c69c83  verify/export--key-flip-to-azure-and-back/export.jsonl
+cb9231878641c4000e35919c8e106edbde248efd7445c3028e57a3a3c6683312  verify/export--key-flip-to-azure-and-back/public-keys.json
+48e920b93ec52396924bb1f09f9cd92e9754a50fa15369aa0fd6fe66db4c14d1  verify/export--key-flip-to-gcp-and-back/expected.json
+842a79fc00590bbb96df27999122b44b7015460df7e7c2b1950ffc0c87e8cf2f  verify/export--key-flip-to-gcp-and-back/export.jsonl
+3815e36630203e7e226040de07b0d73f78b41a3567ede1417e40b8f5740e6eba  verify/export--key-flip-to-gcp-and-back/public-keys.json
 54bf711ca37a42857a8a34eee9d85b5b06430db7620f3849d586498729ccaa31  verify/export--key-prelude-extra/expected.json
 e501eefaf5e7a93dbe85e54daadd0b8a396fb8d796d361e91bbd064101d22f8e  verify/export--key-prelude-extra/export.jsonl
 9de2d7213c7b40e7d1b3f1ef8ccf22b83751808a56f08752e567c8c385c993f7  verify/export--key-prelude-extra/public-keys.json

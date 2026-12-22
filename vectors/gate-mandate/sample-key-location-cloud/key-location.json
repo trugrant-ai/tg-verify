@@ -1,0 +1,12 @@
+{
+  "broker_role_arn": "arn:aws:iam::803220662768:role/TruGrantBroker-lab1",
+  "cloud": {
+    "gate_client_id": "00000000-0000-4000-8000-0000000000a7",
+    "provider": "azure",
+    "signer_client_id": "00000000-0000-4000-8000-0000000000c3",
+    "tenant_id": "00000000-0000-4000-8000-0000000000e1"
+  },
+  "seal_key_arn": "https://acme-tg.vault.azure.net/keys/tg-seal/fedcba9876543210fedcba9876543210",
+  "tenant": "lab1",
+  "v": 1
+}
