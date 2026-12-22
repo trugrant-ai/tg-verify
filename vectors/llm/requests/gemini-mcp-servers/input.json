@@ -1,0 +1,6 @@
+{
+  "body": "{\"contents\":[],\"tools\":[{\"mcpServers\":[{\"name\":\"x\"}]}]}",
+  "kind": "gemini",
+  "method": "POST",
+  "path": "/v1beta/models/gemini-2.5-flash:generateContent"
+}

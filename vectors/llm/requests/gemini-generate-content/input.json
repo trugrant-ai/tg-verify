@@ -1,0 +1,6 @@
+{
+  "body": "{\"contents\":[{\"parts\":[{\"text\":\"Where is O-5001?\"}],\"role\":\"user\"}],\"generationConfig\":{\"maxOutputTokens\":512},\"tools\":[{\"functionDeclarations\":[{\"name\":\"get_order\"}]},{\"googleSearch\":{}}]}",
+  "kind": "gemini",
+  "method": "POST",
+  "path": "/v1beta/models/gemini-2.5-flash:generateContent"
+}

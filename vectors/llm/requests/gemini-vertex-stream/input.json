@@ -1,0 +1,6 @@
+{
+  "body": "{\"contents\":[{\"parts\":[{\"text\":\"hi\"}],\"role\":\"user\"}]}",
+  "kind": "gemini",
+  "method": "POST",
+  "path": "/v1/projects/p1/locations/us-central1/publishers/google/models/gemini-2.5-pro:streamGenerateContent?alt=sse"
+}
