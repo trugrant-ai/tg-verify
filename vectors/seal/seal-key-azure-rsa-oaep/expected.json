@@ -1,0 +1,14 @@
+{
+  "aad": "TG-SEAL-V1\nlab1\nsk_3f5ef28ffeadb26c58b84edd7e912bf4\nparams.to",
+  "provider": "azure",
+  "sealed": {
+    "class": "email",
+    "length": 24,
+    "sealed": {
+      "ct": "SerX0-ojiZpdCUVZU9_QewXz2kUtnSTLOzo4o2CK29JdqfBMj0t5veKo",
+      "kid": "sk_3f5ef28ffeadb26c58b84edd7e912bf4",
+      "nonce": "a2tra2tra2tra2tr"
+    }
+  },
+  "wrap": "rsa-oaep-256"
+}

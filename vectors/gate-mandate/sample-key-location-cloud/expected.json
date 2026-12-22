@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "seal": {
+    "identity": "00000000-0000-4000-8000-0000000000a7",
+    "kid": "https://acme-tg.vault.azure.net/keys/tg-seal/fedcba9876543210fedcba9876543210",
+    "provider": "azure",
+    "wrap": "rsa-oaep-256"
+  }
+}

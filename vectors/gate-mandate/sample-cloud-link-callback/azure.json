@@ -1,0 +1,11 @@
+{
+  "outputs": {
+    "gate_client_id": "00000000-0000-4000-8000-0000000000a7",
+    "key_id": "https://acme-tg.vault.azure.net/keys/tg-sign-classic/0123456789abcdef0123456789abcdef",
+    "seal_key_id": "https://acme-tg.vault.azure.net/keys/tg-seal/fedcba9876543210fedcba9876543210",
+    "signer_client_id": "00000000-0000-4000-8000-0000000000c3",
+    "tenant_id": "00000000-0000-4000-8000-0000000000e1"
+  },
+  "setup_token": "q3VJc2V0dXAtdG9rZW4tZXhhbXBsZS0wMTIzNDU2Nzg5YWI",
+  "v": 1
+}
