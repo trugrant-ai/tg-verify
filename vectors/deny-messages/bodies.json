@@ -45,6 +45,7 @@
     "hold_expired": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"nobody approved this call in time\",\"reason\":\"hold_expired\",\"tg_outcome\":\"deny\"}",
     "hold_unavailable": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this call needs an approval, which is not available yet\",\"reason\":\"hold_unavailable\",\"tg_outcome\":\"deny\"}",
     "hold_used": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this approval was used already; call again for a new one\",\"reason\":\"hold_used\",\"tg_outcome\":\"deny\"}",
+    "identity_self_grant": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"an agent cannot grant rights to itself or its owner\",\"reason\":\"identity_self_grant\",\"tg_outcome\":\"deny\"}",
     "impact_limit_exceeded": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this write goes past the change's impact budget\",\"reason\":\"impact_limit_exceeded\",\"tg_outcome\":\"deny\"}",
     "impact_tier_exceeded": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this target's impact tier is above the agent's ceiling\",\"reason\":\"impact_tier_exceeded\",\"tg_outcome\":\"deny\"}",
     "injection_suspected": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this session read content that looks like injected instructions; this call needs an approval\",\"reason\":\"injection_suspected\",\"tg_outcome\":\"deny\"}",

@@ -44,6 +44,7 @@
     "hold_expired": "nobody approved this call in time",
     "hold_unavailable": "this call needs an approval, which is not available yet",
     "hold_used": "this approval was used already; call again for a new one",
+    "identity_self_grant": "an agent cannot grant rights to itself or its owner",
     "impact_limit_exceeded": "this write goes past the change's impact budget",
     "impact_tier_exceeded": "this target's impact tier is above the agent's ceiling",
     "injection_suspected": "this session read content that looks like injected instructions; this call needs an approval",
