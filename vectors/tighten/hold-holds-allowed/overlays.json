@@ -1,0 +1,25 @@
+[
+  {
+    "kind": "hold",
+    "object_id": "r-hold-issues",
+    "rule": {
+      "agents": "all",
+      "cedar": "@outcome(\"hold\")\npermit (\n  principal,\n  action == TruGrant::Action::\"mcp/github/create_issue\",\n  resource\n);",
+      "channel": "mcp",
+      "description": "Set by Terraform run 42",
+      "hold": {
+        "approvers": "as-approvers",
+        "required": 1,
+        "ttl_s": 600
+      },
+      "id": "t:tt_02",
+      "on_behalf_of": "any",
+      "outcome": "hold",
+      "server_or_service": "github",
+      "tools_or_operations": [
+        "create_issue"
+      ]
+    },
+    "tighten_id": "tt_02"
+  }
+]

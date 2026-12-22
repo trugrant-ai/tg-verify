@@ -1,0 +1,24 @@
+{
+  "decision": {
+    "approver_set": null,
+    "autonomy_applied": "act_on_own",
+    "hold_ttl_s": null,
+    "limit_ids": [
+      "l-calls-minute"
+    ],
+    "mode": "enforce",
+    "outcome": "deny",
+    "reason": "limit_rate",
+    "required": null,
+    "review_window_s": null,
+    "reviewers": null,
+    "rule_ids": [
+      "r-export"
+    ],
+    "suspend_agent": false
+  },
+  "in_force": [
+    "tt_06"
+  ],
+  "refused": []
+}

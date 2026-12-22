@@ -1,0 +1,40 @@
+[
+  {
+    "folded_into": 3,
+    "kind": "forbid",
+    "object_id": "r-no-issues",
+    "rule": {
+      "agents": "all",
+      "cedar": "forbid (\n  principal,\n  action == TruGrant::Action::\"mcp/github/create_issue\",\n  resource\n);",
+      "channel": "mcp",
+      "description": "Set by Terraform run 42",
+      "id": "t:tt_09",
+      "on_behalf_of": "any",
+      "outcome": "deny",
+      "server_or_service": "github",
+      "tools_or_operations": [
+        "create_issue"
+      ]
+    },
+    "tighten_id": "tt_09"
+  },
+  {
+    "folded_into": 4,
+    "kind": "forbid",
+    "object_id": "r-no-issues",
+    "rule": {
+      "agents": "all",
+      "cedar": "forbid (\n  principal,\n  action == TruGrant::Action::\"mcp/github/create_issue\",\n  resource\n);",
+      "channel": "mcp",
+      "description": "Set by Terraform run 42",
+      "id": "t:tt_10",
+      "on_behalf_of": "any",
+      "outcome": "deny",
+      "server_or_service": "github",
+      "tools_or_operations": [
+        "create_issue"
+      ]
+    },
+    "tighten_id": "tt_10"
+  }
+]

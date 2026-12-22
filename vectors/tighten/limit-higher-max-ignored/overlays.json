@@ -1,0 +1,21 @@
+[
+  {
+    "kind": "limit",
+    "limit": {
+      "agents": "all",
+      "applies_to": {
+        "tools_or_operations": [
+          "export_*"
+        ]
+      },
+      "id": "l-calls-minute",
+      "max": 50,
+      "measure": "calls",
+      "on_trip": "deny",
+      "scope": "agent_window",
+      "window_s": 60
+    },
+    "object_id": "l-calls-minute",
+    "tighten_id": "tt_06"
+  }
+]
