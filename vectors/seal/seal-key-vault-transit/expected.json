@@ -1,0 +1,14 @@
+{
+  "aad": "TG-SEAL-V1\nlab1\nsk_e7bb7d7e7f05acfcce8bf4b3517117f4\nparams.to",
+  "provider": "vault",
+  "sealed": {
+    "class": "email",
+    "length": 24,
+    "sealed": {
+      "ct": "SerX0-ojiZpdCUVZU9_QewXz2kUtnSTLOzphTSOIuUPvqlPmSgccSdKu",
+      "kid": "sk_e7bb7d7e7f05acfcce8bf4b3517117f4",
+      "nonce": "a2tra2tra2tra2tr"
+    }
+  },
+  "wrap": "vault-transit"
+}
