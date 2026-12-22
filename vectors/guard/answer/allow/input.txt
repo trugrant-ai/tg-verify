@@ -1,0 +1,1 @@
+{"verdict":"allow","categories":[],"reason":"Fits the purpose.","confidence":"medium"}

@@ -1,0 +1,582 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "kind": "discovery"
+      },
+      "method": "GET",
+      "path": "/version",
+      "query": ""
+    },
+    {
+      "expected": {
+        "kind": "discovery"
+      },
+      "method": "GET",
+      "path": "/api",
+      "query": ""
+    },
+    {
+      "expected": {
+        "kind": "discovery"
+      },
+      "method": "GET",
+      "path": "/api/v1",
+      "query": ""
+    },
+    {
+      "expected": {
+        "kind": "discovery"
+      },
+      "method": "GET",
+      "path": "/apis",
+      "query": ""
+    },
+    {
+      "expected": {
+        "kind": "discovery"
+      },
+      "method": "GET",
+      "path": "/apis/apps",
+      "query": ""
+    },
+    {
+      "expected": {
+        "kind": "discovery"
+      },
+      "method": "GET",
+      "path": "/apis/apps/v1",
+      "query": ""
+    },
+    {
+      "expected": {
+        "kind": "discovery"
+      },
+      "method": "GET",
+      "path": "/openapi/v2",
+      "query": ""
+    },
+    {
+      "expected": {
+        "kind": "discovery"
+      },
+      "method": "GET",
+      "path": "/openapi/v3/apis/apps/v1",
+      "query": ""
+    },
+    {
+      "expected": {
+        "access": "read",
+        "group": "",
+        "kind": "resource",
+        "name": null,
+        "namespace": "payments",
+        "resource": "pods",
+        "subresource": null,
+        "target": "payments",
+        "tool_or_operation": "list core/pods",
+        "verb": "list"
+      },
+      "method": "GET",
+      "path": "/api/v1/namespaces/payments/pods",
+      "query": ""
+    },
+    {
+      "expected": {
+        "access": "read",
+        "group": "",
+        "kind": "resource",
+        "name": null,
+        "namespace": "payments",
+        "resource": "pods",
+        "subresource": null,
+        "target": "payments",
+        "tool_or_operation": "list core/pods",
+        "verb": "list"
+      },
+      "method": "GET",
+      "path": "/api/v1/namespaces/payments/pods",
+      "query": "labelSelector=app%3Dapi"
+    },
+    {
+      "expected": {
+        "access": "read",
+        "group": "",
+        "kind": "resource",
+        "name": "api-7d9f",
+        "namespace": "payments",
+        "resource": "pods",
+        "subresource": null,
+        "target": "payments/api-7d9f",
+        "tool_or_operation": "get core/pods",
+        "verb": "get"
+      },
+      "method": "GET",
+      "path": "/api/v1/namespaces/payments/pods/api-7d9f",
+      "query": ""
+    },
+    {
+      "expected": {
+        "access": "read",
+        "group": "",
+        "kind": "resource",
+        "name": "api-7d9f",
+        "namespace": "payments",
+        "resource": "pods",
+        "subresource": "log",
+        "target": "payments/api-7d9f",
+        "tool_or_operation": "get core/pods/log",
+        "verb": "get"
+      },
+      "method": "GET",
+      "path": "/api/v1/namespaces/payments/pods/api-7d9f/log",
+      "query": ""
+    },
+    {
+      "expected": {
+        "access": "read",
+        "group": "",
+        "kind": "resource",
+        "name": null,
+        "namespace": null,
+        "resource": "pods",
+        "subresource": null,
+        "target": "cluster",
+        "tool_or_operation": "list core/pods",
+        "verb": "list"
+      },
+      "method": "GET",
+      "path": "/api/v1/pods",
+      "query": ""
+    },
+    {
+      "expected": {
+        "access": "read",
+        "group": "",
+        "kind": "resource",
+        "name": null,
+        "namespace": null,
+        "resource": "pods",
+        "subresource": null,
+        "target": "cluster",
+        "tool_or_operation": "watch core/pods",
+        "verb": "watch"
+      },
+      "method": "GET",
+      "path": "/api/v1/pods",
+      "query": "watch=true"
+    },
+    {
+      "expected": {
+        "access": "read",
+        "group": "",
+        "kind": "resource",
+        "name": null,
+        "namespace": "payments",
+        "resource": "pods",
+        "subresource": null,
+        "target": "payments",
+        "tool_or_operation": "watch core/pods",
+        "verb": "watch"
+      },
+      "method": "GET",
+      "path": "/api/v1/watch/namespaces/payments/pods",
+      "query": ""
+    },
+    {
+      "expected": {
+        "access": "read",
+        "group": "",
+        "kind": "resource",
+        "name": "ip-10-0-1-5",
+        "namespace": null,
+        "resource": "nodes",
+        "subresource": null,
+        "target": "cluster/ip-10-0-1-5",
+        "tool_or_operation": "get core/nodes",
+        "verb": "get"
+      },
+      "method": "GET",
+      "path": "/api/v1/nodes/ip-10-0-1-5",
+      "query": ""
+    },
+    {
+      "expected": {
+        "access": "read",
+        "group": "",
+        "kind": "resource",
+        "name": "payments",
+        "namespace": null,
+        "resource": "namespaces",
+        "subresource": null,
+        "target": "cluster/payments",
+        "tool_or_operation": "get core/namespaces",
+        "verb": "get"
+      },
+      "method": "GET",
+      "path": "/api/v1/namespaces/payments",
+      "query": ""
+    },
+    {
+      "expected": {
+        "access": "read",
+        "group": "",
+        "kind": "resource",
+        "name": null,
+        "namespace": "payments",
+        "resource": "secrets",
+        "subresource": null,
+        "target": "payments",
+        "tool_or_operation": "list core/secrets",
+        "verb": "list"
+      },
+      "method": "GET",
+      "path": "/api/v1/namespaces/payments/secrets",
+      "query": ""
+    },
+    {
+      "expected": {
+        "access": "read",
+        "group": "apps",
+        "kind": "resource",
+        "name": "api",
+        "namespace": "payments",
+        "resource": "deployments",
+        "subresource": null,
+        "target": "payments/api",
+        "tool_or_operation": "get apps/deployments",
+        "verb": "get"
+      },
+      "method": "GET",
+      "path": "/apis/apps/v1/namespaces/payments/deployments/api",
+      "query": ""
+    },
+    {
+      "expected": {
+        "access": "read",
+        "group": "rbac.authorization.k8s.io",
+        "kind": "resource",
+        "name": "system:node",
+        "namespace": null,
+        "resource": "clusterroles",
+        "subresource": null,
+        "target": "cluster/system:node",
+        "tool_or_operation": "get rbac.authorization.k8s.io/clusterroles",
+        "verb": "get"
+      },
+      "method": "GET",
+      "path": "/apis/rbac.authorization.k8s.io/v1/clusterroles/system:node",
+      "query": ""
+    },
+    {
+      "expected": {
+        "access": "write",
+        "group": "",
+        "kind": "resource",
+        "name": null,
+        "namespace": "payments",
+        "resource": "pods",
+        "subresource": null,
+        "target": "payments",
+        "tool_or_operation": "create core/pods",
+        "verb": "create"
+      },
+      "method": "POST",
+      "path": "/api/v1/namespaces/payments/pods",
+      "query": ""
+    },
+    {
+      "expected": {
+        "access": "write",
+        "group": "apps",
+        "kind": "resource",
+        "name": "api",
+        "namespace": "payments",
+        "resource": "deployments",
+        "subresource": null,
+        "target": "payments/api",
+        "tool_or_operation": "update apps/deployments",
+        "verb": "update"
+      },
+      "method": "PUT",
+      "path": "/apis/apps/v1/namespaces/payments/deployments/api",
+      "query": ""
+    },
+    {
+      "expected": {
+        "access": "write",
+        "group": "apps",
+        "kind": "resource",
+        "name": "api",
+        "namespace": "payments",
+        "resource": "deployments",
+        "subresource": "scale",
+        "target": "payments/api",
+        "tool_or_operation": "patch apps/deployments/scale",
+        "verb": "patch"
+      },
+      "method": "PATCH",
+      "path": "/apis/apps/v1/namespaces/payments/deployments/api/scale",
+      "query": ""
+    },
+    {
+      "expected": {
+        "access": "write",
+        "group": "",
+        "kind": "resource",
+        "name": "api-7d9f",
+        "namespace": "payments",
+        "resource": "pods",
+        "subresource": null,
+        "target": "payments/api-7d9f",
+        "tool_or_operation": "delete core/pods",
+        "verb": "delete"
+      },
+      "method": "DELETE",
+      "path": "/api/v1/namespaces/payments/pods/api-7d9f",
+      "query": ""
+    },
+    {
+      "expected": {
+        "access": "write",
+        "group": "",
+        "kind": "resource",
+        "name": null,
+        "namespace": "payments",
+        "resource": "pods",
+        "subresource": null,
+        "target": "payments",
+        "tool_or_operation": "deletecollection core/pods",
+        "verb": "deletecollection"
+      },
+      "method": "DELETE",
+      "path": "/api/v1/namespaces/payments/pods",
+      "query": ""
+    },
+    {
+      "expected": {
+        "access": "read",
+        "group": "",
+        "kind": "resource",
+        "name": "api-7d9f",
+        "namespace": "payments",
+        "resource": "pods",
+        "subresource": null,
+        "target": "payments/api-7d9f",
+        "tool_or_operation": "delete core/pods",
+        "verb": "delete"
+      },
+      "method": "DELETE",
+      "path": "/api/v1/namespaces/payments/pods/api-7d9f",
+      "query": "dryRun=All"
+    },
+    {
+      "expected": {
+        "access": "write",
+        "group": "rbac.authorization.k8s.io",
+        "kind": "resource",
+        "name": null,
+        "namespace": "payments",
+        "resource": "rolebindings",
+        "subresource": null,
+        "target": "payments",
+        "tool_or_operation": "create rbac.authorization.k8s.io/rolebindings",
+        "verb": "create"
+      },
+      "method": "POST",
+      "path": "/apis/rbac.authorization.k8s.io/v1/namespaces/payments/rolebindings",
+      "query": ""
+    },
+    {
+      "expected": {
+        "access": "write",
+        "group": "",
+        "kind": "resource",
+        "name": "deployer",
+        "namespace": "payments",
+        "resource": "serviceaccounts",
+        "subresource": "token",
+        "target": "payments/deployer",
+        "tool_or_operation": "create core/serviceaccounts/token",
+        "verb": "create"
+      },
+      "method": "POST",
+      "path": "/api/v1/namespaces/payments/serviceaccounts/deployer/token",
+      "query": ""
+    },
+    {
+      "expected": {
+        "access": "write",
+        "group": "",
+        "kind": "resource",
+        "name": "payments",
+        "namespace": null,
+        "resource": "namespaces",
+        "subresource": "finalize",
+        "target": "cluster/payments",
+        "tool_or_operation": "update core/namespaces/finalize",
+        "verb": "update"
+      },
+      "method": "PUT",
+      "path": "/api/v1/namespaces/payments/finalize",
+      "query": ""
+    },
+    {
+      "expected": {
+        "access": "write",
+        "group": "",
+        "kind": "resource",
+        "name": "api-7d9f",
+        "namespace": "payments",
+        "resource": "pods",
+        "subresource": "exec",
+        "target": "payments/api-7d9f",
+        "tool_or_operation": "create core/pods/exec",
+        "verb": "create"
+      },
+      "method": "POST",
+      "path": "/api/v1/namespaces/payments/pods/api-7d9f/exec",
+      "query": "command=sh&command=-c&command=ls&stdout=true"
+    },
+    {
+      "expected": {
+        "access": "write",
+        "group": "",
+        "kind": "resource",
+        "name": "api-7d9f",
+        "namespace": "payments",
+        "resource": "pods",
+        "subresource": "exec",
+        "target": "payments/api-7d9f",
+        "tool_or_operation": "create core/pods/exec",
+        "verb": "create"
+      },
+      "method": "GET",
+      "path": "/api/v1/namespaces/payments/pods/api-7d9f/exec",
+      "query": "command=id"
+    },
+    {
+      "expected": {
+        "access": "write",
+        "group": "",
+        "kind": "resource",
+        "name": "api-7d9f",
+        "namespace": "payments",
+        "resource": "pods",
+        "subresource": "attach",
+        "target": "payments/api-7d9f",
+        "tool_or_operation": "create core/pods/attach",
+        "verb": "create"
+      },
+      "method": "GET",
+      "path": "/api/v1/namespaces/payments/pods/api-7d9f/attach",
+      "query": ""
+    },
+    {
+      "expected": {
+        "access": "write",
+        "group": "",
+        "kind": "resource",
+        "name": "api-7d9f",
+        "namespace": "payments",
+        "resource": "pods",
+        "subresource": "portforward",
+        "target": "payments/api-7d9f",
+        "tool_or_operation": "create core/pods/portforward",
+        "verb": "create"
+      },
+      "method": "GET",
+      "path": "/api/v1/namespaces/payments/pods/api-7d9f/portforward",
+      "query": "ports=8080"
+    },
+    {
+      "expected": {
+        "access": "read",
+        "group": "",
+        "kind": "resource",
+        "name": "api:80",
+        "namespace": "payments",
+        "resource": "services",
+        "subresource": "proxy",
+        "target": "payments/api:80",
+        "tool_or_operation": "get core/services/proxy",
+        "verb": "get"
+      },
+      "method": "GET",
+      "path": "/api/v1/namespaces/payments/services/api:80/proxy/healthz",
+      "query": ""
+    },
+    {
+      "expected": {
+        "kind": "unparsed"
+      },
+      "method": "GET",
+      "path": "/metrics",
+      "query": ""
+    },
+    {
+      "expected": {
+        "kind": "unparsed"
+      },
+      "method": "GET",
+      "path": "/logs/kube-apiserver.log",
+      "query": ""
+    },
+    {
+      "expected": {
+        "kind": "unparsed"
+      },
+      "method": "POST",
+      "path": "/api/v1",
+      "query": ""
+    },
+    {
+      "expected": {
+        "kind": "unparsed"
+      },
+      "method": "GET",
+      "path": "/api/v1/namespaces/payments/pods/%2e%2e",
+      "query": ""
+    },
+    {
+      "expected": {
+        "kind": "unparsed"
+      },
+      "method": "GET",
+      "path": "/api/v1/namespaces/../pods",
+      "query": ""
+    },
+    {
+      "expected": {
+        "kind": "unparsed"
+      },
+      "method": "GET",
+      "path": "/api/v1//pods",
+      "query": ""
+    },
+    {
+      "expected": {
+        "kind": "unparsed"
+      },
+      "method": "PUT",
+      "path": "/api/v1/namespaces/payments/pods",
+      "query": ""
+    },
+    {
+      "expected": {
+        "kind": "unparsed"
+      },
+      "method": "PATCH",
+      "path": "/api/v1/pods",
+      "query": ""
+    },
+    {
+      "expected": {
+        "kind": "unparsed"
+      },
+      "method": "OPTIONS",
+      "path": "/api/v1/namespaces/payments/pods/x",
+      "query": ""
+    }
+  ]
+}

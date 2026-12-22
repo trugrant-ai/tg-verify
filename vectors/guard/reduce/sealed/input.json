@@ -1,0 +1,11 @@
+{
+  "value": {
+    "class": "pii",
+    "length": 12,
+    "sealed": {
+      "ct": "AAAA",
+      "kid": "k1",
+      "nonce": "AAAAAAAAAAAAAAAA"
+    }
+  }
+}

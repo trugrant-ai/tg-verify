@@ -1,0 +1,47 @@
+{
+  "cases": [
+    {
+      "functions": [],
+      "statement": "SELECT id FROM orders"
+    },
+    {
+      "functions": [
+        "lower",
+        "upper"
+      ],
+      "statement": "SELECT upper(name), lower(name) FROM orders"
+    },
+    {
+      "functions": [
+        "pg_catalog.now"
+      ],
+      "statement": "SELECT pg_catalog.now()"
+    },
+    {
+      "functions": [
+        "billing.refund_all"
+      ],
+      "statement": "SELECT billing.Refund_All(7)"
+    },
+    {
+      "functions": [
+        "pg_sleep"
+      ],
+      "statement": "SELECT pg_sleep(10) FROM orders"
+    },
+    {
+      "functions": [
+        "nextval"
+      ],
+      "statement": "SELECT nextval('orders_id_seq')"
+    },
+    {
+      "functions": [
+        "count"
+      ],
+      "statement": "SELECT count(*), count(id) FROM orders"
+    }
+  ],
+  "dialect": "postgres",
+  "schema": "public"
+}

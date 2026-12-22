@@ -1,0 +1,20 @@
+{
+  "decision": {
+    "approver_set": "as-guard",
+    "autonomy_applied": "act_on_own",
+    "hold_ttl_s": 3600,
+    "limit_ids": [],
+    "mode": "enforce",
+    "outcome": "hold",
+    "reason": "guard_hold",
+    "required": 1,
+    "review_window_s": null,
+    "reviewers": null,
+    "rule_ids": [
+      "r-github-issues"
+    ],
+    "suspend_agent": false
+  },
+  "notify": null,
+  "outage_mode": null
+}

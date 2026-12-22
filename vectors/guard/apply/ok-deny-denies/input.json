@@ -1,0 +1,28 @@
+{
+  "agent_guard": {
+    "enabled": true,
+    "mode": "enforce",
+    "on_deny": "deny",
+    "review": "writes"
+  },
+  "decision": {
+    "approver_set": null,
+    "autonomy_applied": "act_on_own",
+    "hold_ttl_s": null,
+    "limit_ids": [],
+    "mode": "enforce",
+    "outcome": "allow",
+    "reason": null,
+    "required": null,
+    "review_window_s": null,
+    "reviewers": null,
+    "rule_ids": [
+      "r-github-issues"
+    ],
+    "suspend_agent": false
+  },
+  "hold_ttl_s": 3600,
+  "outage_mode": "hold",
+  "status": "ok",
+  "verdict": "deny"
+}
