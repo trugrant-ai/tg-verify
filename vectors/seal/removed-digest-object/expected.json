@@ -1,0 +1,13 @@
+{
+  "kid": "dk_e5a31c1b94ccea7c375de1b75441a01a",
+  "message": "TG-DIGEST-V1\nlab1\ndk_e5a31c1b94ccea7c375de1b75441a01a\nparams.tg_meta\n{\"trace\":\"card 4111111111111111 e04\"}",
+  "removed": {
+    "class": "card_number",
+    "digest": {
+      "hmac": "bf0cfbd0c3cb95c8fd83303e9c5d25e1c1864af97ea0a96c2ec21d8b7aabc9b5",
+      "kid": "dk_e5a31c1b94ccea7c375de1b75441a01a"
+    },
+    "length": 37,
+    "sealed": null
+  }
+}

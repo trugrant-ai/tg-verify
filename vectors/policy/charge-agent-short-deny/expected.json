@@ -1,0 +1,20 @@
+{
+  "approver_set": null,
+  "autonomy_applied": "act_on_own",
+  "charge": {
+    "insufficient": "b-agent",
+    "legs": []
+  },
+  "hold_ttl_s": null,
+  "limit_ids": [],
+  "mode": "enforce",
+  "outcome": "deny",
+  "reason": "balance_insufficient",
+  "required": null,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-export"
+  ],
+  "suspend_agent": false
+}

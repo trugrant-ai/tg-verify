@@ -1,0 +1,61 @@
+{
+  "answer": {
+    "data": {
+      "hits": [
+        {
+          "list": [
+            {
+              "acl": "group:finance",
+              "id": 1
+            },
+            {
+              "id": 2
+            },
+            {
+              "acl": [],
+              "id": 3
+            },
+            {
+              "acl": null,
+              "id": 4
+            },
+            {
+              "acl": [
+                "group:finance",
+                5
+              ],
+              "id": 5
+            },
+            "loose text",
+            {
+              "acl": [
+                "person:p_ana"
+              ],
+              "id": 6
+            },
+            {
+              "acl": [
+                "group:Finance"
+              ],
+              "id": 7
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "kind": "http",
+  "mark": {
+    "acl_field": "acl",
+    "passages_path": "$.data.hits[0].list",
+    "rights": "passage_acl"
+  },
+  "person": {
+    "groups": [
+      "staff",
+      "finance"
+    ],
+    "idp_sub": "ana@idp",
+    "person_id": "p_ana"
+  }
+}

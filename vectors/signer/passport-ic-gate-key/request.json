@@ -1,0 +1,5 @@
+{
+  "body": "{\"exp\":\"2026-12-14T16:15:20.000Z\",\"gate_id\":\"gate:g1-4c9e\",\"iat\":\"2026-12-14T15:00:20.000Z\",\"key_size\":11,\"kind\":\"ic_gate_key\",\"pub\":\"M9vLBzrR2pi2zedLzxOCS5aIfj36SJzXzDji69dopjA\",\"tenant\":\"lab1\",\"v\":1}",
+  "tenant": "lab1",
+  "v": 1
+}

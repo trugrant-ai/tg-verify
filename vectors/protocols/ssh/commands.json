@@ -238,6 +238,202 @@
       }
     },
     {
+      "command": "cat /var/log/{app.log,../../etc/shadow}",
+      "expected": {
+        "argv": [
+          "cat",
+          "/var/log/{app.log,../../etc/shadow}"
+        ],
+        "at": "{",
+        "kind": "glob"
+      }
+    },
+    {
+      "command": "echo {1..9}",
+      "expected": {
+        "argv": [
+          "echo",
+          "{1..9}"
+        ],
+        "at": "{",
+        "kind": "glob"
+      }
+    },
+    {
+      "command": "cat ~root/.ssh/id_rsa",
+      "expected": {
+        "argv": [
+          "cat",
+          "~root/.ssh/id_rsa"
+        ],
+        "at": "~",
+        "kind": "glob"
+      }
+    },
+    {
+      "command": "env P=/bin:~/bin",
+      "expected": {
+        "argv": [
+          "env",
+          "P=/bin:~/bin"
+        ],
+        "at": "~",
+        "kind": "glob"
+      }
+    },
+    {
+      "command": "rm -rf /tmp/x #--dry-run",
+      "expected": {
+        "at": "#",
+        "kind": "complex"
+      }
+    },
+    {
+      "command": "find . ! -name x",
+      "expected": {
+        "at": "!",
+        "kind": "complex"
+      }
+    },
+    {
+      "command": "=ls -la",
+      "expected": {
+        "at": "=",
+        "kind": "complex"
+      }
+    },
+    {
+      "command": "PATH=/tmp/evil ls",
+      "expected": {
+        "at": "=",
+        "kind": "complex"
+      }
+    },
+    {
+      "command": "find /var/log -name x -exec ls {} \\;",
+      "expected": {
+        "argv": [
+          "find",
+          "/var/log",
+          "-name",
+          "x",
+          "-exec",
+          "ls",
+          "{}",
+          ";"
+        ],
+        "kind": "argv"
+      }
+    },
+    {
+      "command": "echo '{a,b}' \"~\" a~b '#' a#b '!' --color=auto x:y",
+      "expected": {
+        "argv": [
+          "echo",
+          "{a,b}",
+          "~",
+          "a~b",
+          "#",
+          "a#b",
+          "!",
+          "--color=auto",
+          "x:y"
+        ],
+        "kind": "argv"
+      }
+    },
+    {
+      "command": "ls *.log /var/lo?/[ab]",
+      "expected": {
+        "argv": [
+          "ls",
+          "*.log",
+          "/var/lo?/[ab]"
+        ],
+        "at": "*",
+        "kind": "glob"
+      }
+    },
+    {
+      "command": "cat /etc/shado?",
+      "expected": {
+        "argv": [
+          "cat",
+          "/etc/shado?"
+        ],
+        "at": "?",
+        "kind": "glob"
+      }
+    },
+    {
+      "command": "cat /etc/[ps]hadow",
+      "expected": {
+        "argv": [
+          "cat",
+          "/etc/[ps]hadow"
+        ],
+        "at": "[",
+        "kind": "glob"
+      }
+    },
+    {
+      "command": "ls 'my dir'/*",
+      "expected": {
+        "argv": [
+          "ls",
+          "my dir/*"
+        ],
+        "at": "*",
+        "kind": "glob"
+      }
+    },
+    {
+      "command": "ls *.log; id",
+      "expected": {
+        "at": ";",
+        "kind": "complex"
+      }
+    },
+    {
+      "command": "{ id }",
+      "expected": {
+        "at": "{",
+        "kind": "complex"
+      }
+    },
+    {
+      "command": "ls '*.log' \"/var/lo?/[ab]\" \\*.txt '*'.log a\\?b \\[x] x\\{a,b} \"~\"/x",
+      "expected": {
+        "argv": [
+          "ls",
+          "*.log",
+          "/var/lo?/[ab]",
+          "*.txt",
+          "*.log",
+          "a?b",
+          "[x]",
+          "x{a,b}",
+          "~/x"
+        ],
+        "kind": "argv"
+      }
+    },
+    {
+      "command": "git show HEAD^ a] b} f~ x#y",
+      "expected": {
+        "argv": [
+          "git",
+          "show",
+          "HEAD^",
+          "a]",
+          "b}",
+          "f~",
+          "x#y"
+        ],
+        "kind": "argv"
+      }
+    },
+    {
       "command": "",
       "expected": {
         "kind": "empty"

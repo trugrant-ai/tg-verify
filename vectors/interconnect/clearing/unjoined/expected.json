@@ -1,0 +1,38 @@
+{
+  "amount_ours": 300,
+  "amount_theirs": 200,
+  "counts": {
+    "agreed": 1,
+    "mismatched": 0,
+    "one_sided_ours": 0,
+    "one_sided_theirs": 1,
+    "unjoined": 3
+  },
+  "lines": [
+    {
+      "class": "agreed",
+      "corr": "corr-0001",
+      "fields": []
+    },
+    {
+      "class": "one_sided_theirs",
+      "corr": "corr-0002",
+      "fields": []
+    },
+    {
+      "class": "unjoined",
+      "corr": "",
+      "fields": []
+    },
+    {
+      "class": "unjoined",
+      "corr": "corr-0002",
+      "fields": []
+    },
+    {
+      "class": "unjoined",
+      "corr": "corr-0002",
+      "fields": []
+    }
+  ]
+}

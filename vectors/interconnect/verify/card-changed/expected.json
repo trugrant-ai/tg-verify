@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-14T20:33:21.000Z",
+  "code": "bad_signature",
+  "exit": 1,
+  "reason": "interconnect_unverified",
+  "seen": false,
+  "status": false,
+  "stdout_prefix": "FAIL card bad_signature",
+  "to": "lab2"
+}

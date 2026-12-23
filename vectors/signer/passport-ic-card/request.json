@@ -1,0 +1,5 @@
+{
+  "body": "{\"exp\":\"2027-01-13T15:00:20.000Z\",\"iat\":\"2026-12-14T15:00:20.000Z\",\"interconnect_url\":\"https://lab1.example-tg.com\",\"key_size\":11,\"keys\":[{\"alg\":\"ECDSA-P256\",\"kid\":\"arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000002\",\"spki\":\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEidXi9L6O-_OqoeIgF4sfNxbrHNeU9Vk9tOgOc5zwYS4rYZ7SKL86BHNhEvdpvxpTzlgLnugqkyquJ-W1aNGAaQ\",\"valid_from_time\":\"2026-12-14T15:00:00.000Z\"}],\"kind\":\"partner_card\",\"org_name\":\"Acme Manufacturing\",\"tenant\":\"lab1\",\"v\":1}",
+  "tenant": "lab1",
+  "v": 1
+}

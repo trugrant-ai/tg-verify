@@ -1,0 +1,25 @@
+{
+  "answer": {
+    "data": {
+      "hits": [
+        {
+          "list": [
+            {
+              "acl": "group:finance",
+              "id": 1
+            },
+            {
+              "acl": [
+                "person:p_ana"
+              ],
+              "id": 6
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dropped": 6,
+  "kept": 2,
+  "unreadable": false
+}

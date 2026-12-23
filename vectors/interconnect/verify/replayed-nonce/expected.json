@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-14T20:33:21.000Z",
+  "code": "replay",
+  "exit": 1,
+  "reason": "interconnect_replay",
+  "seen": true,
+  "status": false,
+  "stdout_prefix": "FAIL request replay",
+  "to": "lab2"
+}

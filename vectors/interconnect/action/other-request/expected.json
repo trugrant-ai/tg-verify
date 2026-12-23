@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-14T20:33:21.000Z",
+  "code": "req_mismatch",
+  "exit": 1,
+  "reason": null,
+  "stdout_prefix": "FAIL action req_mismatch"
+}

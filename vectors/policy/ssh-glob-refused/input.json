@@ -1,0 +1,38 @@
+{
+  "action": {
+    "access": "write",
+    "agent_id": "a_billing_bot",
+    "chain": [],
+    "channel": "ssh",
+    "data_classes": [],
+    "llm": null,
+    "on_behalf_of": null,
+    "params": {
+      "argv": [
+        "ls",
+        "*.log"
+      ],
+      "command": "ls *.log",
+      "globs": true,
+      "raw": false
+    },
+    "server_or_service": "web-1",
+    "session_id": "s_7f3a",
+    "target": "web-1/deploy",
+    "tool_or_operation": "exec:ls",
+    "trace": null,
+    "volume": {
+      "bytes": 8,
+      "records": 0
+    }
+  },
+  "agent_state": {
+    "account_halted": false,
+    "on_behalf_of_groups": [],
+    "owner_groups": [],
+    "owner_lapsed": false,
+    "suspended": false
+  },
+  "counters": {},
+  "now": "2026-12-14T15:00:04.217Z"
+}
