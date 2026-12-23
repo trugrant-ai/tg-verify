@@ -1,0 +1,19 @@
+{
+  "approver_set": null,
+  "autonomy_applied": "act_on_own",
+  "hold_ttl_s": null,
+  "impact": {
+    "class": "change"
+  },
+  "limit_ids": [],
+  "mode": "enforce",
+  "outcome": "allow",
+  "reason": null,
+  "required": null,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-impact-tools"
+  ],
+  "suspend_agent": false
+}

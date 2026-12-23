@@ -1,0 +1,392 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "class": "read",
+        "confirmed_timeout_s": null,
+        "datastore": null,
+        "kind": "rpc",
+        "op": "get",
+        "operations": [],
+        "source": null,
+        "yang_paths": [
+          "/"
+        ]
+      },
+      "message": "<rpc xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\" message-id=\"101\"><get/></rpc>"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "confirmed_timeout_s": null,
+        "datastore": "running",
+        "kind": "rpc",
+        "op": "get-config",
+        "operations": [],
+        "source": null,
+        "yang_paths": [
+          "/ietf-interfaces:interfaces/interface=eth0"
+        ]
+      },
+      "message": "<rpc xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\" message-id=\"101\"><get-config><source><running/></source><filter type=\"subtree\"><interfaces xmlns=\"urn:ietf:params:xml:ns:yang:ietf-interfaces\"><interface><name>eth0</name></interface></interfaces></filter></get-config></rpc>"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "confirmed_timeout_s": null,
+        "datastore": "candidate",
+        "kind": "rpc",
+        "op": "get-config",
+        "operations": [],
+        "source": null,
+        "yang_paths": [
+          "xpath:/if:interfaces"
+        ]
+      },
+      "message": "<rpc xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\" message-id=\"101\"><get-config><source><candidate/></source><filter type=\"xpath\" select=\"/if:interfaces\"/></get-config></rpc>"
+    },
+    {
+      "expected": {
+        "class": "write",
+        "confirmed_timeout_s": null,
+        "datastore": "candidate",
+        "kind": "rpc",
+        "op": "edit-config",
+        "operations": [],
+        "source": null,
+        "yang_paths": [
+          "/ietf-interfaces:interfaces/interface=eth0/enabled",
+          "/ietf-interfaces:interfaces/interface=eth0/mtu"
+        ]
+      },
+      "message": "<rpc xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\" message-id=\"101\"><edit-config><target><candidate/></target><config><interfaces xmlns=\"urn:ietf:params:xml:ns:yang:ietf-interfaces\"><interface><name>eth0</name><mtu>9000</mtu><enabled>true</enabled></interface></interfaces></config></edit-config></rpc>"
+    },
+    {
+      "expected": {
+        "class": "write",
+        "confirmed_timeout_s": null,
+        "datastore": "running",
+        "kind": "rpc",
+        "op": "edit-config",
+        "operations": [
+          "default:replace",
+          "delete"
+        ],
+        "source": null,
+        "yang_paths": [
+          "/ietf-interfaces:interfaces/interface=eth1"
+        ]
+      },
+      "message": "<rpc xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\" message-id=\"101\"><edit-config><target><running/></target><default-operation>replace</default-operation><config xmlns:nc=\"urn:ietf:params:xml:ns:netconf:base:1.0\"><interfaces xmlns=\"urn:ietf:params:xml:ns:yang:ietf-interfaces\"><interface nc:operation=\"delete\"><name>eth1</name></interface></interfaces></config></edit-config></rpc>"
+    },
+    {
+      "expected": {
+        "class": "write",
+        "confirmed_timeout_s": null,
+        "datastore": "candidate",
+        "kind": "rpc",
+        "op": "edit-config",
+        "operations": [],
+        "source": null,
+        "yang_paths": [
+          "/openconfig-system:system/config/hostname"
+        ]
+      },
+      "message": "<rpc xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\" message-id=\"101\"><edit-config><target><candidate/></target><config><system xmlns=\"http://openconfig.net/yang/system\"><config><hostname>pe1</hostname></config></system></config></edit-config></rpc>"
+    },
+    {
+      "expected": {
+        "class": "write",
+        "confirmed_timeout_s": null,
+        "datastore": "startup",
+        "kind": "rpc",
+        "op": "copy-config",
+        "operations": [],
+        "source": "running",
+        "yang_paths": [
+          "/"
+        ]
+      },
+      "message": "<rpc xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\" message-id=\"101\"><copy-config><target><startup/></target><source><running/></source></copy-config></rpc>"
+    },
+    {
+      "expected": {
+        "class": "write",
+        "confirmed_timeout_s": null,
+        "datastore": "startup",
+        "kind": "rpc",
+        "op": "delete-config",
+        "operations": [],
+        "source": null,
+        "yang_paths": [
+          "/"
+        ]
+      },
+      "message": "<rpc xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\" message-id=\"101\"><delete-config><target><startup/></target></delete-config></rpc>"
+    },
+    {
+      "expected": {
+        "kind": "refused",
+        "reason": "netconf_denied"
+      },
+      "message": "<rpc xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\" message-id=\"101\"><delete-config><target><running/></target></delete-config></rpc>"
+    },
+    {
+      "expected": {
+        "class": "lock",
+        "confirmed_timeout_s": null,
+        "datastore": "candidate",
+        "kind": "rpc",
+        "op": "lock",
+        "operations": [],
+        "source": null,
+        "yang_paths": [
+          "/"
+        ]
+      },
+      "message": "<rpc xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\" message-id=\"101\"><lock><target><candidate/></target></lock></rpc>"
+    },
+    {
+      "expected": {
+        "class": "lock",
+        "confirmed_timeout_s": null,
+        "datastore": "candidate",
+        "kind": "rpc",
+        "op": "unlock",
+        "operations": [],
+        "source": null,
+        "yang_paths": [
+          "/"
+        ]
+      },
+      "message": "<rpc xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\" message-id=\"101\"><unlock><target><candidate/></target></unlock></rpc>"
+    },
+    {
+      "expected": {
+        "class": "write",
+        "confirmed_timeout_s": null,
+        "datastore": "running",
+        "kind": "rpc",
+        "op": "commit",
+        "operations": [],
+        "source": null,
+        "yang_paths": [
+          "/"
+        ]
+      },
+      "message": "<rpc xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\" message-id=\"101\"><commit/></rpc>"
+    },
+    {
+      "expected": {
+        "class": "write",
+        "confirmed_timeout_s": 600,
+        "datastore": "running",
+        "kind": "rpc",
+        "op": "commit",
+        "operations": [],
+        "source": null,
+        "yang_paths": [
+          "/"
+        ]
+      },
+      "message": "<rpc xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\" message-id=\"101\"><commit><confirmed/></commit></rpc>"
+    },
+    {
+      "expected": {
+        "class": "write",
+        "confirmed_timeout_s": 120,
+        "datastore": "running",
+        "kind": "rpc",
+        "op": "commit",
+        "operations": [],
+        "source": null,
+        "yang_paths": [
+          "/"
+        ]
+      },
+      "message": "<rpc xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\" message-id=\"101\"><commit><confirmed/><confirm-timeout>120</confirm-timeout></commit></rpc>"
+    },
+    {
+      "expected": {
+        "kind": "refused",
+        "reason": "netconf_unparsed"
+      },
+      "message": "<rpc xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\" message-id=\"101\"><commit><confirmed/><confirm-timeout>soon</confirm-timeout></commit></rpc>"
+    },
+    {
+      "expected": {
+        "class": "write",
+        "confirmed_timeout_s": null,
+        "datastore": "running",
+        "kind": "rpc",
+        "op": "cancel-commit",
+        "operations": [],
+        "source": null,
+        "yang_paths": [
+          "/"
+        ]
+      },
+      "message": "<rpc xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\" message-id=\"101\"><cancel-commit/></rpc>"
+    },
+    {
+      "expected": {
+        "class": "write",
+        "confirmed_timeout_s": null,
+        "datastore": "candidate",
+        "kind": "rpc",
+        "op": "discard-changes",
+        "operations": [],
+        "source": null,
+        "yang_paths": [
+          "/"
+        ]
+      },
+      "message": "<rpc xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\" message-id=\"101\"><discard-changes/></rpc>"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "confirmed_timeout_s": null,
+        "datastore": "candidate",
+        "kind": "rpc",
+        "op": "validate",
+        "operations": [],
+        "source": null,
+        "yang_paths": [
+          "/"
+        ]
+      },
+      "message": "<rpc xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\" message-id=\"101\"><validate><source><candidate/></source></validate></rpc>"
+    },
+    {
+      "expected": {
+        "kind": "close",
+        "message_id": "101"
+      },
+      "message": "<rpc xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\" message-id=\"101\"><close-session/></rpc>"
+    },
+    {
+      "expected": {
+        "kind": "refused",
+        "reason": "netconf_denied"
+      },
+      "message": "<rpc xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\" message-id=\"101\"><kill-session><session-id>4</session-id></kill-session></rpc>"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "confirmed_timeout_s": null,
+        "datastore": "operational",
+        "kind": "rpc",
+        "op": "get-data",
+        "operations": [],
+        "source": null,
+        "yang_paths": [
+          "/"
+        ]
+      },
+      "message": "<rpc xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\" message-id=\"101\"><get-data xmlns=\"urn:ietf:params:xml:ns:yang:ietf-netconf-nmda\" xmlns:ds=\"urn:ietf:params:xml:ns:yang:ietf-datastores\"><datastore>ds:operational</datastore></get-data></rpc>"
+    },
+    {
+      "expected": {
+        "class": "write",
+        "confirmed_timeout_s": null,
+        "datastore": "running",
+        "kind": "rpc",
+        "op": "edit-data",
+        "operations": [],
+        "source": null,
+        "yang_paths": [
+          "/ietf-interfaces:interfaces/interface=eth2/enabled"
+        ]
+      },
+      "message": "<rpc xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\" message-id=\"101\"><edit-data xmlns=\"urn:ietf:params:xml:ns:yang:ietf-netconf-nmda\" xmlns:ds=\"urn:ietf:params:xml:ns:yang:ietf-datastores\"><datastore>ds:running</datastore><config><interfaces xmlns=\"urn:ietf:params:xml:ns:yang:ietf-interfaces\"><interface><name>eth2</name><enabled>false</enabled></interface></interfaces></config></edit-data></rpc>"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "confirmed_timeout_s": null,
+        "datastore": null,
+        "kind": "rpc",
+        "op": "get-schema",
+        "operations": [],
+        "source": null,
+        "yang_paths": [
+          "schema:ietf-interfaces"
+        ]
+      },
+      "message": "<rpc xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\" message-id=\"101\"><get-schema xmlns=\"urn:ietf:params:xml:ns:yang:ietf-netconf-monitoring\"><identifier>ietf-interfaces</identifier></get-schema></rpc>"
+    },
+    {
+      "expected": {
+        "class": "read",
+        "confirmed_timeout_s": null,
+        "datastore": null,
+        "kind": "rpc",
+        "op": "create-subscription",
+        "operations": [],
+        "source": null,
+        "yang_paths": [
+          "stream:NETCONF"
+        ]
+      },
+      "message": "<rpc xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\" message-id=\"101\"><create-subscription xmlns=\"urn:ietf:params:xml:ns:netconf:notification:1.0\"/></rpc>"
+    },
+    {
+      "expected": {
+        "kind": "refused",
+        "reason": "netconf_unparsed"
+      },
+      "message": "<rpc xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\" message-id=\"101\"><reboot xmlns=\"urn:example:vendor\"/></rpc>"
+    },
+    {
+      "expected": {
+        "kind": "refused",
+        "reason": "netconf_unparsed"
+      },
+      "message": "<rpc message-id=\"1\"><get/></rpc>"
+    },
+    {
+      "expected": {
+        "kind": "refused",
+        "reason": "netconf_unparsed"
+      },
+      "message": "<rpc xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\"><get/></rpc>"
+    },
+    {
+      "expected": {
+        "kind": "refused",
+        "reason": "netconf_unparsed"
+      },
+      "message": "<rpc xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\" message-id=\"101\"><get/><get/></rpc>"
+    },
+    {
+      "expected": {
+        "kind": "refused",
+        "reason": "netconf_unparsed"
+      },
+      "message": "<!DOCTYPE rpc [<!ENTITY x \"y\">]><rpc xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\" message-id=\"101\"><get/></rpc>"
+    },
+    {
+      "expected": {
+        "kind": "refused",
+        "reason": "netconf_unparsed"
+      },
+      "message": "<rpc xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\" message-id=\"101\"><get><filter>&xxe;</filter></get></rpc>"
+    },
+    {
+      "expected": {
+        "kind": "refused",
+        "reason": "netconf_unparsed"
+      },
+      "message": "<rpc xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\" message-id=\"101\"><get-config><source><running/></source><filter><x:interfaces/></filter></get-config></rpc>"
+    },
+    {
+      "expected": {
+        "kind": "refused",
+        "reason": "netconf_unparsed"
+      },
+      "message": "<rpc xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\" message-id=\"101\"><edit-config><target><running/></target><default-operation>purge</default-operation><config/></edit-config></rpc>"
+    }
+  ]
+}

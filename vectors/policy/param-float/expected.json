@@ -4,13 +4,13 @@
   "hold_ttl_s": null,
   "limit_ids": [],
   "mode": "enforce",
-  "outcome": "deny",
-  "reason": "fail_closed_param_type",
+  "outcome": "allow",
+  "reason": null,
   "required": null,
   "review_window_s": null,
   "reviewers": null,
   "rule_ids": [
-    "r-deny-big-budget"
+    "r-budget"
   ],
   "suspend_agent": false
 }

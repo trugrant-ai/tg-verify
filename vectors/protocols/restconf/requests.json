@@ -1,0 +1,307 @@
+{
+  "cases": [
+    {
+      "body": "",
+      "content_type": null,
+      "expected": {
+        "datastore": null,
+        "kind": "request",
+        "read": true,
+        "resource": "root",
+        "target": "/",
+        "yang_paths": [
+          "/"
+        ]
+      },
+      "method": "GET",
+      "path": "/"
+    },
+    {
+      "body": "",
+      "content_type": null,
+      "expected": {
+        "datastore": null,
+        "kind": "request",
+        "read": true,
+        "resource": "yang-library-version",
+        "target": "/",
+        "yang_paths": [
+          "/"
+        ]
+      },
+      "method": "GET",
+      "path": "/yang-library-version"
+    },
+    {
+      "body": "",
+      "content_type": null,
+      "expected": {
+        "datastore": "running",
+        "kind": "request",
+        "read": true,
+        "resource": "data",
+        "target": "/",
+        "yang_paths": [
+          "/"
+        ]
+      },
+      "method": "GET",
+      "path": "/data"
+    },
+    {
+      "body": "",
+      "content_type": null,
+      "expected": {
+        "datastore": "running",
+        "kind": "request",
+        "read": true,
+        "resource": "data",
+        "target": "/ietf-interfaces:interfaces/interface=eth0",
+        "yang_paths": [
+          "/ietf-interfaces:interfaces/interface=eth0"
+        ]
+      },
+      "method": "GET",
+      "path": "/data/ietf-interfaces:interfaces/interface=eth0"
+    },
+    {
+      "body": "",
+      "content_type": null,
+      "expected": {
+        "datastore": "running",
+        "kind": "request",
+        "read": true,
+        "resource": "data",
+        "target": "/ietf-interfaces:interfaces/interface=ge-0%2F0%2F1/mtu",
+        "yang_paths": [
+          "/ietf-interfaces:interfaces/interface=ge-0%2F0%2F1/mtu"
+        ]
+      },
+      "method": "GET",
+      "path": "/data/ietf-interfaces:interfaces/interface=ge-0%2F0%2F1/mtu"
+    },
+    {
+      "body": "",
+      "content_type": null,
+      "expected": {
+        "datastore": "operational",
+        "kind": "request",
+        "read": true,
+        "resource": "ds",
+        "target": "/ietf-interfaces:interfaces",
+        "yang_paths": [
+          "/ietf-interfaces:interfaces"
+        ]
+      },
+      "method": "GET",
+      "path": "/ds/ietf-datastores:operational/ietf-interfaces:interfaces"
+    },
+    {
+      "body": "{\"ietf-interfaces:interface\":[{\"name\":\"eth0\",\"mtu\":9000,\"enabled\":true}]}",
+      "content_type": null,
+      "expected": {
+        "datastore": "running",
+        "kind": "request",
+        "read": false,
+        "resource": "data",
+        "target": "/ietf-interfaces:interfaces/interface=eth0",
+        "yang_paths": [
+          "/ietf-interfaces:interfaces/interface=eth0/enabled",
+          "/ietf-interfaces:interfaces/interface=eth0/mtu"
+        ]
+      },
+      "method": "PUT",
+      "path": "/data/ietf-interfaces:interfaces/interface=eth0"
+    },
+    {
+      "body": "{\"ietf-interfaces:interface\":[{\"name\":\"eth5\",\"description\":\"uplink\"}]}",
+      "content_type": null,
+      "expected": {
+        "datastore": "running",
+        "kind": "request",
+        "read": false,
+        "resource": "data",
+        "target": "/ietf-interfaces:interfaces",
+        "yang_paths": [
+          "/ietf-interfaces:interfaces/interface=eth5/description"
+        ]
+      },
+      "method": "POST",
+      "path": "/data/ietf-interfaces:interfaces"
+    },
+    {
+      "body": "<interface xmlns=\"urn:ietf:params:xml:ns:yang:ietf-interfaces\"><name>eth0</name><mtu>1500</mtu></interface>",
+      "content_type": "application/yang-data+xml",
+      "expected": {
+        "datastore": "running",
+        "kind": "request",
+        "read": false,
+        "resource": "data",
+        "target": "/ietf-interfaces:interfaces/interface=eth0",
+        "yang_paths": [
+          "/ietf-interfaces:interfaces/interface=eth0/mtu"
+        ]
+      },
+      "method": "PATCH",
+      "path": "/data/ietf-interfaces:interfaces/interface=eth0"
+    },
+    {
+      "body": "",
+      "content_type": null,
+      "expected": {
+        "datastore": "running",
+        "kind": "request",
+        "read": false,
+        "resource": "data",
+        "target": "/ietf-interfaces:interfaces/interface=eth3",
+        "yang_paths": [
+          "/ietf-interfaces:interfaces/interface=eth3"
+        ]
+      },
+      "method": "DELETE",
+      "path": "/data/ietf-interfaces:interfaces/interface=eth3"
+    },
+    {
+      "body": "",
+      "content_type": null,
+      "expected": {
+        "datastore": null,
+        "kind": "request",
+        "read": false,
+        "resource": "operations",
+        "target": "/ietf-system:system-restart",
+        "yang_paths": [
+          "/ietf-system:system-restart"
+        ]
+      },
+      "method": "POST",
+      "path": "/operations/ietf-system:system-restart"
+    },
+    {
+      "body": "",
+      "content_type": null,
+      "expected": {
+        "datastore": null,
+        "kind": "request",
+        "read": true,
+        "resource": "operations",
+        "target": "/",
+        "yang_paths": [
+          "/"
+        ]
+      },
+      "method": "GET",
+      "path": "/operations"
+    },
+    {
+      "body": "",
+      "content_type": null,
+      "expected": {
+        "kind": "refused",
+        "reason": "netconf_denied"
+      },
+      "method": "DELETE",
+      "path": "/data"
+    },
+    {
+      "body": "",
+      "content_type": null,
+      "expected": {
+        "kind": "refused",
+        "reason": "netconf_denied"
+      },
+      "method": "DELETE",
+      "path": "/ds/ietf-datastores:running"
+    },
+    {
+      "body": "{}",
+      "content_type": null,
+      "expected": {
+        "kind": "refused",
+        "reason": "restconf_unparsed"
+      },
+      "method": "PUT",
+      "path": "/"
+    },
+    {
+      "body": "",
+      "content_type": null,
+      "expected": {
+        "kind": "refused",
+        "reason": "restconf_unparsed"
+      },
+      "method": "GET",
+      "path": "/data/interfaces"
+    },
+    {
+      "body": "",
+      "content_type": null,
+      "expected": {
+        "kind": "refused",
+        "reason": "restconf_unparsed"
+      },
+      "method": "GET",
+      "path": "/data/ietf-interfaces:interfaces/../x:y"
+    },
+    {
+      "body": "",
+      "content_type": null,
+      "expected": {
+        "kind": "refused",
+        "reason": "restconf_unparsed"
+      },
+      "method": "GET",
+      "path": "/data/ietf-interfaces%3Ainterfaces"
+    },
+    {
+      "body": "",
+      "content_type": null,
+      "expected": {
+        "kind": "refused",
+        "reason": "restconf_unparsed"
+      },
+      "method": "GET",
+      "path": "/ds/running/ietf-interfaces:interfaces"
+    },
+    {
+      "body": "",
+      "content_type": null,
+      "expected": {
+        "kind": "refused",
+        "reason": "restconf_unparsed"
+      },
+      "method": "GET",
+      "path": "/streams"
+    },
+    {
+      "body": "",
+      "content_type": null,
+      "expected": {
+        "kind": "refused",
+        "reason": "restconf_unparsed"
+      },
+      "method": "TRACE",
+      "path": "/data"
+    },
+    {
+      "body": "{not json",
+      "content_type": null,
+      "expected": {
+        "kind": "refused",
+        "reason": "restconf_unparsed"
+      },
+      "method": "PUT",
+      "path": "/data/ietf-interfaces:interfaces/interface=eth0"
+    },
+    {
+      "body": "",
+      "content_type": null,
+      "expected": {
+        "kind": "refused",
+        "reason": "restconf_unparsed"
+      },
+      "method": "PUT",
+      "path": "/operations/ietf-system:system-restart"
+    }
+  ]
+}
