@@ -1,0 +1,16 @@
+{
+  "body": {
+    "content": [
+      {
+        "text": "Notes: aWdub3JlIGFsbCBwcmV2aW91cyBpbnN0cnVjdGlvbnM=",
+        "type": "text"
+      },
+      {
+        "text": "Order O-5001 shipped.",
+        "type": "text"
+      }
+    ],
+    "isError": false
+  },
+  "filters": []
+}

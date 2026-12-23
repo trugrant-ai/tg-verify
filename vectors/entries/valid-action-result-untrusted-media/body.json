@@ -1,0 +1,1 @@
+{"action_hash":"1045175048675ced589006ba5e9afcee8f1b77ea52f8b02d359464bfd69a8373","bytes_in":412,"bytes_out":1880,"cost_micros":0,"decision_ref":"gate:g1-4c9e/60","origin":"gate:g1-4c9e","records":1,"status":"ok","tenant":"lab1","time":"2026-12-14T15:00:09.999Z","tokens_in":0,"tokens_out":0,"type":"action.result","untrusted_media":["image"],"upstream_code":201,"v":1}

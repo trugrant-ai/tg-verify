@@ -1,0 +1,28 @@
+{
+  "action": "stripped",
+  "body": {
+    "content": [
+      {
+        "text": "[removed:suspected-instruction]",
+        "type": "text"
+      },
+      {
+        "text": "Order O-5001 shipped.",
+        "type": "text"
+      }
+    ],
+    "isError": false
+  },
+  "decoded": [
+    "base64"
+  ],
+  "filter_ids": [],
+  "hits": [
+    {
+      "count": 1,
+      "pattern_id": "ignore-instructions",
+      "severity": "high"
+    }
+  ],
+  "pack": "ip-2"
+}
