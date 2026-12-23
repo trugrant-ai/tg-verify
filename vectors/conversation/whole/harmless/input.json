@@ -1,0 +1,17 @@
+{
+  "endpoint": "messages",
+  "request": {
+    "max_tokens": 5,
+    "messages": [
+      {
+        "content": "What is the weather",
+        "role": "user"
+      },
+      {
+        "content": "in Paris tomorrow?",
+        "role": "user"
+      }
+    ],
+    "model": "m"
+  }
+}

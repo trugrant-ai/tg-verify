@@ -1,0 +1,8 @@
+{
+  "high": true,
+  "patterns": [
+    "test-string"
+  ],
+  "split": false,
+  "turns": 1
+}

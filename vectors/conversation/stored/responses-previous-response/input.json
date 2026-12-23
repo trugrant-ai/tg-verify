@@ -1,0 +1,8 @@
+{
+  "endpoint": "responses",
+  "request": {
+    "input": "hi",
+    "model": "m",
+    "previous_response_id": "resp_1"
+  }
+}

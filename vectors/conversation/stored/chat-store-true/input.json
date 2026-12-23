@@ -1,0 +1,8 @@
+{
+  "endpoint": "chat.completions",
+  "request": {
+    "messages": [],
+    "model": "m",
+    "store": true
+  }
+}

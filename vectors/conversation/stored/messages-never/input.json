@@ -1,0 +1,8 @@
+{
+  "endpoint": "messages",
+  "request": {
+    "max_tokens": 5,
+    "messages": [],
+    "model": "m"
+  }
+}

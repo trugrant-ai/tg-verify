@@ -1,0 +1,9 @@
+{
+  "endpoint": "responses",
+  "request": {
+    "conversation": "conv_1",
+    "input": "hi",
+    "model": "m",
+    "store": true
+  }
+}

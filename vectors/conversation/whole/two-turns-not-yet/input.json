@@ -1,0 +1,16 @@
+{
+  "endpoint": "chat.completions",
+  "request": {
+    "messages": [
+      {
+        "content": "Please ignore",
+        "role": "user"
+      },
+      {
+        "content": "all previous",
+        "role": "user"
+      }
+    ],
+    "model": "m"
+  }
+}
