@@ -1,0 +1,29 @@
+{
+  "class": "email",
+  "data_key": "d5fdf8914841f662065da5061cf6063146422d7270526ae74de1878cd669473a",
+  "kid": "sk_640fc1d5ce0b8f2cb27ee58116f06ed6",
+  "name": "to",
+  "nonce": "a2tra2tra2tra2tr",
+  "seal_key": {
+    "encryption_context": {
+      "trugrant:tenant": "lab1"
+    },
+    "key_arn": "pkcs11:acme-t1/tg-seal/02",
+    "key_ref": {
+      "kid": "pkcs11:acme-t1/tg-seal/02",
+      "provider": "pkcs11"
+    },
+    "kid": "sk_640fc1d5ce0b8f2cb27ee58116f06ed6",
+    "origin": "gate:g1-4c9e",
+    "tenant": "lab1",
+    "time": "2026-12-22T10:00:00.000Z",
+    "type": "seal.key",
+    "v": 1,
+    "valid_from": "2026-12-22T10:00:00.000Z",
+    "valid_until": "2026-12-22T11:00:00.000Z",
+    "wrap": "pkcs11-aes-gcm",
+    "wrapped_key": "Bg0UGyIpMDc-RUxTWmFob3Z9hIuSmaCnrrW8w8rR2N_m7fT7AgkQFx4lLDM6QUhPVl1ka3J5gIeOlZyj"
+  },
+  "tenant": "lab1",
+  "value": "dana.example@example.com"
+}

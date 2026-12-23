@@ -1,0 +1,1 @@
+{"detail":"manifest.sig does not verify with the release key","manifest_sha256":"45b4c997d653943ca401268d1d2606c07c12cc035c88747550e0a8173dad764d","origin":"mandate:m1-7b2d","person_id":"p_dee","reason":"bad_signature","tenant":"lab1","time":"2026-12-14T15:00:09.982Z","type":"update.refused","v":1,"version":"0.3.0"}
