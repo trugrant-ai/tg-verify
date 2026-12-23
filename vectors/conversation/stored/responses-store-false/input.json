@@ -1,0 +1,8 @@
+{
+  "endpoint": "responses",
+  "request": {
+    "input": "hi",
+    "model": "m",
+    "store": false
+  }
+}

@@ -54,6 +54,7 @@
     "limit_rate": "a rate limit for this agent is reached",
     "limit_session": "a limit for this session is reached",
     "limit_volume": "a volume limit for this agent is reached",
+    "llm_stored_conversation": "this model call keeps the conversation at the model provider, which this agent may not do",
     "llm_tool_denied": "this model call asks for an endpoint, field or provider tool that is not allowed",
     "local_field_missing": "this tool call leaves out an argument TruGrant needs to check it",
     "mandate_exhausted": "the task mandate's call or record count is used up",

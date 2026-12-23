@@ -1,0 +1,8 @@
+{
+  "high": true,
+  "patterns": [
+    "ignore-instructions"
+  ],
+  "split": true,
+  "turns": 3
+}

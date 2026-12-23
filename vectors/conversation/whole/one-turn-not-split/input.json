@@ -1,0 +1,7 @@
+{
+  "endpoint": "responses",
+  "request": {
+    "input": "TG-INJECTION-TEST-0001 here",
+    "model": "m"
+  }
+}
