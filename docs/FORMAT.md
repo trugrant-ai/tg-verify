@@ -10,7 +10,7 @@
 This is the published format that tg-verify reads: an export file and a public-keys file. It is
 sections 3 to 7, 10 and 11 of the TruGrant interface contract, version 1.7, copied word for word,
 plus the lab note in 19.1, the report rules in 20.1, 20.2, 20.23 and 20.61, the distrust rules of
-20.210 a, the RS256 passkey rules of
+20.211 a, the RS256 passkey rules of
 version 1.9 (20.20, in 3.4 and 3.6 below), and the transparency log's optional check V5 of
 version 1.37 (20.145). Section numbers inside the text, such as "plan 6.4" or "8.4", point to
 the TruGrant design plan and to other contract sections that are not published here. The
@@ -566,7 +566,7 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
      tenant's Gate still decides every call. A passport is not reissued for a suspended or
      retired agent; relying parties that need revocation sooner than the 24 hours check the
      status list.
-20.210 a A key not trusted after a time, as a verifier needs it (contract 1.197; vectors 1.144).
+20.211 a A key not trusted after a time, as a verifier needs it (contract 1.198; vectors 1.145).
   a) A key.change "change" may carry "distrust": [{"kid", "after" (time), "reason": "lost" |
      "stolen" | "suspected"}] (absent or [] = none). Well formed when it is a list of objects
      with exactly those three members, each kid once and in the same change's
@@ -810,13 +810,13 @@ Layout (`bad_order`):
   3. For each signature: a `kid` not in force gives `key_not_in_force`. A signature that
      does not check gives `bad_signature`.
   4. Then, every key in force without a valid signature gives `missing_signature`.
-  With a distrust (contract 20.210 a), step 2 uses the keys of 20.210 a (b) and (c): a
+  With a distrust (contract 20.211 a), step 2 uses the keys of 20.211 a (b) and (c): a
   malformed distrust gives `bad_distrust` before any checkpoint is checked.
 - Once every checkpoint passes, the custody notes of contract 20.61 b go into `notes`, one
   per run of checkpoints whose customer keys in force all say custody `free` (`Not for
   production: checkpoints N1..N2 signed with Free keys`) or all say `managed`
   (`TruGrant-managed keys: checkpoints N1..N2`), N1 and N2 being checkpoint sizes; then one
-  note per distrust (20.210 a d).
+  note per distrust (20.211 a d).
 
 ## V-5. V3
 

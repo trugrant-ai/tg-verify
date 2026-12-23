@@ -475,7 +475,7 @@ fn v2(ex: &Export, pk: &J, out: &mut Outcome) -> R<()> {
         let s = c.size.saturating_sub(1);
         ensure!(c.prev == p.map(|p| p.hash) =>
             fail("V2", s, "prev_mismatch", "prev is not the hash of the checkpoint before"));
-        // 20.210 a: a distrusting change's covering checkpoint is signed by the keys it adds, not
+        // 20.211 a: a distrusting change's covering checkpoint is signed by the keys it adds, not
         // the distrusted one; before it, a distrusted key's signature after its time is skipped.
         let b = p.map_or(1, |p| p.size);
         let time = parse(&c.text).map_or(0, |v| time_ms(v.str("time").unwrap_or("")));
@@ -538,7 +538,7 @@ fn v2(ex: &Export, pk: &J, out: &mut Outcome) -> R<()> {
 
 type Distrust<'a> = (u64, &'a str, &'a str, &'a str, Vec<(String, String)>);
 
-/// FORMAT.md 20.210 a: each distrust (seq, kid, after, reason, the keys its change adds), checked.
+/// FORMAT.md 20.211 a: each distrust (seq, kid, after, reason, the keys its change adds), checked.
 fn distrusts(ex: &Export) -> R<Vec<Distrust<'_>>> {
     let mut out: Vec<Distrust> = vec![];
     for e in ex.prelude.iter().filter(|e| e.v.str("type") == Some("key.change")) {

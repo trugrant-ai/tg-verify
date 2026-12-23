@@ -9,7 +9,7 @@ fn field<'a>(json: &'a str, key: &str) -> Option<&'a str> {
     json.lines().find_map(|l| l.strip_prefix(&pat)).map(|v| v.trim_end_matches(','))
 }
 
-/// Every "V3 not applicable...", "Recoveries: ...", custody (20.61 b) and distrust (20.210 a) note in a JSON
+/// Every "V3 not applicable...", "Recoveries: ...", custody (20.61 b) and distrust (20.211 a) note in a JSON
 /// text, in order.
 fn v3_notes(json: &str) -> Vec<&str> {
     const PREFIXES: [&str; 5] = [

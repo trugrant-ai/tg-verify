@@ -31,7 +31,7 @@ Keys not trusted after a time (1.12.0): when a signing key is lost or stolen, th
 replaces it can say the old key is not trusted after a stated time. The checkpoint covering that
 change is signed by the new key, a checkpoint the old key signed after that time is not counted
 (the next checkpoint covers its entries), and the report says so in one note per key. FORMAT.md
-20.210 a.
+20.211 a.
 
 Agent passports (1.11.0): a passport is the signed summary of what one agent may do (its
 owner, purpose, autonomy, allowed servers, tools, targets and holds, limits, and the rules

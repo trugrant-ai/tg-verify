@@ -32,7 +32,7 @@ fn doc(data: &[u8], kind: &str, at: &'static str, pk: &J) -> Result<J, E> {
         return fail("tenant_mismatch", "the public-keys file is for another tenant".into());
     }
     let from = |k: &J| k.str("valid_from_time").is_some_and(|f| f <= iat);
-    // FORMAT.md 20.210 a: not live after its not-trusted time either.
+    // FORMAT.md 20.211 a: not live after its not-trusted time either.
     let until = |k: &J| {
         k.str("retired_time").is_none_or(|r| iat < r) && k.str("not_trusted_after").is_none_or(|n| iat <= n)
     };
