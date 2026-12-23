@@ -1,0 +1,19 @@
+{
+  "grant": {
+    "agent_id": "a_billing_bot",
+    "approved_at": "2026-12-14T15:02:00.000Z",
+    "approved_by": "p_ben",
+    "calls": 1,
+    "exception_id": "x_del",
+    "params": {
+      "repo": "acme/old*"
+    },
+    "policy_id": "ep-deletes",
+    "requested_by": "p_owner",
+    "server": "github",
+    "target": "acme/old",
+    "tool": "delete_repo",
+    "until": "2026-12-14T15:21:00.000Z"
+  },
+  "ok": true
+}

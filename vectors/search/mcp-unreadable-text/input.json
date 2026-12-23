@@ -1,0 +1,28 @@
+{
+  "answer": {
+    "content": [
+      {
+        "text": "Holiday calendar",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "results": []
+    }
+  },
+  "kind": "mcp",
+  "mark": {
+    "acl_field": "allowed",
+    "passages_path": "$.results",
+    "rights": "passage_acl"
+  },
+  "person": {
+    "groups": [
+      "staff",
+      "finance"
+    ],
+    "idp_sub": "ana@idp",
+    "person_id": "p_ana"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-14T20:33:21.000Z",
+  "code": "revoked",
+  "exit": 1,
+  "reason": "interconnect_unverified",
+  "seen": false,
+  "status": true,
+  "stdout_prefix": "FAIL status revoked",
+  "to": "lab2"
+}

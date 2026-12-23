@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-14T20:33:21.000Z",
+  "code": null,
+  "exit": 0,
+  "reason": null,
+  "seen": false,
+  "status": true,
+  "stdout": "PASS interconnect from=lab1 agent=a_buyer agreement=ic_7f3a corr=corr-0001",
+  "to": "lab2"
+}

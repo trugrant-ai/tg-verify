@@ -1,0 +1,5 @@
+{
+  "body": "{\"agreement_id\":\"ic_7f3a\",\"count\":1,\"iat\":\"2026-12-15T16:00:00.000Z\",\"key_size\":11,\"kind\":\"ic_legs\",\"lines\":[{\"act_hash\":\"604530832d7434f552ae9a8024f83a37c44500418e347d2c2b8f07fecfe4440c\",\"amount\":100,\"corr\":\"corr-0001\",\"disposition\":\"allowed\",\"req_hash\":\"449fe7d0776e523ad7a7f117e73657918bea79cb0a6c081d49cf41ef84924c00\",\"t\":\"2026-12-14T20:33:20.000Z\",\"units\":1}],\"period\":{\"from\":\"2026-12-15T00:00:00.000Z\",\"to\":\"2026-12-16T00:00:00.000Z\"},\"prev_file_hash\":null,\"sum\":100,\"tenant\":\"lab1\",\"v\":1}",
+  "tenant": "lab1",
+  "v": 1
+}

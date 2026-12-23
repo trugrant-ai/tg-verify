@@ -1,0 +1,39 @@
+{
+  "answer": {
+    "content": [
+      {
+        "text": "{\"results\":[{\"allowed\":[\"group:staff\"],\"id\":\"d-1\",\"text\":\"Holiday calendar\"},{\"allowed\":[\"group:finance\"],\"id\":\"d-2\",\"text\":\"Q4 forecast\"},{\"allowed\":[\"user:ana@idp\"],\"id\":\"d-4\",\"text\":\"Ana's review\"}]}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "results": [
+        {
+          "allowed": [
+            "group:staff"
+          ],
+          "id": "d-1",
+          "text": "Holiday calendar"
+        },
+        {
+          "allowed": [
+            "group:finance"
+          ],
+          "id": "d-2",
+          "text": "Q4 forecast"
+        },
+        {
+          "allowed": [
+            "user:ana@idp"
+          ],
+          "id": "d-4",
+          "text": "Ana's review"
+        }
+      ]
+    }
+  },
+  "dropped": 2,
+  "kept": 6,
+  "unreadable": false
+}

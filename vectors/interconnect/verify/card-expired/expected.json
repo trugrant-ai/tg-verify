@@ -1,0 +1,10 @@
+{
+  "at": "2027-01-13T15:00:10.000Z",
+  "code": "expired",
+  "exit": 1,
+  "reason": "interconnect_unverified",
+  "seen": false,
+  "status": false,
+  "stdout_prefix": "FAIL card expired",
+  "to": "lab2"
+}

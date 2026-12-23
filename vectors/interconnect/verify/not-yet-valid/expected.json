@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-14T20:32:49.000Z",
+  "code": "not_yet_valid",
+  "exit": 1,
+  "reason": "interconnect_unverified",
+  "seen": false,
+  "status": false,
+  "stdout_prefix": "FAIL request not_yet_valid",
+  "to": "lab2"
+}

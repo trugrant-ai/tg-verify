@@ -1,0 +1,23 @@
+{
+  "answer": {
+    "results": [
+      {
+        "allowed": [
+          "group:staff"
+        ],
+        "id": "d-1",
+        "text": "Holiday calendar"
+      },
+      {
+        "allowed": [
+          "group:finance"
+        ],
+        "id": "d-2",
+        "text": "Q4 forecast"
+      }
+    ]
+  },
+  "dropped": 0,
+  "kept": 2,
+  "unreadable": false
+}

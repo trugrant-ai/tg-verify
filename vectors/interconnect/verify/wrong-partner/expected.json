@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-14T20:33:21.000Z",
+  "code": "wrong_partner",
+  "exit": 1,
+  "reason": "interconnect_unverified",
+  "seen": false,
+  "status": false,
+  "stdout_prefix": "FAIL request wrong_partner",
+  "to": "lab3"
+}

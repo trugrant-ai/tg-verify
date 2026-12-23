@@ -1,0 +1,34 @@
+{
+  "answer": {
+    "results": [
+      {
+        "allowed": [
+          "group:staff"
+        ],
+        "id": "d-1",
+        "text": "Holiday calendar"
+      },
+      {
+        "allowed": [
+          "group:finance"
+        ],
+        "id": "d-2",
+        "text": "Q4 forecast"
+      }
+    ]
+  },
+  "kind": "http",
+  "mark": {
+    "acl_field": "allowed",
+    "passages_path": "$.results",
+    "rights": "passage_acl"
+  },
+  "person": {
+    "groups": [
+      "staff",
+      "finance"
+    ],
+    "idp_sub": "ana@idp",
+    "person_id": "p_ana"
+  }
+}

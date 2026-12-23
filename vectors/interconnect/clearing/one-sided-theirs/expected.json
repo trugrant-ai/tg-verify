@@ -1,0 +1,28 @@
+{
+  "amount_ours": 200,
+  "amount_theirs": 300,
+  "counts": {
+    "agreed": 2,
+    "mismatched": 0,
+    "one_sided_ours": 0,
+    "one_sided_theirs": 1,
+    "unjoined": 0
+  },
+  "lines": [
+    {
+      "class": "agreed",
+      "corr": "corr-0001",
+      "fields": []
+    },
+    {
+      "class": "agreed",
+      "corr": "corr-0002",
+      "fields": []
+    },
+    {
+      "class": "one_sided_theirs",
+      "corr": "corr-0003",
+      "fields": []
+    }
+  ]
+}

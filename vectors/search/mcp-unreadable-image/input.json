@@ -1,0 +1,26 @@
+{
+  "answer": {
+    "content": [
+      {
+        "data": "AA==",
+        "mimeType": "image/png",
+        "type": "image"
+      }
+    ],
+    "isError": false
+  },
+  "kind": "mcp",
+  "mark": {
+    "acl_field": "allowed",
+    "passages_path": "$.results",
+    "rights": "passage_acl"
+  },
+  "person": {
+    "groups": [
+      "staff",
+      "finance"
+    ],
+    "idp_sub": "ana@idp",
+    "person_id": "p_ana"
+  }
+}
