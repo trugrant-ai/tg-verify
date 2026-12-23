@@ -1,0 +1,27 @@
+{
+  "body": {
+    "contents": [
+      {
+        "parts": [
+          {
+            "fileData": {
+              "fileUri": "gs://acme-media/f.png",
+              "mimeType": "image/png"
+            }
+          },
+          {
+            "fileData": {
+              "fileUri": "http://img.example.com/g.png",
+              "mimeType": "image/png"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "media_hosts": [
+    "img.example.com",
+    "*.cdn.example.com",
+    "acme-media"
+  ]
+}

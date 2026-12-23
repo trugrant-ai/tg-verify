@@ -1,0 +1,25 @@
+{
+  "body": {
+    "max_tokens": 10,
+    "messages": [
+      {
+        "content": [
+          {
+            "source": {
+              "type": "url",
+              "url": "https://eu.cdn.example.com/c.png"
+            },
+            "type": "image"
+          }
+        ],
+        "role": "user"
+      }
+    ],
+    "model": "m"
+  },
+  "media_hosts": [
+    "img.example.com",
+    "*.cdn.example.com",
+    "acme-media"
+  ]
+}

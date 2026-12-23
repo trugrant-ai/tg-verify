@@ -1,0 +1,9 @@
+{
+  "llm_media": [
+    {
+      "host": "img.example.com",
+      "why": "carries_data"
+    }
+  ],
+  "refused": "media: img.example.com carries_data"
+}

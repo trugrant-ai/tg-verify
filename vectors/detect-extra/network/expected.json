@@ -1,0 +1,19 @@
+{
+  "detectors": [
+    "network_address"
+  ],
+  "spans": [
+    {
+      "detector": "network_address",
+      "text": "192.168.0.10"
+    },
+    {
+      "detector": "network_address",
+      "text": "2001:db8::1"
+    },
+    {
+      "detector": "network_address",
+      "text": "00:1A:2B:3C:4D:5E"
+    }
+  ]
+}

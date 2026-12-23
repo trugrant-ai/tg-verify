@@ -2,6 +2,7 @@
 //! the 2,000-line count is the verifier alone).
 #![allow(dead_code)]
 
+#[macro_use]
 #[path = "../src/check.rs"]
 mod check;
 #[path = "../src/crypto.rs"]

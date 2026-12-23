@@ -1,0 +1,28 @@
+{
+  "body": {
+    "messages": [
+      {
+        "content": "hi",
+        "role": "user"
+      }
+    ],
+    "model": "m",
+    "tools": [
+      {
+        "function": {
+          "name": "f",
+          "parameters": {
+            "properties": {
+              "image_url": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "type": "function"
+      }
+    ]
+  },
+  "media_hosts": []
+}

@@ -1,0 +1,15 @@
+{
+  "approvals_checked": 3,
+  "check": null,
+  "checkpoints_checked": 4,
+  "code": null,
+  "entries_checked": 30,
+  "exit": 0,
+  "line": null,
+  "notes": [
+    "Not trusted after 2026-12-14T15:00:01.000Z: arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000001 (stolen, key.change seq=16); checkpoints not counted: 1"
+  ],
+  "result": "PASS",
+  "seq": null,
+  "stdout": "PASS tenant=lab1 entries=0..29 checkpoints=4 approvals=3"
+}

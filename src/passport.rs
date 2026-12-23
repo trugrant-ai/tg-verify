@@ -12,9 +12,8 @@ fn doc(data: &[u8], kind: &str, at: &'static str, pk: &J) -> Result<J, E> {
     let no = |c, m: String| (2, at, c, m);
     let d = std::str::from_utf8(data).ok().and_then(|t| parse(t.trim_end()).ok()).filter(J::is_obj);
     let d = d.ok_or_else(|| no("bad_encoding", "not a JSON object".into()))?;
-    if d.str("format") != Some("trugrant-passport") || d.int("v") != Some(1) {
-        return Err(no("unsupported_version", "format or v".into()));
-    }
+    ensure!(d.str("format") == Some("trugrant-passport") && d.int("v") == Some(1) =>
+        no("unsupported_version", "format or v".into()));
     let text = d.str("body").filter(|t| is_jcs(t)).unwrap_or("");
     let b = parse(text).unwrap_or(J::Null);
     let (iat, exp, s) =
@@ -25,16 +24,18 @@ fn doc(data: &[u8], kind: &str, at: &'static str, pk: &J) -> Result<J, E> {
     };
     let times = is_time(iat) && is_time(exp) && iat < exp;
     let shaped = fields && times && b.int("v") == Some(1) && b.str("kind") == Some(kind) && s("tenant");
-    if !(shaped && b.uint("key_size").is_some()) {
-        return Err(no("bad_encoding", format!("body is not JCS with the {kind} fields")));
-    }
+    ensure!(shaped && b.uint("key_size").is_some() =>
+        no("bad_encoding", format!("body is not JCS with the {kind} fields")));
     let sigs = sigs(0, &d, "sigs", false).map_err(|f| no(f.code, f.message))?;
     let fail = |c, m: String| Err((1, at, c, m));
     if pk.str("tenant") != b.str("tenant") {
         return fail("tenant_mismatch", "the public-keys file is for another tenant".into());
     }
     let from = |k: &J| k.str("valid_from_time").is_some_and(|f| f <= iat);
-    let until = |k: &J| k.str("retired_time").is_none_or(|r| iat < r);
+    // FORMAT.md 20.210 a: not live after its not-trusted time either.
+    let until = |k: &J| {
+        k.str("retired_time").is_none_or(|r| iat < r) && k.str("not_trusted_after").is_none_or(|n| iat <= n)
+    };
     let live: Vec<&J> =
         pk.arr("customer_keys").unwrap_or(&[]).iter().filter(|k| from(k) && until(k)).collect();
     let msg = [b"TG-PASSPORT-V1\n".as_slice(), text.as_bytes()].concat();
@@ -53,16 +54,12 @@ fn doc(data: &[u8], kind: &str, at: &'static str, pk: &J) -> Result<J, E> {
         k => fail("missing_signature", format!("no signature by {}", k.flatten().unwrap_or("any key"))),
     }
 }
-
 /// Fails unless iat - 5 min <= now < exp.
 fn window(b: &J, at: &'static str, now: i64) -> Result<(), E> {
     let t = |k| b.str(k).unwrap_or("");
-    if now >= time_ms(t("exp")) {
-        return Err((1, at, "expired", format!("expired at {}", t("exp"))));
-    }
-    if now + 300_000 < time_ms(t("iat")) {
-        return Err((1, at, "not_yet_valid", format!("issued at {}, after the time checked", t("iat"))));
-    }
+    ensure!(now < time_ms(t("exp")), (1, at, "expired", format!("expired at {}", t("exp"))));
+    ensure!(now + 300_000 >= time_ms(t("iat")) =>
+        (1, at, "not_yet_valid", format!("issued at {}, after the time checked", t("iat"))));
     Ok(())
 }
 

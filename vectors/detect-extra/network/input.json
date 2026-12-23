@@ -1,0 +1,6 @@
+{
+  "detectors": [
+    "network_address"
+  ],
+  "text": "ip 192.168.0.10, v6 2001:db8::1, mac 00:1A:2B:3C:4D:5E, version 1.2.3.4.5, at 12:30:45"
+}

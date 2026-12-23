@@ -1,0 +1,10 @@
+{
+  "detectors": [
+    "health_id",
+    "national_id",
+    "bank_account",
+    "network_address",
+    "source_code"
+  ],
+  "text": "NPI 1234567890, SIN 130-692-545, CPF 529.982.247-26, IBAN DE89 3704 0044 0532 0130 01, routing 021000022"
+}

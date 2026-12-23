@@ -9,7 +9,8 @@
 
 This is the published format that tg-verify reads: an export file and a public-keys file. It is
 sections 3 to 7, 10 and 11 of the TruGrant interface contract, version 1.7, copied word for word,
-plus the lab note in 19.1, the report rules in 20.1, 20.2, 20.23 and 20.61, the RS256 passkey rules of
+plus the lab note in 19.1, the report rules in 20.1, 20.2, 20.23 and 20.61, the distrust rules of
+20.210 a, the RS256 passkey rules of
 version 1.9 (20.20, in 3.4 and 3.6 below), and the transparency log's optional check V5 of
 version 1.37 (20.145). Section numbers inside the text, such as "plan 6.4" or "8.4", point to
 the TruGrant design plan and to other contract sections that are not published here. The
@@ -565,6 +566,28 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
      tenant's Gate still decides every call. A passport is not reissued for a suspended or
      retired agent; relying parties that need revocation sooner than the 24 hours check the
      status list.
+20.210 a A key not trusted after a time, as a verifier needs it (contract 1.196; vectors 1.144).
+  a) A key.change "change" may carry "distrust": [{"kid", "after" (time), "reason": "lost" |
+     "stolen" | "suspected"}] (absent or [] = none). Well formed when it is a list of objects
+     with exactly those three members, each kid once and in the same change's
+     retire_customer_kids, each after a 3.3 time not later than the entry's time; otherwise
+     V2 fails bad_distrust at the key.change's seq (after the key_mismatch checks, before the
+     checkpoints).
+  b) Keys that sign a checkpoint C (7.4 amended): the keys in force by 7.4, less every kid a
+     distrust names in a key.change at P.size <= seq < C.size, plus the keys added by each of
+     those changes (P the checkpoint before C; for the first checkpoint P.size = 1). So the
+     checkpoint covering a distrusting change is signed by the new keys, not by the
+     distrusted key.
+  c) Not counted: for a distrust (kid D, after T) in a key.change at seq n, a checkpoint C
+     with C.size <= n whose time is later than T and for which D is in (b)'s set does not
+     need D: D leaves the set and a signature by D on C is skipped (neither checked nor
+     counted). Such a checkpoint is still covered by the later checkpoints that chain to it;
+     an export that holds the change holds the checkpoint covering it.
+  d) Notes: after the custody notes (20.61 b), one per distrust in key.change order: "Not
+     trusted after <T>: <kid> (<reason>, key.change seq=<n>); checkpoints not counted: <k>".
+  e) Passports (20.144 d): a customer key in the public-keys file may carry
+     "not_trusted_after" (time); the key is in force at T only when also T <=
+     not_trusted_after.
 20.145 Public transparency log, as a verifier needs it (contract 1.37, o 1.146; parts e, f, g, l,
   m and n are about TruGrant's services and are left out here).
   a) Hashes (all SHA-256; "||" is byte concatenation; hour and times are 3.3 text bytes):
@@ -787,10 +810,13 @@ Layout (`bad_order`):
   3. For each signature: a `kid` not in force gives `key_not_in_force`. A signature that
      does not check gives `bad_signature`.
   4. Then, every key in force without a valid signature gives `missing_signature`.
+  With a distrust (contract 20.210 a), step 2 uses the keys of 20.210 a (b) and (c): a
+  malformed distrust gives `bad_distrust` before any checkpoint is checked.
 - Once every checkpoint passes, the custody notes of contract 20.61 b go into `notes`, one
   per run of checkpoints whose customer keys in force all say custody `free` (`Not for
   production: checkpoints N1..N2 signed with Free keys`) or all say `managed`
-  (`TruGrant-managed keys: checkpoints N1..N2`), N1 and N2 being checkpoint sizes.
+  (`TruGrant-managed keys: checkpoints N1..N2`), N1 and N2 being checkpoint sizes; then one
+  note per distrust (20.210 a d).
 
 ## V-5. V3
 
@@ -911,7 +937,9 @@ approvals are named; the signer counts them.
   sign), before-key-change and after-key-change (customer-1 retired at 16:06:40.001 by a
   key.change adding customer-2), retired-key (customer-1 signs after its retirement:
   key_not_in_force), unlisted-key, changed-field (bad_signature), missing-signature (two keys
-  in force, one signs), other-tenant, expired (checked exactly at exp), not-yet-valid,
+  in force, one signs), distrusted-before and distrusted-after (customer-1 not trusted after
+  15:33:20.000: signed before it passes, after it key_not_in_force), other-tenant, expired
+  (checked exactly at exp), not-yet-valid,
   revoked, status-bad-signature, status-expired, and the bad inputs not-canonical,
   unknown-alg and unsupported-version.
 - vectors/signer/passport-*: /signer/v1/passport (contract 20.144 c) for signer

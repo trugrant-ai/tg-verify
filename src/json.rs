@@ -59,9 +59,7 @@ pub fn parse(s: &str) -> Result<J, String> {
     p.ws();
     let v = p.value(0)?;
     p.ws();
-    if p.i != p.b.len() {
-        return Err(format!("trailing data at byte {}", p.i));
-    }
+    ensure!(p.i == p.b.len(), format!("trailing data at byte {}", p.i));
     Ok(v)
 }
 
@@ -96,9 +94,7 @@ impl P<'_> {
         }
     }
     fn value(&mut self, depth: usize) -> Result<J, String> {
-        if depth > MAX_DEPTH {
-            return Err("nested too deeply".into());
-        }
+        ensure!(depth <= MAX_DEPTH, "nested too deeply".into());
         match self.peek() {
             Some(open @ (b'{' | b'[')) => {
                 let (obj, close) = (open == b'{', if open == b'{' { b'}' } else { b']' });
@@ -196,14 +192,10 @@ impl P<'_> {
                         b'u' => {
                             let hi = self.hex4()?;
                             let cp = if (0xD800..0xDC00).contains(&hi) {
-                                if !self.b[self.i..].starts_with(b"\\u") {
-                                    return Err("lone surrogate".into());
-                                }
+                                ensure!(self.b[self.i..].starts_with(b"\\u"), "lone surrogate".into());
                                 self.i += 2;
                                 let lo = self.hex4()?;
-                                if !(0xDC00..0xE000).contains(&lo) {
-                                    return Err("lone surrogate".into());
-                                }
+                                ensure!((0xDC00..0xE000).contains(&lo), "lone surrogate".into());
                                 0x10000 + ((hi - 0xD800) << 10) + (lo - 0xDC00)
                             } else if (0xDC00..0xE000).contains(&hi) {
                                 return Err("lone surrogate".into());
@@ -220,7 +212,6 @@ impl P<'_> {
         }
     }
 }
-
 /// JCS text of a value: members sorted by UTF-16 code units, RFC 8785 string escapes.
 pub fn jcs(v: &J) -> String {
     let mut s = String::new();
@@ -279,7 +270,6 @@ fn write_str(s: &str, o: &mut String) {
     }
     o.push('"');
 }
-
 /// True when `s` parses strictly and is already its own JCS text.
 pub fn is_jcs(s: &str) -> bool {
     parse(s).map(|v| jcs(&v) == s).unwrap_or(false)
