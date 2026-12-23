@@ -11,6 +11,7 @@
     "agent_retired": "this agent is retired",
     "agent_settings_protected": "this call would change a coding agent's hook or settings files, which only an admin rule can allow",
     "agent_suspended": "this agent is suspended",
+    "approval_lapsed": "this tool server's approval has lapsed; calls wait for an admin until it is approved again",
     "autonomy_ceiling": "the agent's autonomy does not allow this call",
     "bad_credential": "the credential for this call is not valid",
     "baseline_deviation": "this agent is acting far outside its usual pattern; the call needs an approval",
@@ -58,6 +59,9 @@
     "llm_stored_conversation": "this model call keeps the conversation at the model provider, which this agent may not do",
     "llm_tool_denied": "this model call asks for an endpoint, field or provider tool that is not allowed",
     "local_field_missing": "this tool call leaves out an argument TruGrant needs to check it",
+    "loop_chain": "this call returns to an agent already in its chain and needs an approval",
+    "loop_repeated": "this call repeats the same call too many times in a short time and needs an approval",
+    "mandate_amount": "the call's amount is past what the task mandate allows",
     "mandate_exhausted": "the task mandate's call or record count is used up",
     "mandate_expired": "the task mandate has expired",
     "mandate_invalid": "the task mandate does not check (signature, signer or agent)",
@@ -111,6 +115,7 @@
     "ticket_outside_window": "the change ticket's planned window does not cover now",
     "ticket_unknown": "the change ticket cannot be checked now; a person must approve this write",
     "tool_changed": "this tool changed since it was approved; an admin must approve it again",
+    "tool_server_unapproved": "this tool server is not approved for the tenant; an admin must vet and approve it",
     "unknown_agent": "this agent is not registered"
   },
   "other": "the call was denied and nothing was sent"

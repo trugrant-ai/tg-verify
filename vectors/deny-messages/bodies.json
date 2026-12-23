@@ -10,6 +10,7 @@
     "agent_retired": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this agent is retired\",\"reason\":\"agent_retired\",\"tg_outcome\":\"deny\"}",
     "agent_settings_protected": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this call would change a coding agent's hook or settings files, which only an admin rule can allow\",\"reason\":\"agent_settings_protected\",\"tg_outcome\":\"deny\"}",
     "agent_suspended": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this agent is suspended\",\"reason\":\"agent_suspended\",\"tg_outcome\":\"deny\"}",
+    "approval_lapsed": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this tool server's approval has lapsed; calls wait for an admin until it is approved again\",\"reason\":\"approval_lapsed\",\"tg_outcome\":\"deny\"}",
     "autonomy_ceiling": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the agent's autonomy does not allow this call\",\"reason\":\"autonomy_ceiling\",\"tg_outcome\":\"deny\"}",
     "bad_credential": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the credential for this call is not valid\",\"reason\":\"bad_credential\",\"tg_outcome\":\"deny\"}",
     "baseline_deviation": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this agent is acting far outside its usual pattern; the call needs an approval\",\"reason\":\"baseline_deviation\",\"tg_outcome\":\"deny\"}",
@@ -59,6 +60,9 @@
     "llm_stored_conversation": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this model call keeps the conversation at the model provider, which this agent may not do\",\"reason\":\"llm_stored_conversation\",\"tg_outcome\":\"deny\"}",
     "llm_tool_denied": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this model call asks for an endpoint, field or provider tool that is not allowed\",\"reason\":\"llm_tool_denied\",\"tg_outcome\":\"deny\"}",
     "local_field_missing": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this tool call leaves out an argument TruGrant needs to check it\",\"reason\":\"local_field_missing\",\"tg_outcome\":\"deny\"}",
+    "loop_chain": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this call returns to an agent already in its chain and needs an approval\",\"reason\":\"loop_chain\",\"tg_outcome\":\"deny\"}",
+    "loop_repeated": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this call repeats the same call too many times in a short time and needs an approval\",\"reason\":\"loop_repeated\",\"tg_outcome\":\"deny\"}",
+    "mandate_amount": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the call's amount is past what the task mandate allows\",\"reason\":\"mandate_amount\",\"tg_outcome\":\"deny\"}",
     "mandate_exhausted": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the task mandate's call or record count is used up\",\"reason\":\"mandate_exhausted\",\"tg_outcome\":\"deny\"}",
     "mandate_expired": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the task mandate has expired\",\"reason\":\"mandate_expired\",\"tg_outcome\":\"deny\"}",
     "mandate_invalid": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the task mandate does not check (signature, signer or agent)\",\"reason\":\"mandate_invalid\",\"tg_outcome\":\"deny\"}",
@@ -112,6 +116,7 @@
     "ticket_outside_window": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the change ticket's planned window does not cover now\",\"reason\":\"ticket_outside_window\",\"tg_outcome\":\"deny\"}",
     "ticket_unknown": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the change ticket cannot be checked now; a person must approve this write\",\"reason\":\"ticket_unknown\",\"tg_outcome\":\"deny\"}",
     "tool_changed": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this tool changed since it was approved; an admin must approve it again\",\"reason\":\"tool_changed\",\"tg_outcome\":\"deny\"}",
+    "tool_server_unapproved": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this tool server is not approved for the tenant; an admin must vet and approve it\",\"reason\":\"tool_server_unapproved\",\"tg_outcome\":\"deny\"}",
     "unknown_agent": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this agent is not registered\",\"reason\":\"unknown_agent\",\"tg_outcome\":\"deny\"}"
   },
   "entry": "gate:g1-4c9e/7"
