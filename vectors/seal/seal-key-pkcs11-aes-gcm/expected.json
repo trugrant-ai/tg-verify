@@ -1,0 +1,14 @@
+{
+  "aad": "TG-SEAL-V1\nlab1\nsk_640fc1d5ce0b8f2cb27ee58116f06ed6\nparams.to",
+  "provider": "pkcs11",
+  "sealed": {
+    "class": "email",
+    "length": 24,
+    "sealed": {
+      "ct": "SerX0-ojiZpdCUVZU9_QewXz2kUtnSTLOzrmN41QnPY1gjqjNJhjnrf4",
+      "kid": "sk_640fc1d5ce0b8f2cb27ee58116f06ed6",
+      "nonce": "a2tra2tra2tra2tr"
+    }
+  },
+  "wrap": "pkcs11-aes-gcm"
+}
