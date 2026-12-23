@@ -1,0 +1,13 @@
+{
+  "llm_media": [
+    {
+      "host": "img.example.com",
+      "why": "allowed"
+    },
+    {
+      "host": "evil.example",
+      "why": "host_not_allowed"
+    }
+  ],
+  "refused": "media: evil.example host_not_allowed"
+}

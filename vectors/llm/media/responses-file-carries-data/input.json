@@ -1,0 +1,21 @@
+{
+  "body": {
+    "input": [
+      {
+        "content": [
+          {
+            "file_url": "https://img.example.com/f.pdf?u=ana%40example.com",
+            "type": "input_file"
+          }
+        ],
+        "role": "user"
+      }
+    ],
+    "model": "m"
+  },
+  "media_hosts": [
+    "img.example.com",
+    "*.cdn.example.com",
+    "acme-media"
+  ]
+}

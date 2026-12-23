@@ -1,0 +1,1 @@
+{"change":"scheduled","ends":"2027-01-05T16:00:00.000Z","minutes":120,"notice_id":"mn_0123456789abcdef","origin":"mandate:m1-7b2d","planned":true,"staff_id":"s_ops1","starts":"2027-01-05T14:00:00.000Z","tenant":"lab1","text":"Database upgrade.","time":"2026-12-14T15:00:11.700Z","type":"maintenance.notice","v":1,"version":1}

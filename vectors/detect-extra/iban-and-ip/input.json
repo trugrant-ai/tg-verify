@@ -1,0 +1,7 @@
+{
+  "detectors": [
+    "bank_account",
+    "network_address"
+  ],
+  "text": "Pay DE89 3704 0044 0532 0130 00 from 10.1.2.3 today"
+}

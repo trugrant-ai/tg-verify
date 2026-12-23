@@ -1,0 +1,9 @@
+{
+  "llm_media": [
+    {
+      "host": "eu.cdn.example.com",
+      "why": "allowed"
+    }
+  ],
+  "refused": null
+}

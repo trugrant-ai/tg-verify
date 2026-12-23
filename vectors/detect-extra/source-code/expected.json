@@ -1,0 +1,11 @@
+{
+  "detectors": [
+    "source_code"
+  ],
+  "spans": [
+    {
+      "detector": "source_code",
+      "text": "import os\n\ndef main():\n    x = os.getcwd()\n    return x\n"
+    }
+  ]
+}

@@ -29,7 +29,6 @@ fn hmac(key: &[u8; 32], msg: &[u8]) -> [u8; 32] {
 fn node(l: &[u8; 32], r: &[u8; 32]) -> [u8; 32] {
     sha256(&[&[1], l, r])
 }
-
 /// The length of RFC 9162 PATH(m, D[n]).
 fn path_len(m: u64, n: u64) -> usize {
     if n <= 1 {
@@ -38,7 +37,6 @@ fn path_len(m: u64, n: u64) -> usize {
     let k = n.next_power_of_two() / 2;
     1 + if m < k { path_len(m, k) } else { path_len(m - k, n - k) }
 }
-
 /// RFC 9162 2.1.3.2: does `proof` take `leaf` at `index` in a tree of `size` to `root`?
 fn included(index: u64, size: u64, leaf: [u8; 32], proof: &[[u8; 32]], root: &[u8; 32]) -> bool {
     if index >= size {
@@ -71,7 +69,6 @@ fn hexes(v: Option<&[J]>) -> Option<Vec<[u8; 32]>> {
 fn has_exactly(v: &J, keys: &[&str]) -> bool {
     matches!(v, J::Obj(m) if m.len() == keys.len() && keys.iter().all(|k| v.get(k).is_some()))
 }
-
 /// The batch body (20.145 b): JCS, every field present and well formed. Returns hour,
 /// size, root, wid and kid.
 fn batch(text: &str) -> Option<(String, u64, [u8; 32], String, String)> {
@@ -98,7 +95,6 @@ fn batch(text: &str) -> Option<(String, u64, [u8; 32], String, String)> {
         Some((hour.to_string(), size, unhex32(b.str("root")?)?, b.str("wid")?.into(), b.str("kid")?.into()))
     })?
 }
-
 /// 20.145 d 1: the log's entry body names this digest, signature and key.
 fn entry_names(body: &[u8], digest: &[u8; 32], sig: &[u8], spki: &[u8]) -> bool {
     let Some(v) = std::str::from_utf8(body).ok().and_then(|t| parse(t).ok()) else {
@@ -129,7 +125,6 @@ fn entry_names(body: &[u8], digest: &[u8; 32], sig: &[u8], spki: &[u8]) -> bool 
         && b64(sg.get("content")).as_deref() == Some(sig)
         && b64(pk.get("rawBytes")).as_deref() == Some(spki)
 }
-
 /// 20.145 d 2: the note's size and root, when one signature line checks with a pinned log key.
 fn note(text: &str, logs: &[J]) -> Option<(u64, [u8; 32])> {
     let (head, sigs) = text.split_once("\n\n")?;
@@ -191,7 +186,6 @@ fn export_parts(export: &[u8]) -> Option<Parts> {
     }
     Some((genesis?, cps))
 }
-
 /// V5 (20.145 j). Ok: the number of anchors and the coverage note.
 pub fn v5(export: &[u8], keys: &[u8], anchors: &[u8], require: bool) -> R<(u64, String)> {
     let bad = |m: &str| fail("tlog_bad_input", None, m.to_string());

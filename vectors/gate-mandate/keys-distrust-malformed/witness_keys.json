@@ -1,0 +1,14 @@
+[
+  {
+    "alg": "ECDSA-P256",
+    "kid": "w1-k1",
+    "spki": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEEzDzwMc8jPNH2BM2DQDS6_TctMonyBovhrho1FtSzyTPYAIBCQ6zxS_JgW_EJFCVdltT64UbxElag9PeWXoJjQ",
+    "wid": "w1"
+  },
+  {
+    "alg": "ECDSA-P256",
+    "kid": "w2-k1",
+    "spki": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEEpmWaIBb4r7cfY-s8eU-PQcNV5E6chbZkuB6owXyDtI99WJX8huLn1MVqyoqwDAnC_M90UyWZgnIdaynYRy5KA",
+    "wid": "w2"
+  }
+]

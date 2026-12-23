@@ -1,0 +1,13 @@
+{
+  "llm_media": [
+    {
+      "host": "acme-media",
+      "why": "allowed"
+    },
+    {
+      "host": "img.example.com",
+      "why": "scheme"
+    }
+  ],
+  "refused": "media: img.example.com scheme"
+}

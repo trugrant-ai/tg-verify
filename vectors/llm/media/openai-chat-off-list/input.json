@@ -1,0 +1,35 @@
+{
+  "body": {
+    "messages": [
+      {
+        "content": [
+          {
+            "image_url": {
+              "url": "https://img.example.com/a.png"
+            },
+            "type": "image_url"
+          },
+          {
+            "image_url": {
+              "url": "https://evil.example/b.png"
+            },
+            "type": "image_url"
+          },
+          {
+            "image_url": {
+              "url": "data:image/png;base64,AAAA"
+            },
+            "type": "image_url"
+          }
+        ],
+        "role": "user"
+      }
+    ],
+    "model": "m"
+  },
+  "media_hosts": [
+    "img.example.com",
+    "*.cdn.example.com",
+    "acme-media"
+  ]
+}

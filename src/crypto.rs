@@ -7,16 +7,13 @@ use sha2::{Digest, Sha256};
 
 pub fn sha256(parts: &[&[u8]]) -> [u8; 32] {
     let mut h = Sha256::new();
-    for p in parts {
-        h.update(p);
-    }
+    parts.iter().for_each(|p| h.update(p));
     h.finalize().into()
 }
 
 pub fn hex(b: &[u8]) -> String {
     b.iter().map(|x| format!("{x:02x}")).collect()
 }
-
 /// Lowercase hex of exactly 32 bytes (hex32).
 pub fn unhex32(s: &str) -> Option<[u8; 32]> {
     if s.len() != 64 || !s.bytes().all(|c| matches!(c, b'0'..=b'9' | b'a'..=b'f')) {
@@ -36,7 +33,6 @@ pub fn b64u(b: &[u8]) -> String {
 pub fn unb64u(s: &str) -> Option<Vec<u8>> {
     URL_SAFE_NO_PAD.decode(s).ok()
 }
-
 /// DER SubjectPublicKeyInfo prefix for an uncompressed P-256 point (id-ecPublicKey, prime256v1).
 const SPKI_P256: [u8; 26] = [
     0x30, 0x59, 0x30, 0x13, 0x06, 0x07, 0x2a, 0x86, 0x48, 0xce, 0x3d, 0x02, 0x01, 0x06, 0x08, 0x2a, 0x86,
@@ -64,7 +60,6 @@ pub fn spki_verify(alg: &str, spki_b64u: &str, msg: &[u8], sig: &[u8]) -> bool {
         _ => false,
     }
 }
-
 /// ECDSA-P256 over SHA-256, DER signature (strict), high or low S accepted.
 pub fn p256_spki_verify(spki_b64u: &str, msg: &[u8], sig_der: &[u8]) -> bool {
     let Some(spki) = unb64u(spki_b64u) else {
@@ -87,7 +82,6 @@ fn p256_point_verify(sec1: &[u8], msg: &[u8], sig_der: &[u8]) -> bool {
     let sig = sig.normalize_s();
     vk.verify(msg, &sig).is_ok()
 }
-
 /// A passkey public key from its COSE_Key bytes (RFC 9052): ES256 (-7), EdDSA (-8) or
 /// RS256 (-257; FORMAT.md 3.6: modulus 2048 to 4096 bits, e = 65537 only).
 pub enum Cose {
@@ -152,7 +146,6 @@ impl Cose {
         }
     }
 }
-
 /// RSASSA-PKCS1-v1_5 with SHA-256, e = 65537 (FORMAT.md 3.4, 3.6). Construct-and-compare:
 /// build the expected encoding of SHA-256(msg) and compare it with sig^e mod n. The
 /// signature must be exactly the modulus length; nothing in the decoded block is parsed.
@@ -184,7 +177,6 @@ pub fn rs256_verify(n: &[u8], msg: &[u8], sig: &[u8]) -> bool {
     let m = BoxedMontyForm::new(s, &BoxedMontyParams::new(odd)).pow(&e).retrieve().to_be_bytes();
     m.len() >= k && m[m.len() - k..] == em[..]
 }
-
 /// Just enough CBOR for a COSE_Key: definite-length maps, integers, byte and text strings.
 struct Cbor<'a> {
     b: &'a [u8],

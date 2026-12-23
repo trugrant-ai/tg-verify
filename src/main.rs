@@ -4,6 +4,7 @@
 //! tg-verify passport <passport.json> <public-keys.json> [--status <status.json>] [--at <time>]
 //! Exit 0 PASS, 1 FAIL, 2 bad input. One line on stdout; a JSON report beside the export.
 
+#[macro_use]
 mod check;
 mod crypto;
 mod json;
@@ -31,7 +32,6 @@ fn main() -> ExitCode {
         }
     }
 }
-
 /// The export check: the stdout line and exit code, or what goes to stderr (exit 2).
 fn export(args: &[String]) -> Result<(String, u8), String> {
     let (mut pos, mut report, mut anchors, mut require, mut ok) = (vec![], None, None, false, true);
@@ -55,9 +55,7 @@ fn export(args: &[String]) -> Result<(String, u8), String> {
     else {
         return Err(USAGE.into());
     };
-    if !ok || require && anchors.is_none() {
-        return Err(USAGE.into());
-    }
+    ensure!(ok && (!require || anchors.is_some()), USAGE.into());
     let read = |p: &str| std::fs::read(p).map_err(|e| format!("cannot read {p}: {e}"));
     let tlog_bytes = anchors.as_deref().map(read).transpose()?;
     let (line, code, report_json) =
@@ -68,7 +66,6 @@ fn export(args: &[String]) -> Result<(String, u8), String> {
     }
     Ok((line, code))
 }
-
 /// Runs every check (V5 too with `tlog`: the anchors file and --tlog-require); returns the
 /// stdout line, the exit code and the report (JCS text).
 pub fn run(export: &[u8], keys: &[u8], tlog: Option<(&[u8], bool)>) -> (String, u8, String) {

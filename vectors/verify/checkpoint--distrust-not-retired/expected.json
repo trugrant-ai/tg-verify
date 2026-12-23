@@ -1,0 +1,9 @@
+{
+  "check": "V2",
+  "code": "bad_distrust",
+  "exit": 1,
+  "line": null,
+  "result": "FAIL",
+  "seq": 16,
+  "stdout_prefix": "FAIL V2 seq=16 bad_distrust"
+}

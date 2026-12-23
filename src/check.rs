@@ -170,7 +170,6 @@ pub fn is_time(s: &str) -> bool {
     let days = [31, if leap { 29 } else { 28 }, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
     (1..=12).contains(&mo) && (1..=days[mo as usize - 1]).contains(&d) && h < 24 && mi < 60 && se < 60
 }
-
 /// Input pass (exit 2): parse every line and check the layout.
 fn read_export(data: &[u8], out: &mut Outcome) -> R<Export> {
     let text = std::str::from_utf8(data).map_err(|_| bad(1, "not_jsonl", "file is not UTF-8"))?;
@@ -190,9 +189,8 @@ fn read_export(data: &[u8], out: &mut Outcome) -> R<Export> {
         return Err(bad(1, "missing_header", "empty file"));
     };
     ensure!(h.str("rec") == Some("header"), bad(1, "missing_header", "first line is not the header"));
-    if h.str("format") != Some("trugrant-export") || h.int("v") != Some(1) {
-        return Err(bad(1, "unsupported_version", "header format or v"));
-    }
+    ensure!(h.str("format") == Some("trugrant-export") && h.int("v") == Some(1) =>
+        bad(1, "unsupported_version", "header format or v"));
     let tenant = h.str("tenant").ok_or_else(|| bad(1, "bad_encoding", "header tenant"))?;
     let from = uint_field(1, h, "from")?;
     let to = uint_field(1, h, "to")?;
@@ -280,13 +278,11 @@ fn read_export(data: &[u8], out: &mut Outcome) -> R<Export> {
     }
     if let Some(start) = ex.before.last() {
         ensure!(start.size == from, bad(start.line, "bad_order", "start checkpoint size is not from"));
-        if nb == 1 && start.prev.is_some() {
-            return Err(bad(start.line, "bad_order", "the checkpoint before the start one is missing"));
-        }
+        ensure!(nb != 1 || start.prev.is_none() =>
+            bad(start.line, "bad_order", "the checkpoint before the start one is missing"));
     }
-    if !matches!(ex.items.last(), Some(Item::Ckpt(_))) {
-        return Err(bad(last_line, "bad_order", "export must end with the end checkpoint"));
-    }
+    ensure!(matches!(ex.items.last(), Some(Item::Ckpt(_))) =>
+        bad(last_line, "bad_order", "export must end with the end checkpoint"));
     let pre: BTreeMap<u64, &Body> = ex.prelude.iter().map(|b| (b.seq, b)).collect();
     let mut matched = BTreeSet::new();
     for (i, it) in ex.items.iter().enumerate() {
@@ -305,7 +301,6 @@ fn read_export(data: &[u8], out: &mut Outcome) -> R<Export> {
     }
     Ok(ex)
 }
-
 /// Keys in force at bound b (FORMAT.md 7.4): added at seq < b and not retired at seq < b.
 #[derive(Default)]
 struct Keys {
@@ -349,7 +344,6 @@ fn keys_at(prelude: &[Body], b: u64) -> Keys {
     }
     k
 }
-
 /// The customer keys and Witnesses a genesis or key.change entry adds.
 fn added(v: &J) -> (&[J], &[J]) {
     let ch = v.get("change").unwrap_or(&J::Null);
@@ -360,7 +354,6 @@ fn added(v: &J) -> (&[J], &[J]) {
     };
     (c.unwrap_or(&[]), w.unwrap_or(&[]))
 }
-
 /// Key chain (FORMAT.md 6.2) over prelude records with seq < size.
 fn key_chain(prelude: &[Body], size: u64) -> ([u8; 32], u64) {
     prelude.iter().filter(|e| e.seq < size).fold(([0u8; 32], 0), |(h, n), e| {
@@ -438,7 +431,6 @@ fn v1(ex: &Export, out: &mut Outcome) -> R<()> {
     }
     Ok(())
 }
-
 /// Checkpoints V2 and V3 check, in export order, each with the one before it and the keys in
 /// force at the bound that one sets.
 fn checked(ex: &Export) -> Vec<(&Ckpt, Option<&Ckpt>, Keys)> {
@@ -460,9 +452,8 @@ fn checked(ex: &Export) -> Vec<(&Ckpt, Option<&Ckpt>, Keys)> {
 }
 
 fn v2(ex: &Export, pk: &J, out: &mut Outcome) -> R<()> {
-    if pk.str("tenant") != Some(ex.tenant.as_str()) {
-        return Err(fail("V2", 0, "key_mismatch", "public-keys file is for another tenant"));
-    }
+    ensure!(pk.str("tenant") == Some(ex.tenant.as_str()) =>
+        fail("V2", 0, "key_mismatch", "public-keys file is for another tenant"));
     let file = |k: &str| pk.arr(k).unwrap_or(&[]);
     let kinds = [
         ("customer", file("customer_keys"), &["kid", "alg", "spki"][..]),
@@ -478,14 +469,33 @@ fn v2(ex: &Export, pk: &J, out: &mut Outcome) -> R<()> {
             }
         }
     }
-    for (c, p, keys) in checked(ex) {
+    let ds = distrusts(ex)?;
+    let mut uncounted = vec![0; ds.len()];
+    for (c, p, mut keys) in checked(ex) {
         let s = c.size.saturating_sub(1);
-        if c.prev != p.map(|p| p.hash) {
-            return Err(fail("V2", s, "prev_mismatch", "prev is not the hash of the checkpoint before"));
+        ensure!(c.prev == p.map(|p| p.hash) =>
+            fail("V2", s, "prev_mismatch", "prev is not the hash of the checkpoint before"));
+        // 20.211 a: a distrusting change's covering checkpoint is signed by the keys it adds, not
+        // the distrusted one; before it, a distrusted key's signature after its time is skipped.
+        let b = p.map_or(1, |p| p.size);
+        let time = parse(&c.text).map_or(0, |v| time_ms(v.str("time").unwrap_or("")));
+        let mut skip = vec![];
+        for (i, (n, kid, after, _, adds)) in ds.iter().enumerate() {
+            let span = (b..c.size).contains(n);
+            let late = c.size <= *n && time > time_ms(after) && keys.customer.iter().any(|(k, _)| k == kid);
+            if span || late {
+                keys.customer.retain(|(k, _)| k != kid);
+            }
+            if span {
+                keys.customer.extend(adds.iter().cloned());
+            } else if late {
+                skip.push(*kid);
+                uncounted[i] += 1;
+            }
         }
         let msg = [b"TG-CHECKPOINT-V1\n".as_slice(), c.text.as_bytes()].concat();
         let mut good = BTreeSet::new();
-        for g in &c.sigs {
+        for g in c.sigs.iter().filter(|g| !skip.contains(&g.kid.as_str())) {
             let Some((_, spki)) = keys.customer.iter().find(|(k, _)| *k == g.kid) else {
                 return Err(fail("V2", s, "key_not_in_force", format!("kid {} is not in force", g.kid)));
             };
@@ -519,7 +529,39 @@ fn v2(ex: &Export, pk: &J, out: &mut Outcome) -> R<()> {
             None => None,
         });
     }
+    for ((n, kid, after, why, _), k) in ds.iter().zip(uncounted) {
+        let m = format!("Not trusted after {after}: {kid} ({why}, key.change seq={n})");
+        out.notes.push(format!("{m}; checkpoints not counted: {k}"));
+    }
     Ok(())
+}
+
+type Distrust<'a> = (u64, &'a str, &'a str, &'a str, Vec<(String, String)>);
+
+/// FORMAT.md 20.211 a: each distrust (seq, kid, after, reason, the keys its change adds), checked.
+fn distrusts(ex: &Export) -> R<Vec<Distrust<'_>>> {
+    let mut out: Vec<Distrust> = vec![];
+    for e in ex.prelude.iter().filter(|e| e.v.str("type") == Some("key.change")) {
+        let (ch, n) = (e.v.get("change").unwrap_or(&J::Null), out.len());
+        let list = ch.arr("distrust").unwrap_or(&[]);
+        let retired = ch.arr("retire_customer_kids").unwrap_or(&[]);
+        ensure!(ch.get("distrust").is_none() || ch.arr("distrust").is_some() =>
+            fail("V2", e.seq, "bad_distrust", "distrust is not a list"));
+        let adds = added(&e.v).0.iter().filter_map(|c| Some((c.str("kid")?.into(), c.str("spki")?.into())));
+        let adds: Vec<(String, String)> = adds.collect();
+        for d in list {
+            let f = |k| d.str(k).unwrap_or("");
+            let (kid, after, why) = (f("kid"), f("after"), f("reason"));
+            let gone = retired.iter().any(|r| matches!(r, J::Str(k) if k == kid));
+            let ok = matches!(d, J::Obj(o) if o.len() == 3 && gone && !out[n..].iter().any(|x| x.1 == kid))
+                && is_time(after)
+                && e.v.str("time").is_some_and(|t| after <= t)
+                && ["lost", "stolen", "suspected"].contains(&why);
+            ensure!(ok, fail("V2", e.seq, "bad_distrust", format!("distrust of {kid:?} is malformed")));
+            out.push((e.seq, kid, after, why, adds.clone()));
+        }
+    }
+    Ok(out)
 }
 
 fn v3(ex: &Export, out: &mut Outcome) -> R<()> {
@@ -577,7 +619,6 @@ struct Cred {
     key: Option<Cose>,
     removed: bool,
 }
-
 /// Milliseconds since 1970 of a FORMAT.md 3.3 time (already checked by is_time).
 pub fn time_ms(t: &str) -> i64 {
     let n = |r: std::ops::Range<usize>| t.get(r).and_then(|x| x.parse::<i64>().ok()).unwrap_or(0);
@@ -591,13 +632,11 @@ pub fn time_ms(t: &str) -> i64 {
     let days = era * 146_097 + doe - 719_468;
     ((days * 24 + n(11..13)) * 60 + n(14..16)) * 60_000 + n(17..19) * 1000 + n(20..23)
 }
-
 /// An open recovery case (20.45 c).
 struct Case<'a> {
     start: &'a J,
     verified: Option<(i64, String)>,
 }
-
 /// The Witness threshold in force for the checkpoint that covers seq (None: not covered).
 fn threshold_covering(ex: &Export, seq: u64) -> Option<i64> {
     checked(ex).into_iter().find(|(c, ..)| c.size > seq).map(|(.., k)| k.threshold)
@@ -607,7 +646,6 @@ fn strings(v: Option<&J>) -> Option<Vec<&str>> {
     v.and_then(|x| if let J::Arr(a) = x { Some(a) } else { None })
         .and_then(|a| a.iter().map(|x| if let J::Str(s) = x { Some(s.as_str()) } else { None }).collect())
 }
-
 /// 20.45 d, h: the staff approval on a recovery.verified, against the public-keys file.
 fn staff_approval(v: &J, s: u64, staff: &[J]) -> R<()> {
     let staff_id = v.str("staff_id").unwrap_or("");
@@ -629,16 +667,13 @@ fn staff_approval(v: &J, s: u64, staff: &[J]) -> R<()> {
         && st.get("case_id") == v.get("case_id")
         && st.str("check_ref").is_some_and(|c| !c.is_empty())
         && st.get("check_ref") == v.get("check_ref");
-    if !names {
-        return Err(fail("V4", s, "bad_staff_approval", "statement does not name this case"));
-    }
+    ensure!(names, fail("V4", s, "bad_staff_approval", "statement does not name this case"));
     let creds = BTreeMap::from([(cred.to_string(), passkey(k, staff_id))]);
     let origins: Vec<&J> = k.arr("origins").unwrap_or(&[]).iter().collect();
     approval(a, s, k.str("rp_id").unwrap_or(""), &origins, &creds)
         .map_err(|e| fail("V4", s, "bad_staff_approval", format!("staff assertion: {}", e.message)))
         .map(|_flags| ())
 }
-
 /// 20.45 j: passkey.recover against its case, before its binding is checked.
 fn recover_case(ex: &Export, v: &J, s: u64, cases: &BTreeMap<String, Case>) -> R<()> {
     let Some(c) = v.str("case_id").and_then(|id| cases.get(id)) else {
@@ -654,9 +689,8 @@ fn recover_case(ex: &Export, v: &J, s: u64, cases: &BTreeMap<String, Case>) -> R
         && v.get("removed").is_some()
         && v.get("removed") == st.get("replaces");
     ensure!(same, bad_case(s, "passkey.recover differs from its recovery.start"));
-    if time_ms(v.str("time").unwrap_or("")) < vt + st.int("wait_s").unwrap_or(0) * 1000 {
-        return Err(fail("V4", s, "recovery_too_early", "before the wait from recovery.verified ended"));
-    }
+    ensure!(time_ms(v.str("time").unwrap_or("")) >= vt + st.int("wait_s").unwrap_or(0) * 1000 =>
+        fail("V4", s, "recovery_too_early", "before the wait from recovery.verified ended"));
     let witnessed = threshold_covering(ex, s).is_none_or(|t| t > 0);
     ensure!(witnessed =>
         fail("V4", s, "recovery_not_witnessed", "no Witness in force at the covering checkpoint"));
@@ -693,9 +727,8 @@ fn v4(ex: &Export, pk: &J, out: &mut Outcome) -> R<()> {
             }
             "passkey.remove" => {
                 // 20.45 g: the admins' approvals are named (the count is the signer's check).
-                if !strings(v.get("approved_by")).is_some_and(|r| !r.is_empty()) {
-                    return Err(fail("V4", s, "removal_unapproved", "passkey.remove names no approvals"));
-                }
+                ensure!(strings(v.get("approved_by")).is_some_and(|r| !r.is_empty()) =>
+                    fail("V4", s, "removal_unapproved", "passkey.remove names no approvals"));
                 if let Some(c) = v.str("credential_id").and_then(|id| creds.get_mut(id)) {
                     c.removed = true;
                 }
@@ -771,13 +804,11 @@ fn register(creds: &mut BTreeMap<String, Cred>, v: &J) {
         creds.insert(id.to_string(), passkey(v, owner));
     }
 }
-
 /// The key counts only under the alg its entry states (FORMAT.md 3.6).
 fn passkey(v: &J, owner: &str) -> Cred {
     let cose = v.str("public_key_cose").and_then(unb64u).and_then(|k| cose_key(&k));
     Cred { owner: owner.to_string(), key: cose.filter(|k| Some(k.alg()) == v.int("alg")), removed: false }
 }
-
 /// FORMAT.md 4.6: the passkey binding on a passkey.add.
 fn binding(ex: &Export, b: &Body) -> R<()> {
     let s = b.seq;
@@ -795,9 +826,8 @@ fn binding(ex: &Export, b: &Body) -> R<()> {
     };
     let extra: &[&str] = if recover { &["case_id", "removed"] } else { &[] };
     for f in ["tenant", "person_id", "roles", "credential_id", "public_key_cose", "alg"].iter().chain(extra) {
-        if bv.get(f).is_none() || bv.get(f) != b.v.get(f) {
-            return Err(fail("V4", s, "binding_mismatch", format!("binding {f} differs from the entry")));
-        }
+        ensure!(bv.get(f).is_some() && bv.get(f) == b.v.get(f) =>
+            fail("V4", s, "binding_mismatch", format!("binding {f} differs from the entry")));
     }
     let live_a = keys_at(&ex.prelude, s).customer;
     let last_change = ex.prelude.iter().rev().find(|e| e.seq < s && e.v.str("type") == Some("key.change"));
@@ -807,9 +837,8 @@ fn binding(ex: &Export, b: &Body) -> R<()> {
     for g in b.v.arr("binding_sigs").unwrap_or(&[]) {
         let (kid, sig) = (g.str("kid").unwrap_or(""), g.str("sig").and_then(unb64u).unwrap_or_default());
         let spki = live_a.iter().chain(live_b.iter().flatten()).find(|(k, _)| k == kid).map(|(_, p)| p);
-        if !spki.is_some_and(|p| spki_verify(g.str("alg").unwrap_or(""), p, &msg, &sig)) {
-            return Err(fail("V4", s, "bad_binding", format!("binding signature by {kid:?} does not check")));
-        }
+        ensure!(spki.is_some_and(|p| spki_verify(g.str("alg").unwrap_or(""), p, &msg, &sig)) =>
+            fail("V4", s, "bad_binding", format!("binding signature by {kid:?} does not check")));
         kids.insert(kid.to_string());
     }
     let set = |l: &[(String, String)]| l.iter().map(|(k, _)| k.clone()).collect::<BTreeSet<_>>();
@@ -818,7 +847,6 @@ fn binding(ex: &Export, b: &Body) -> R<()> {
         fail("V4", s, "bad_binding", "binding signatures do not cover the keys live at this seq"));
     Ok(())
 }
-
 /// FORMAT.md 4.3, checks in the order a, b, d, c, e. Returns the authenticator data flags.
 fn approval(v: &J, s: u64, rp_id: &str, origins: &[&J], creds: &BTreeMap<String, Cred>) -> R<u8> {
     let statement = v.str("statement").unwrap_or("");
@@ -827,23 +855,19 @@ fn approval(v: &J, s: u64, rp_id: &str, origins: &[&J], creds: &BTreeMap<String,
     let (cdj, ad, sig) = (field("client_data_json"), field("authenticator_data"), field("signature"));
     // a
     let cd = std::str::from_utf8(&cdj).ok().and_then(|t| parse(t).ok()).unwrap_or(J::Null);
-    if cd.str("type") != Some("webauthn.get") {
-        return Err(fail("V4", s, "wrong_type", format!("client data type {:?}", cd.str("type"))));
-    }
+    ensure!(cd.str("type") == Some("webauthn.get") =>
+        fail("V4", s, "wrong_type", format!("client data type {:?}", cd.str("type"))));
     let want = b64u(&sha256(&[statement.as_bytes()]));
-    if cd.str("challenge") != Some(want.as_str()) {
-        return Err(fail("V4", s, "challenge_mismatch", "challenge is not SHA-256 of the statement"));
-    }
+    ensure!(cd.str("challenge") == Some(want.as_str()) =>
+        fail("V4", s, "challenge_mismatch", "challenge is not SHA-256 of the statement"));
     let origin = cd.get("origin").is_some_and(|o| origins.contains(&o));
     ensure!(origin =>
         fail("V4", s, "wrong_origin", format!("origin {:?} is not in genesis", cd.str("origin"))));
     // b
-    if ad.len() < 37 || ad[..32] != sha256(&[rp_id.as_bytes()]) {
-        return Err(fail("V4", s, "wrong_rp", "authenticator data rp_id hash"));
-    }
-    if ad[32] & 0x05 != 0x05 {
-        return Err(fail("V4", s, "flags_missing", format!("flags {:#04x} lack UP or UV", ad[32])));
-    }
+    ensure!(ad.len() >= 37 && ad[..32] == sha256(&[rp_id.as_bytes()]) =>
+        fail("V4", s, "wrong_rp", "authenticator data rp_id hash"));
+    ensure!(ad[32] & 0x05 == 0x05 =>
+        fail("V4", s, "flags_missing", format!("flags {:#04x} lack UP or UV", ad[32])));
     // d
     let id = wa.str("credential_id").unwrap_or("");
     let Some(cred) = creds.get(id) else {

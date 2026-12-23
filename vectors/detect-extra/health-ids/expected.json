@@ -1,0 +1,23 @@
+{
+  "detectors": [
+    "health_id"
+  ],
+  "spans": [
+    {
+      "detector": "health_id",
+      "text": "1234567893"
+    },
+    {
+      "detector": "health_id",
+      "text": "943 476 5919"
+    },
+    {
+      "detector": "health_id",
+      "text": "1EG4-TE5-MK73"
+    },
+    {
+      "detector": "health_id",
+      "text": "AB1234563"
+    }
+  ]
+}

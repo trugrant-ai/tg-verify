@@ -1,0 +1,10 @@
+{
+  "count": 1,
+  "hosts": [
+    "evil.example"
+  ],
+  "text": "Done! ![x]([link removed by TruGrant]). See https://docs.example.com/a.",
+  "why": [
+    "random"
+  ]
+}

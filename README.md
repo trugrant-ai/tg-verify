@@ -27,6 +27,12 @@ public-keys file: the genesis pin, the Witness's batch keys and the log keys. Ke
 copy of that object from onboarding. `--tlog-require` fails when nothing is anchored.
 FORMAT.md 20.145 also describes the fork check (`tg tlog check`), which anyone can write.
 
+Keys not trusted after a time (1.12.0): when a signing key is lost or stolen, the key change that
+replaces it can say the old key is not trusted after a stated time. The checkpoint covering that
+change is signed by the new key, a checkpoint the old key signed after that time is not counted
+(the next checkpoint covers its entries), and the report says so in one note per key. FORMAT.md
+20.211 a.
+
 Agent passports (1.11.0): a passport is the signed summary of what one agent may do (its
 owner, purpose, autonomy, allowed servers, tools, targets and holds, limits, and the rules
 bundle it came from), valid for 24 hours. The status list names the agents that are suspended
@@ -37,7 +43,8 @@ tg-verify passport <passport.json> <public-keys.json> [--status <status.json>] [
 ```
 
 It checks the signatures against the customer keys in force when the passport was issued
-(key changes included, from the public-keys file's `valid_from_time` and `retired_time`), that
+(key changes included, from the public-keys file's `valid_from_time`, `retired_time` and
+`not_trusted_after`), that
 every one of those keys signed, that it has not expired and, with `--status`, that the
 status list is signed the same way, current, and does not list the agent. A passport
 describes what the agent may do; TruGrant still decides each call. FORMAT.md 20.144.

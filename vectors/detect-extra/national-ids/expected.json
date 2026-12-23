@@ -1,0 +1,31 @@
+{
+  "detectors": [
+    "national_id"
+  ],
+  "spans": [
+    {
+      "detector": "national_id",
+      "text": "JG103759A"
+    },
+    {
+      "detector": "national_id",
+      "text": "130-692-544"
+    },
+    {
+      "detector": "national_id",
+      "text": "2341 2341 2346"
+    },
+    {
+      "detector": "national_id",
+      "text": "12345678Z"
+    },
+    {
+      "detector": "national_id",
+      "text": "X1234567L"
+    },
+    {
+      "detector": "national_id",
+      "text": "529.982.247-25"
+    }
+  ]
+}
