@@ -1,0 +1,154 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "kind": "request",
+        "mode": null,
+        "operations": [],
+        "poll": false,
+        "read": true,
+        "target": "",
+        "yang_paths": [
+          "/"
+        ]
+      },
+      "message_hex": "",
+      "method": "Capabilities"
+    },
+    {
+      "expected": {
+        "kind": "request",
+        "mode": "config",
+        "operations": [],
+        "poll": false,
+        "read": true,
+        "target": "pe1",
+        "yang_paths": [
+          "/openconfig-interfaces:interfaces/interface=eth0/config/mtu",
+          "/openconfig-system:system/state"
+        ]
+      },
+      "message_hex": "0a05220370653112501a220a206f70656e636f6e6669672d696e74657266616365733a696e74657266616365731a190a09696e74657266616365120c0a046e616d651204657468301a080a06636f6e6669671a050a036d7475122612116f70656e636f6e6669672d73797374656d1a080a0673797374656d1a070a0573746174651801",
+      "method": "Get"
+    },
+    {
+      "expected": {
+        "kind": "request",
+        "mode": null,
+        "operations": [
+          "delete",
+          "update"
+        ],
+        "poll": false,
+        "read": false,
+        "target": "pe1",
+        "yang_paths": [
+          "/openconfig-interfaces:interfaces/interface=eth0/config/mtu",
+          "/openconfig-interfaces:interfaces/interface=eth9"
+        ]
+      },
+      "message_hex": "0a052203706531123f1a220a206f70656e636f6e6669672d696e74657266616365733a696e74657266616365731a190a09696e74657266616365120c0a046e616d65120465746839225a0a501a220a206f70656e636f6e6669672d696e74657266616365733a696e74657266616365731a190a09696e74657266616365120c0a046e616d651204657468301a080a06636f6e6669671a050a036d74751a06520439303030",
+      "method": "Set"
+    },
+    {
+      "expected": {
+        "kind": "request",
+        "mode": null,
+        "operations": [
+          "replace"
+        ],
+        "poll": false,
+        "read": false,
+        "target": "pe1",
+        "yang_paths": [
+          "/openconfig-network-instance:network-instances/network-instance=default/protocols/protocol=BGP,bgp"
+        ]
+      },
+      "message_hex": "0a0522037065311a98010a8f011a2f0a2d6f70656e636f6e6669672d6e6574776f726b2d696e7374616e63653a6e6574776f726b2d696e7374616e6365731a230a106e6574776f726b2d696e7374616e6365120f0a046e616d65120764656661756c741a0b0a0970726f746f636f6c731a2a0a0870726f746f636f6c12110a0a6964656e7469666965721203424750120b0a046e616d6512036267701a0452027b7d",
+      "method": "Set"
+    },
+    {
+      "expected": {
+        "kind": "refused",
+        "reason": "netconf_denied"
+      },
+      "message_hex": "0a0522037065311200",
+      "method": "Set"
+    },
+    {
+      "expected": {
+        "kind": "refused",
+        "reason": "gnmi_unparsed"
+      },
+      "message_hex": "0a052203706531",
+      "method": "Set"
+    },
+    {
+      "expected": {
+        "kind": "request",
+        "mode": "poll",
+        "operations": [],
+        "poll": false,
+        "read": true,
+        "target": "pe1",
+        "yang_paths": [
+          "/openconfig-interfaces:interfaces/interface=eth0/state/counters"
+        ]
+      },
+      "message_hex": "0a610a05220370653112560a541a220a206f70656e636f6e6669672d696e74657266616365733a696e74657266616365731a190a09696e74657266616365120c0a046e616d651204657468301a070a0573746174651a0a0a08636f756e746572732802",
+      "method": "Subscribe"
+    },
+    {
+      "expected": {
+        "kind": "request",
+        "mode": "stream",
+        "operations": [],
+        "poll": false,
+        "read": true,
+        "target": "pe1",
+        "yang_paths": [
+          "/openconfig-interfaces:interfaces/interface=eth0/state/counters"
+        ]
+      },
+      "message_hex": "0a5f0a05220370653112560a541a220a206f70656e636f6e6669672d696e74657266616365733a696e74657266616365731a190a09696e74657266616365120c0a046e616d651204657468301a070a0573746174651a0a0a08636f756e74657273",
+      "method": "Subscribe"
+    },
+    {
+      "expected": {
+        "kind": "request",
+        "mode": null,
+        "operations": [],
+        "poll": true,
+        "read": true,
+        "target": "",
+        "yang_paths": []
+      },
+      "message_hex": "1a00",
+      "method": "Subscribe"
+    },
+    {
+      "expected": {
+        "kind": "refused",
+        "reason": "gnmi_unparsed"
+      },
+      "message_hex": "",
+      "method": "Subscribe"
+    },
+    {
+      "expected": {
+        "kind": "refused",
+        "reason": "gnmi_unparsed"
+      },
+      "message_hex": "0a0501",
+      "method": "Get"
+    },
+    {
+      "expected": {
+        "kind": "refused",
+        "reason": "gnmi_unparsed"
+      },
+      "message_hex": "12271a0d0a0b696e7465722066616365731a160a09696e7465726661636512090a046e616d65120161",
+      "method": "Get"
+    }
+  ]
+}

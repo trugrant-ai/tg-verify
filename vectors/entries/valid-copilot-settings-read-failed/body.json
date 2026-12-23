@@ -1,0 +1,1 @@
+{"closed":[],"ended":"2026-12-14T15:00:11.590Z","errors":["access revoked: cloud identity policies: 403 PERMISSION_DENIED"],"findings":0,"link_id":"workspace","new":[],"origin":"mandate:m1-7b2d","provider":"google_workspace","settings":0,"started":"2026-12-14T15:00:11.510Z","tenant":"lab1","time":"2026-12-14T15:00:11.600Z","type":"copilot.settings_read","unreadable":[],"v":1}

@@ -1,0 +1,1 @@
+{"closed":[],"ended":"2026-12-14T15:00:11.490Z","errors":[],"findings":2,"link_id":"m365","new":["entra.user_consent","sharepoint.sharing_capability"],"origin":"mandate:m1-7b2d","provider":"m365","settings":3,"started":"2026-12-14T15:00:11.410Z","tenant":"lab1","time":"2026-12-14T15:00:11.500Z","type":"copilot.settings_read","unreadable":["copilot.agents_for_everyone"],"v":1}
