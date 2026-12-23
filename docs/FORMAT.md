@@ -566,7 +566,7 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
      tenant's Gate still decides every call. A passport is not reissued for a suspended or
      retired agent; relying parties that need revocation sooner than the 24 hours check the
      status list.
-20.210 a A key not trusted after a time, as a verifier needs it (contract 1.196; vectors 1.144).
+20.210 a A key not trusted after a time, as a verifier needs it (contract 1.197; vectors 1.144).
   a) A key.change "change" may carry "distrust": [{"kid", "after" (time), "reason": "lost" |
      "stolen" | "suspected"}] (absent or [] = none). Well formed when it is a list of objects
      with exactly those three members, each kid once and in the same change's
