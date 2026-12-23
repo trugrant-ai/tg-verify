@@ -1,0 +1,21 @@
+{
+  "approver_set": "admins",
+  "autonomy_applied": "act_on_own",
+  "finance": {
+    "class": "payee_change",
+    "cooling_s": 259200,
+    "payee": "acct_v1"
+  },
+  "hold_ttl_s": 3600,
+  "limit_ids": [],
+  "mode": "enforce",
+  "outcome": "hold",
+  "reason": "payee_change",
+  "required": 1,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-pay-allow"
+  ],
+  "suspend_agent": false
+}

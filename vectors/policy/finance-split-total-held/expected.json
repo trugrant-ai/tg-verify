@@ -1,0 +1,24 @@
+{
+  "approver_set": "as-approvers",
+  "autonomy_applied": "act_on_own",
+  "finance": {
+    "amount": 125000,
+    "class": "payment",
+    "currency": "USD",
+    "payee": "acct_v1"
+  },
+  "hold_ttl_s": 600,
+  "limit_ids": [
+    "l-payee-day"
+  ],
+  "mode": "enforce",
+  "outcome": "hold",
+  "reason": "limit_volume",
+  "required": 1,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-pay-allow"
+  ],
+  "suspend_agent": false
+}

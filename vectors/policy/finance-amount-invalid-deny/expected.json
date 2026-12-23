@@ -1,0 +1,21 @@
+{
+  "approver_set": null,
+  "autonomy_applied": "act_on_own",
+  "finance": {
+    "class": "payment",
+    "currency": "USD",
+    "payee": "acct_v1"
+  },
+  "hold_ttl_s": null,
+  "limit_ids": [],
+  "mode": "enforce",
+  "outcome": "deny",
+  "reason": "finance_amount_invalid",
+  "required": null,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-pay-allow"
+  ],
+  "suspend_agent": false
+}

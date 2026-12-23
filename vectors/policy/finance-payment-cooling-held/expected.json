@@ -1,0 +1,27 @@
+{
+  "approver_set": "admins",
+  "autonomy_applied": "act_on_own",
+  "finance": {
+    "amount": 125000,
+    "class": "payment",
+    "cooling": {
+      "changed_at": "2026-12-14T14:00:00.000Z",
+      "in_period": true,
+      "until": "2026-12-17T14:00:00.000Z"
+    },
+    "currency": "USD",
+    "payee": "acct_v1"
+  },
+  "hold_ttl_s": 3600,
+  "limit_ids": [],
+  "mode": "enforce",
+  "outcome": "hold",
+  "reason": "payee_cooling",
+  "required": 1,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-pay-allow"
+  ],
+  "suspend_agent": false
+}
