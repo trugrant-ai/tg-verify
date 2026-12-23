@@ -1,0 +1,22 @@
+{
+  "approver_set": "as-approvers",
+  "autonomy_applied": "act_on_own",
+  "finance": {
+    "amount": 600000,
+    "class": "payment",
+    "currency": "USD",
+    "payee": "acct_v1"
+  },
+  "hold_ttl_s": 600,
+  "limit_ids": [],
+  "mode": "enforce",
+  "outcome": "hold",
+  "reason": null,
+  "required": 2,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-pay-two"
+  ],
+  "suspend_agent": false
+}
