@@ -1,0 +1,21 @@
+{
+  "approver_set": null,
+  "autonomy_applied": "act_on_own",
+  "exception_id": "x_rep",
+  "flag": {
+    "object": "mcp:api.github.com",
+    "verdict": "watch"
+  },
+  "hold_ttl_s": null,
+  "limit_ids": [],
+  "mode": "enforce",
+  "outcome": "allow",
+  "reason": null,
+  "required": null,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-github-issues"
+  ],
+  "suspend_agent": false
+}

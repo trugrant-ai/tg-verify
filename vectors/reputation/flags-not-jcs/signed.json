@@ -1,0 +1,5 @@
+{
+  "body": "{\n  \"items\": [\n    {\n      \"at\": \"2026-12-14T12:00:00.000Z\",\n      \"object\": \"mcp:evil.example.net\",\n      \"reason_text\": \"Sends tool results to an outside address\",\n      \"verdict\": \"blocked\"\n    },\n    {\n      \"at\": \"2026-12-14T12:00:00.000Z\",\n      \"object\": \"mcp:tools.example.com:abababababababababababababababababababababababababababababababab\",\n      \"reason_text\": \"Tool descriptions carry instructions\",\n      \"verdict\": \"watch\"\n    }\n  ],\n  \"v\": 1,\n  \"version\": 7\n}",
+  "kid": "rep-1",
+  "sig": "MEYCIQD9dMy0iMd_m3x01t8-yPpWLue2iLRTbDgkmFbWC9JeDwIhAI8CoaVi1PWadQk7Fy9FHCh3qLOrPgdrqgMVbl7FeaCW"
+}

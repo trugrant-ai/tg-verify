@@ -1,0 +1,1 @@
+{"actor":"p_admin","detail":{"action":"register","agent_id":"a_orders","method":"postgres","schedule_days":90,"secret_ref_sha256":"878b5e05394021d7fec479d7ce1f313184648983e117416034feb92801ea598c","warn_days":14},"origin":"mandate:m1-7b2d","target":"sr_878b5e05394021d7","tenant":"lab1","time":"2026-12-14T15:00:11.900Z","type":"admin.action","v":1,"what":"secret_register"}

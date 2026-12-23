@@ -1,0 +1,11 @@
+{
+  "attempts": 1,
+  "candidates": [
+    {
+      "model": "model-a",
+      "provider": "llm-backup"
+    }
+  ],
+  "classified": null,
+  "route_id": "rt-eu"
+}

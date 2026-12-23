@@ -1,0 +1,1 @@
+{"agent_id":"a_billing_bot","declared":{"data_sets":[{"description":"support tickets, 2025","name":"tickets-2025"}],"framework":{"name":"LangGraph","version":"0.2"},"training":[{"kind":"fine_tune","model":"model-a","source":"tickets-2025"}]},"origin":"mandate:m1-7b2d","person_id":"p_owner","tenant":"lab1","time":"2026-12-14T15:00:09.995Z","type":"part.declared","v":1}

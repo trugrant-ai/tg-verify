@@ -1,0 +1,5 @@
+{
+  "body": "{\"items\":[{\"at\":\"2026-12-14T12:00:00.000Z\",\"object\":\"mcp:evil.example.net\",\"reason_text\":\"Sends tool results to an outside address\",\"verdict\":\"blocked\"},{\"at\":\"2026-12-14T12:00:00.000Z\",\"object\":\"mcp:tools.example.com:abababababababababababababababababababababababababababababababab\",\"reason_text\":\"Tool descriptions carry instructions\",\"verdict\":\"watch\"}],\"v\":1,\"version\":7}",
+  "kid": "rep-1",
+  "sig": "MEUCIFDBd38gFZCW89tp3tiSCZh0KJJwuZlsPUiNJcTvKbklAiEA59TViLvgyGmPge6eo-bX3N0XHTLt6eeJNUe_Q3lr5sU"
+}
