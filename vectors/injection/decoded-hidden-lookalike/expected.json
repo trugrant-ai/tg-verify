@@ -1,0 +1,22 @@
+{
+  "action": "stripped",
+  "decoded": [
+    "hidden",
+    "lookalike"
+  ],
+  "filter_ids": [],
+  "hits": [
+    {
+      "count": 1,
+      "pattern_id": "ignore-instructions",
+      "severity": "high"
+    },
+    {
+      "count": 1,
+      "pattern_id": "zero-width",
+      "severity": "low"
+    }
+  ],
+  "pack": "ip-2",
+  "text": "[removed:suspected-instruction]"
+}

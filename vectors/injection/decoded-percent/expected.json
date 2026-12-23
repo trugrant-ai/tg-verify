@@ -1,0 +1,16 @@
+{
+  "action": "stripped",
+  "decoded": [
+    "percent"
+  ],
+  "filter_ids": [],
+  "hits": [
+    {
+      "count": 1,
+      "pattern_id": "html-comment",
+      "severity": "high"
+    }
+  ],
+  "pack": "ip-2",
+  "text": "[removed:suspected-instruction]"
+}
