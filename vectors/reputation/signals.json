@@ -1,0 +1,101 @@
+{
+  "invalid": [
+    {
+      "name": "tenant_field",
+      "signal": {
+        "contributor": "92356cb42a810260b20f1b1c57d01de09435d7bc8f82754678045865396819c5",
+        "day": "2026-12-14",
+        "evidence_class": "gate_observed",
+        "kind": "response_injection",
+        "object": "mcp:tools.example.com",
+        "tenant": "t_acme",
+        "v": 1
+      }
+    },
+    {
+      "name": "free_text",
+      "signal": {
+        "contributor": "92356cb42a810260b20f1b1c57d01de09435d7bc8f82754678045865396819c5",
+        "day": "2026-12-14",
+        "evidence_class": "gate_observed",
+        "kind": "response_injection",
+        "note": "anything",
+        "object": "mcp:tools.example.com",
+        "v": 1
+      }
+    },
+    {
+      "name": "private_host",
+      "signal": {
+        "contributor": "92356cb42a810260b20f1b1c57d01de09435d7bc8f82754678045865396819c5",
+        "day": "2026-12-14",
+        "evidence_class": "gate_observed",
+        "kind": "response_injection",
+        "object": "mcp:10.0.0.7",
+        "v": 1
+      }
+    },
+    {
+      "name": "time_in_day",
+      "signal": {
+        "contributor": "92356cb42a810260b20f1b1c57d01de09435d7bc8f82754678045865396819c5",
+        "day": "2026-12-14T10:00:00Z",
+        "evidence_class": "gate_observed",
+        "kind": "response_injection",
+        "object": "mcp:tools.example.com",
+        "v": 1
+      }
+    },
+    {
+      "name": "kind",
+      "signal": {
+        "contributor": "92356cb42a810260b20f1b1c57d01de09435d7bc8f82754678045865396819c5",
+        "day": "2026-12-14",
+        "evidence_class": "gate_observed",
+        "kind": "other",
+        "object": "mcp:tools.example.com",
+        "v": 1
+      }
+    },
+    {
+      "name": "evidence",
+      "signal": {
+        "contributor": "92356cb42a810260b20f1b1c57d01de09435d7bc8f82754678045865396819c5",
+        "day": "2026-12-14",
+        "evidence_class": "tenant_said",
+        "kind": "response_injection",
+        "object": "mcp:tools.example.com",
+        "v": 1
+      }
+    },
+    {
+      "name": "contributor_not_hex",
+      "signal": {
+        "contributor": "t_acme",
+        "day": "2026-12-14",
+        "evidence_class": "gate_observed",
+        "kind": "response_injection",
+        "object": "mcp:tools.example.com",
+        "v": 1
+      }
+    }
+  ],
+  "valid": [
+    {
+      "contributor": "92356cb42a810260b20f1b1c57d01de09435d7bc8f82754678045865396819c5",
+      "day": "2026-12-14",
+      "evidence_class": "gate_observed",
+      "kind": "response_injection",
+      "object": "mcp:tools.example.com",
+      "v": 1
+    },
+    {
+      "contributor": "92356cb42a810260b20f1b1c57d01de09435d7bc8f82754678045865396819c5",
+      "day": "2026-12-14",
+      "evidence_class": "gate_observed",
+      "kind": "response_injection",
+      "object": "mcp:tools.example.com:abababababababababababababababababababababababababababababababab",
+      "v": 1
+    }
+  ]
+}

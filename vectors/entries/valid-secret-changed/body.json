@@ -1,0 +1,1 @@
+{"job_id":"sj_0123456789abcdef","kind":"change","method":"postgres","origin":"mandate:m1-7b2d","result":"done","secret_id":"sr_878b5e05394021d7","secret_ref_sha256":"878b5e05394021d7fec479d7ce1f313184648983e117416034feb92801ea598c","step":"done","tenant":"lab1","time":"2026-12-14T15:00:12.000Z","type":"secret.changed","v":1,"which":"current"}
