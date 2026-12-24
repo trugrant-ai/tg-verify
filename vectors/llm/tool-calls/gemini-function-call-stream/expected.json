@@ -1,0 +1,12 @@
+{
+  "calls": [
+    {
+      "args": {
+        "command": "ls -la"
+      },
+      "id": "call_g2",
+      "name": "run_shell_command"
+    }
+  ],
+  "text": "Listing."
+}

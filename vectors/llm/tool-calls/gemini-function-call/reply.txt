@@ -1,0 +1,1 @@
+{"candidates":[{"content":{"parts":[{"text":"Cleaning the build directory."},{"functionCall":{"args":{"command":"rm -rf build","dir_path":"/home/ana/repo"},"name":"run_shell_command"}}],"role":"model"},"finishReason":"STOP","index":0}],"modelVersion":"gemini-2.5-pro","responseId":"r_g1","usageMetadata":{"candidatesTokenCount":9,"promptTokenCount":30,"totalTokenCount":39}}

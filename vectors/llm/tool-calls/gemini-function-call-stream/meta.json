@@ -1,0 +1,4 @@
+{
+  "endpoint": "stream-generate-content",
+  "stream": true
+}
