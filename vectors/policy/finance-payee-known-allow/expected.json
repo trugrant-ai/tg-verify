@@ -1,0 +1,30 @@
+{
+  "approver_set": null,
+  "autonomy_applied": "act_on_own",
+  "finance": {
+    "amount": 125000,
+    "class": "payment",
+    "currency": "EUR",
+    "known": {
+      "account": true,
+      "payee": true,
+      "scope": "person"
+    },
+    "payee": "V-GLOBEX-7",
+    "record": {
+      "found": false
+    }
+  },
+  "hold_ttl_s": null,
+  "limit_ids": [],
+  "mode": "enforce",
+  "outcome": "allow",
+  "reason": null,
+  "required": null,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-pay-allow"
+  ],
+  "suspend_agent": false
+}

@@ -1,0 +1,32 @@
+{
+  "approver_set": null,
+  "autonomy_applied": "act_on_own",
+  "finance": {
+    "amount": 125000,
+    "class": "payment",
+    "currency": "EUR",
+    "known": {
+      "account": false,
+      "payee": false,
+      "scope": "person"
+    },
+    "payee": "V-ACME-100",
+    "record": {
+      "account_match": true,
+      "found": true,
+      "name_match": true
+    }
+  },
+  "hold_ttl_s": null,
+  "limit_ids": [],
+  "mode": "enforce",
+  "outcome": "allow",
+  "reason": null,
+  "required": null,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-pay-allow"
+  ],
+  "suspend_agent": false
+}
