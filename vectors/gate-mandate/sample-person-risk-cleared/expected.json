@@ -1,0 +1,10 @@
+{
+  "data": {
+    "person_id": "p_ana",
+    "seq": 42,
+    "tenant": "lab1",
+    "v": 1
+  },
+  "ok": true,
+  "type": "PersonRiskCleared"
+}

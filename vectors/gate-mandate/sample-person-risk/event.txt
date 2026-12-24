@@ -1,0 +1,3 @@
+event: PersonRisk
+data: {"level":"high","person_id":"p_ana","seq":41,"since":"2026-11-30T15:00:00.000Z","source":"entra","tenant":"lab1","v":1}
+

@@ -1,0 +1,25 @@
+{
+  "approver_set": "as-approvers",
+  "autonomy_applied": "act_on_own",
+  "groups_used": [
+    "finance"
+  ],
+  "hold_ttl_s": 3600,
+  "limit_ids": [],
+  "mode": "enforce",
+  "obo_cap": "rule_scope",
+  "outcome": "hold",
+  "outside_risk": {
+    "level": "high",
+    "person_id": "p_ana",
+    "source": "entra"
+  },
+  "reason": "person_at_risk",
+  "required": 1,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-obo-finance"
+  ],
+  "suspend_agent": false
+}
