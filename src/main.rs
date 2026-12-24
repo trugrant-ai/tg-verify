@@ -2,12 +2,14 @@
 //!
 //! tg-verify <export.jsonl> <public-keys.json> [--report <path>] [--tlog <anchors.json>] [--tlog-require]
 //! tg-verify passport <passport.json> <public-keys.json> [--status <status.json>] [--at <time>]
+//! tg-verify mandate <mandate.json> <public-keys.json> [--at <time>]
 //! Exit 0 PASS, 1 FAIL, 2 bad input. One line on stdout; a JSON report beside the export.
 
 #[macro_use]
 mod check;
 mod crypto;
 mod json;
+mod mandate;
 mod passport;
 mod tlog;
 use json::J;
@@ -17,33 +19,25 @@ const USAGE: &str =
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
-    let r =
-        if args.first().is_some_and(|a| a == "passport") { passport::run(&args[1..]) } else { export(&args) };
+    let r = match args.first().map(String::as_str) {
+        Some("passport") => passport::run(&args[1..]),
+        Some("mandate") => mandate::run(&args[1..]),
+        _ => export(&args),
+    };
+    let code = r.as_ref().map_or(2, |x| x.1);
     match r {
-        Ok((line, code)) => {
-            println!("{line}");
-            ExitCode::from(code)
-        }
-        Err(e) => {
-            eprintln!("{e}");
-            ExitCode::from(2)
-        }
+        Ok((line, _)) => println!("{line}"),
+        Err(e) => eprintln!("{e}"),
     }
+    ExitCode::from(code)
 }
 /// The export check: the stdout line and exit code, or what goes to stderr (exit 2).
 fn export(args: &[String]) -> Result<(String, u8), String> {
-    let (mut pos, mut report, mut anchors, mut require, mut ok) = (vec![], None, None, false, true);
-    let mut it = args.iter();
+    let (mut pos, mut report, mut anchors, mut require, mut it) = (vec![], None, None, false, args.iter());
     while let Some(a) = it.next() {
         match a.as_str() {
-            "--report" => match it.next() {
-                Some(v) => report = Some(v.clone()),
-                None => ok = false,
-            },
-            "--tlog" => match it.next() {
-                Some(v) => anchors = Some(v.clone()),
-                None => ok = false,
-            },
+            "--report" => report = Some(it.next().ok_or(USAGE)?.clone()),
+            "--tlog" => anchors = Some(it.next().ok_or(USAGE)?.clone()),
             "--tlog-require" => require = true,
             _ => pos.push(a.clone()),
         }
@@ -53,7 +47,7 @@ fn export(args: &[String]) -> Result<(String, u8), String> {
     else {
         return Err(USAGE.into());
     };
-    ensure!(ok && (!require || anchors.is_some()), USAGE.into());
+    ensure!(!require || anchors.is_some(), USAGE.into());
     let read = |p: &str| std::fs::read(p).map_err(|e| format!("cannot read {p}: {e}"));
     let tlog_bytes = anchors.as_deref().map(read).transpose()?;
     let (line, code, report_json) =
@@ -77,33 +71,19 @@ pub fn run(export: &[u8], keys: &[u8], tlog: Option<(&[u8], bool)>) -> (String, 
                 o.notes.push(note);
             }
             Err(f) => {
-                let input = f.code == "tlog_bad_input";
-                res = Err(check::Fail {
-                    check: if input { "input" } else { "V5" },
-                    seq: None,
-                    line: None,
-                    code: f.code,
-                    message: f.message,
-                    public_keys: false,
-                    anchor: Some(f.anchor),
-                });
+                let check = if f.code == "tlog_bad_input" { "input" } else { "V5" };
+                let (code, message, anchor) = (f.code, f.message, Some(f.anchor));
+                res = Err(check::Fail { check, code, message, anchor, ..Default::default() });
             }
         }
     }
     let opt = |n: Option<u64>| n.map_or(J::Null, |n| J::Int(n as i64));
     let (line, code, result, failure) = match &res {
         Ok(()) => {
-            let mut line = format!(
-                "PASS tenant={} entries={}..{} checkpoints={} approvals={}",
-                o.tenant.as_deref().unwrap_or(""),
-                o.from.unwrap_or(0),
-                o.to.unwrap_or(0),
-                o.checkpoints,
-                o.approvals
-            );
-            if tlog.is_some() {
-                line += &format!(" anchors={anchors}");
-            }
+            let (t, f, to) = (o.tenant.as_deref().unwrap_or(""), o.from.unwrap_or(0), o.to.unwrap_or(0));
+            let (c, a) = (o.checkpoints, o.approvals);
+            let mut line = format!("PASS tenant={t} entries={f}..{to} checkpoints={c} approvals={a}");
+            line += &tlog.map_or(String::new(), |_| format!(" anchors={anchors}"));
             (line, 0, "PASS", J::Null)
         }
         Err(f) => {
@@ -122,9 +102,7 @@ pub fn run(export: &[u8], keys: &[u8], tlog: Option<(&[u8], bool)>) -> (String, 
                 ("code".into(), J::Str(f.code.into())),
                 ("message".into(), J::Str(f.message.clone())),
             ];
-            if let Some(a) = f.anchor {
-                failure.push(("anchor".into(), opt(a.map(|i| i as u64))));
-            }
+            failure.extend(f.anchor.map(|a| ("anchor".into(), opt(a.map(|i| i as u64)))));
             (format!("{result} {at} {}: {}", f.code, f.message), code, result, J::Obj(failure))
         }
     };
@@ -146,8 +124,6 @@ pub fn run(export: &[u8], keys: &[u8], tlog: Option<(&[u8], bool)>) -> (String, 
     for (k, n) in counts.into_iter().filter(|x| x.1 > 0) {
         report.push((k.into(), J::Int(n as i64)));
     }
-    if tlog.is_some() {
-        report.push(("anchors_checked".into(), J::Int(anchors as i64)));
-    }
+    report.extend(tlog.map(|_| ("anchors_checked".into(), J::Int(anchors as i64))));
     (line, code, json::jcs(&J::Obj(report)))
 }

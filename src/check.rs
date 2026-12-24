@@ -11,17 +11,12 @@ const KEY_TYPES: [&str; 8] = ["genesis", "key.change", "passkey.add", "passkey.r
 const MIN_WAIT_S: i64 = 86_400;
 /// FORMAT.md 3.6: every live alg; anything else is unknown_alg (exit 2), never a pass.
 const ALGS: [&str; 2] = ["ECDSA-P256", "ML-DSA-65"];
-#[derive(Debug)]
-pub struct Fail {
-    pub check: &'static str,
-    pub seq: Option<u64>,
-    pub line: Option<u64>,
-    pub code: &'static str,
-    pub message: String,
-    pub public_keys: bool,
-    /// V5 and its input problems (with --tlog): the anchor that failed, if any.
-    pub anchor: Option<Option<usize>>,
-}
+/// A check that failed: where (seq, or the line or the keys file for bad input), its code and
+/// message; `anchor` for V5 and its input problems (with --tlog): the anchor that failed, if any.
+#[derive(Debug, Default)]
+#[rustfmt::skip]
+pub struct Fail { pub check: &'static str, pub seq: Option<u64>, pub line: Option<u64>,
+    pub code: &'static str, pub message: String, pub public_keys: bool, pub anchor: Option<Option<usize>> }
 fn fail(check: &'static str, seq: u64, code: &'static str, m: impl Into<String>) -> Fail {
     Fail { check, seq: Some(seq), line: None, code, message: m.into(), public_keys: false, anchor: None }
 }
@@ -34,15 +29,10 @@ fn bad_keys(code: &'static str, m: impl Into<String>) -> Fail {
 pub type R<T> = Result<T, Fail>;
 /// Returns `Err(err)` unless `ok` holds; `err` is built only on failure. The `=>` form is for
 /// calls too long for one line (rustfmt leaves it as written).
+#[rustfmt::skip]
 macro_rules! ensure {
-    ($ok:expr, $err:expr) => {
-        if !$ok {
-            return Err($err);
-        }
-    };
-    ($ok:expr => $err:expr) => {
-        ensure!($ok, $err)
-    };
+    ($ok:expr, $err:expr) => { if !$ok { return Err($err); } };
+    ($ok:expr => $err:expr) => { ensure!($ok, $err) };
 }
 fn bad_case(seq: u64, m: &str) -> Fail {
     fail("V4", seq, "recovery_bad_case", m)
@@ -50,44 +40,20 @@ fn bad_case(seq: u64, m: &str) -> Fail {
 fn is_key_type(v: &J) -> bool {
     KEY_TYPES.contains(&v.str("type").unwrap_or(""))
 }
+/// What the checks found; expired, erased and withheld count hash-only entries (contract 20.68
+/// h, 20.143 e).
 #[derive(Debug, Default)]
-pub struct Outcome {
-    pub tenant: Option<String>,
-    pub from: Option<u64>,
-    pub to: Option<u64>,
-    pub entries: u64,
-    pub checkpoints: u64,
-    pub approvals: u64,
-    pub notes: Vec<String>,
-    /// Hash-only entries (contract 20.68 h, 20.143 e): expired, erased, withheld.
-    pub expired: u64,
-    pub erased: u64,
-    pub withheld: u64,
-}
-struct Body {
-    seq: u64,
-    text: String,
-    v: J,
-    hash: [u8; 32],
-}
-pub struct Sig {
-    wid: Option<String>,
-    pub kid: String,
-    pub alg: String,
-    pub sig: Vec<u8>,
-}
-struct Ckpt {
-    line: u64,
-    hash: [u8; 32],
-    text: String,
-    size: u64,
-    head: [u8; 32],
-    key_head: [u8; 32],
-    key_count: u64,
-    prev: Option<[u8; 32]>,
-    sigs: Vec<Sig>,
-    cosigs: Vec<Sig>,
-}
+#[rustfmt::skip]
+pub struct Outcome { pub tenant: Option<String>, pub from: Option<u64>, pub to: Option<u64>, pub entries: u64,
+    pub checkpoints: u64, pub approvals: u64, pub notes: Vec<String>, pub expired: u64, pub erased: u64,
+    pub withheld: u64 }
+#[rustfmt::skip]
+struct Body { seq: u64, text: String, v: J, hash: [u8; 32] }
+#[rustfmt::skip]
+pub struct Sig { wid: Option<String>, pub kid: String, pub alg: String, pub sig: Vec<u8> }
+#[rustfmt::skip]
+struct Ckpt { line: u64, hash: [u8; 32], text: String, size: u64, head: [u8; 32], key_head: [u8; 32],
+    key_count: u64, prev: Option<[u8; 32]>, sigs: Vec<Sig>, cosigs: Vec<Sig> }
 enum Item {
     Entry(Body, [u8; 32]),
     /// A hash-only entry (20.68 g): seq, body_hash, entry_hash, why (0 expired, 1 erased,
@@ -95,14 +61,8 @@ enum Item {
     Hash(u64, [u8; 32], [u8; 32], u8),
     Ckpt(Ckpt),
 }
-struct Export {
-    tenant: String,
-    from: u64,
-    to: u64,
-    prelude: Vec<Body>,
-    before: Vec<Ckpt>,
-    items: Vec<Item>,
-}
+#[rustfmt::skip]
+struct Export { tenant: String, from: u64, to: u64, prelude: Vec<Body>, before: Vec<Ckpt>, items: Vec<Item> }
 fn body(line: u64, text: &str) -> R<J> {
     ensure!(text.len() <= MAX_BODY, bad(line, "entry_too_large", format!("body is {} bytes", text.len())));
     let v = parse(text).map_err(|e| bad(line, "bad_encoding", format!("body: {e}")))?;
@@ -124,13 +84,10 @@ pub fn sigs(line: u64, rec: &J, k: &str, witness: bool) -> R<Vec<Sig>> {
     for s in list {
         let alg = s.str("alg").filter(|a| ALGS.contains(a));
         let alg = alg.ok_or_else(|| bad(line, "unknown_alg", format!("{k}: alg {:?}", s.get("alg"))))?.into();
-        let wid = s.str("wid").map(str::to_string);
-        match (s.str("kid"), s.str("sig").and_then(unb64u)) {
-            (Some(kid), Some(sig)) if wid.is_some() == witness => {
-                out.push(Sig { wid, kid: kid.into(), alg, sig })
-            }
-            _ => return Err(bad(line, "bad_encoding", format!("{k}: bad signature object"))),
-        }
+        let (wid, kid, sig) = (s.str("wid").map(str::to_string), s.str("kid"), s.str("sig").and_then(unb64u));
+        let e = || bad(line, "bad_encoding", format!("{k}: bad signature object"));
+        let (Some(kid), Some(sig), true) = (kid, sig, wid.is_some() == witness) else { return Err(e()) };
+        out.push(Sig { wid, kid: kid.into(), alg, sig });
     }
     Ok(out)
 }
@@ -140,14 +97,9 @@ pub fn is_time(s: &str) -> bool {
         b[r].iter().try_fold(0u32, |a, c| c.is_ascii_digit().then(|| a * 10 + u32::from(c - b'0')))
     };
     let seps = [(4, b'-'), (7, b'-'), (10, b'T'), (13, b':'), (16, b':'), (19, b'.'), (23, b'Z')];
-    if b.len() != 24 || seps.iter().any(|(i, c)| b[*i] != *c) {
-        return false;
-    }
-    let (Some(y), Some(mo), Some(d), Some(h), Some(mi), Some(se), Some(_)) =
-        (n(0..4), n(5..7), n(8..10), n(11..13), n(14..16), n(17..19), n(20..23))
-    else {
-        return false;
-    };
+    let all = || Some((n(0..4)?, n(5..7)?, n(8..10)?, n(11..13)?, n(14..16)?, n(17..19)?, n(20..23)?));
+    let ok = b.len() == 24 && seps.iter().all(|(i, c)| b[*i] == *c);
+    let Some((y, mo, d, h, mi, se, _)) = ok.then(all).flatten() else { return false };
     let leap = (y % 4 == 0 && y % 100 != 0) || y % 400 == 0;
     let days = [31, if leap { 29 } else { 28 }, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
     (1..=12).contains(&mo) && (1..=days[mo as usize - 1]).contains(&d) && h < 24 && mi < 60 && se < 60
@@ -159,17 +111,12 @@ fn read_export(data: &[u8], out: &mut Outcome) -> R<Export> {
     let last = lines.len() as u64;
     ensure!(lines.pop() == Some(""), bad(last, "not_jsonl", "file does not end with a newline"));
     let mut recs = vec![];
-    for (i, l) in lines.iter().enumerate() {
-        let n = i as u64 + 1;
-        match parse(l) {
-            Ok(v) if v.is_obj() => recs.push((n, v)),
-            _ => return Err(bad(n, "not_jsonl", "line is not a JSON object")),
-        }
+    for (n, l) in (1..).zip(&lines) {
+        let v = parse(l).ok().filter(J::is_obj);
+        recs.push((n, v.ok_or_else(|| bad(n, "not_jsonl", "line is not a JSON object"))?));
     }
     let last_line = recs.len() as u64;
-    let Some((_, h)) = recs.first() else {
-        return Err(bad(1, "missing_header", "empty file"));
-    };
+    let (_, h) = recs.first().ok_or_else(|| bad(1, "missing_header", "empty file"))?;
     ensure!(h.str("rec") == Some("header"), bad(1, "missing_header", "first line is not the header"));
     ensure!(h.str("format") == Some("trugrant-export") && h.int("v") == Some(1) =>
         bad(1, "unsupported_version", "header format or v"));
@@ -178,9 +125,7 @@ fn read_export(data: &[u8], out: &mut Outcome) -> R<Export> {
     let to = uint_field(1, h, "to")?;
     ensure!(h.str("created").is_some_and(is_time), bad(1, "bad_encoding", "header created is not a time"));
     ensure!(to >= from, bad(1, "bad_order", "header to is below from"));
-    out.tenant = Some(tenant.to_string());
-    out.from = Some(from);
-    out.to = Some(to);
+    (out.tenant, out.from, out.to) = (Some(tenant.to_string()), Some(from), Some(to));
     let mut ex =
         Export { tenant: tenant.to_string(), from, to, prelude: vec![], before: vec![], items: vec![] };
     let mut phase = 0; // 0 key prelude, 1 checkpoints before the entries, 2 entries
@@ -193,12 +138,9 @@ fn read_export(data: &[u8], out: &mut Outcome) -> R<Export> {
                 ensure!(phase > 0, bad(n, "bad_order", "hash record before the entries"));
                 let seq = uint_field(n, r, "seq")?;
                 let (bh, eh) = (hex32_field(n, r, "body_hash")?, hex32_field(n, r, "entry_hash")?);
-                let why = match r.str("why") {
-                    Some("expired") => 0,
-                    Some("erased") => 1,
-                    Some("withheld") => 2,
-                    _ => return Err(bad(n, "bad_encoding", "why is expired, erased or withheld")),
-                };
+                let why = ["expired", "erased", "withheld"].iter().position(|w| r.str("why") == Some(*w));
+                let why =
+                    why.ok_or_else(|| bad(n, "bad_encoding", "why is expired, erased or withheld"))? as u8;
                 ensure!(!ex.prelude.iter().any(|p| p.seq == seq) =>
                     bad(n, "bad_order", "key entry as hash record"));
                 phase = 2;
@@ -225,10 +167,8 @@ fn read_export(data: &[u8], out: &mut Outcome) -> R<Export> {
                 let t = r.str("body").ok_or_else(|| bad(n, "bad_encoding", "body is not a string"))?;
                 let (s, c) = (sigs(n, r, "sigs", false)?, sigs(n, r, "cosigs", true)?);
                 let v = body(n, t)?;
-                let prev = match v.get("prev") {
-                    Some(J::Null) => None,
-                    _ => Some(hex32_field(n, &v, "prev")?),
-                };
+                let prev =
+                    if v.get("prev") == Some(&J::Null) { None } else { Some(hex32_field(n, &v, "prev")?) };
                 let c = Ckpt {
                     line: n,
                     hash: sha256(&[t.as_bytes()]),
@@ -251,11 +191,9 @@ fn read_export(data: &[u8], out: &mut Outcome) -> R<Export> {
             other => return Err(bad(n, "unknown_rec", format!("rec {other:?}"))),
         }
     }
-    let nb = ex.before.len();
-    if (from == 0 && nb != 0) || (from > 0 && !(1..=2).contains(&nb)) {
-        let l = ex.before.first().map_or(2, |c| c.line);
-        return Err(bad(l, "bad_order", "wrong number of checkpoints before the entries"));
-    }
+    let (nb, l) = (ex.before.len(), ex.before.first().map_or(2, |c| c.line));
+    ensure!(if from == 0 { nb == 0 } else { (1..=2).contains(&nb) } =>
+        bad(l, "bad_order", "wrong number of checkpoints before the entries"));
     if let Some(start) = ex.before.last() {
         ensure!(start.size == from, bad(start.line, "bad_order", "start checkpoint size is not from"));
         ensure!(nb != 1 || start.prev.is_none() =>
@@ -282,12 +220,14 @@ fn read_export(data: &[u8], out: &mut Outcome) -> R<Export> {
     Ok(ex)
 }
 /// Keys in force at bound b (FORMAT.md 7.4): added at seq < b and not retired at seq < b.
+/// customer (kid, spki), custody (kid, "free" | "managed", contract 20.61 a), witness (wid, kid, spki).
 #[derive(Default)]
-struct Keys {
-    customer: Vec<(String, String)>,        // kid, spki
-    custody: Vec<(String, String)>,         // kid, "free" | "managed" (contract 20.61 a)
-    witness: Vec<(String, String, String)>, // wid, kid, spki
-    threshold: i64,
+#[rustfmt::skip]
+struct Keys { customer: Vec<(String, String)>, custody: Vec<(String, String)>,
+    witness: Vec<(String, String, String)>, threshold: i64 }
+/// A key's kid and its field `f`.
+fn pair(c: &J, f: &str) -> Option<(String, String)> {
+    Some((c.str("kid")?.into(), c.str(f)?.into()))
 }
 fn keys_at(prelude: &[Body], b: u64) -> Keys {
     let mut k = Keys::default();
@@ -302,20 +242,14 @@ fn keys_at(prelude: &[Body], b: u64) -> Keys {
                 k.customer.retain(|(kid, _)| !retired("retire_customer_kids", kid));
                 k.custody.retain(|(kid, _)| !retired("retire_customer_kids", kid));
                 k.witness.retain(|(_, kid, _)| !retired("retire_witness_kids", kid));
-                if let Some(t) = ch.int("witness_threshold") {
-                    k.threshold = t;
-                }
+                k.threshold = ch.int("witness_threshold").unwrap_or(k.threshold);
             }
             _ => {}
         }
         let (cs, ws) = added(&e.v);
-        k.customer.extend(cs.iter().filter_map(|c| Some((c.str("kid")?.into(), c.str("spki")?.into()))));
-        let told = |c: &J| matches!(c.str("custody"), Some("free" | "managed")) && c.str("spki").is_some();
-        k.custody.extend(
-            cs.iter()
-                .filter(|c| told(c))
-                .filter_map(|c| Some((c.str("kid")?.into(), c.str("custody")?.into()))),
-        );
+        let told = |c: &&J| matches!(c.str("custody"), Some("free" | "managed")) && c.str("spki").is_some();
+        k.customer.extend(cs.iter().filter_map(|c| pair(c, "spki")));
+        k.custody.extend(cs.iter().filter(told).filter_map(|c| pair(c, "custody")));
         k.witness.extend(
             ws.iter()
                 .filter_map(|c| Some((c.str("wid")?.into(), c.str("kid")?.into(), c.str("spki")?.into()))),
@@ -349,13 +283,9 @@ fn v1(ex: &Export, out: &mut Outcome) -> R<()> {
         ensure!(n == kc, err(s, "key_count_mismatch", format!("key_count {n} != {kc}")));
         Ok(())
     };
-    for c in &ex.before {
-        check_keys(c)?;
-    }
-    let mut head = ex.before.last().map_or([0u8; 32], |c| c.head);
-    let mut next = ex.from;
-    let mut last_size = ex.before.last().map_or(0, |c| c.size);
-    let mut hashed: Vec<u64> = vec![];
+    ex.before.iter().try_for_each(&check_keys)?;
+    let (mut head, mut next) = (ex.before.last().map_or([0u8; 32], |c| c.head), ex.from);
+    let (mut last_size, mut hashed) = (ex.before.last().map_or(0, |c| c.size), Vec::<u64>::new());
     for it in &ex.items {
         match it {
             Item::Entry(..) | Item::Hash(..) => {
@@ -374,9 +304,7 @@ fn v1(ex: &Export, out: &mut Outcome) -> R<()> {
                 let h = sha256(&[b"TG-ENTRY-V1\0", &s.to_be_bytes(), &head, bh]);
                 ensure!(h == *eh =>
                     err(s, "hash_mismatch", format!("entry_hash {} recomputes as {}", hex(eh), hex(&h))));
-                head = h;
-                next += 1;
-                out.entries += 1;
+                (head, next, out.entries) = (h, next + 1, out.entries + 1);
             }
             Item::Ckpt(c) => {
                 let (s, size) = (c.size.saturating_sub(1), c.size);
@@ -415,10 +343,7 @@ fn checked(ex: &Export) -> Vec<(&Ckpt, Option<&Ckpt>, Keys)> {
     let all: Vec<&Ckpt> = ex
         .before
         .iter()
-        .chain(ex.items.iter().filter_map(|i| match i {
-            Item::Ckpt(c) => Some(c),
-            Item::Entry(..) | Item::Hash(..) => None,
-        }))
+        .chain(ex.items.iter().filter_map(|i| if let Item::Ckpt(c) = i { Some(c) } else { None }))
         .collect();
     let skip = usize::from(ex.before.len() == 2);
     (skip..all.len())
@@ -440,10 +365,9 @@ fn v2(ex: &Export, pk: &J, out: &mut Outcome) -> R<()> {
     for e in &ex.prelude {
         let (cs, ws) = added(&e.v);
         for ((who, file, fields), keys) in kinds.iter().zip([cs, ws]) {
-            if let Some(k) = keys.iter().find(|k| !file.iter().any(|f| same(k, f, fields))) {
-                let m = format!("{who} key {:?} differs from the public-keys file", k.str("kid"));
-                return Err(fail("V2", e.seq, "key_mismatch", m));
-            }
+            let k = keys.iter().find(|k| !file.iter().any(|f| same(k, f, fields)));
+            let m = |k: &J| format!("{who} key {:?} differs from the public-keys file", k.str("kid"));
+            ensure!(k.is_none(), fail("V2", e.seq, "key_mismatch", k.map(m).unwrap_or_default()));
         }
     }
     let ds = distrusts(ex)?;
@@ -460,9 +384,7 @@ fn v2(ex: &Export, pk: &J, out: &mut Outcome) -> R<()> {
         for (i, (n, kid, after, _, adds)) in ds.iter().enumerate() {
             let span = (b..c.size).contains(n);
             let late = c.size <= *n && time > time_ms(after) && keys.customer.iter().any(|(k, _)| k == kid);
-            if span || late {
-                keys.customer.retain(|(k, _)| k != kid);
-            }
+            keys.customer.retain(|(k, _)| !(span || late) || k != kid);
             if span {
                 keys.customer.extend(adds.iter().cloned());
             } else if late {
@@ -473,16 +395,16 @@ fn v2(ex: &Export, pk: &J, out: &mut Outcome) -> R<()> {
         let msg = [b"TG-CHECKPOINT-V1\n".as_slice(), c.text.as_bytes()].concat();
         let mut good = BTreeSet::new();
         for g in c.sigs.iter().filter(|g| !skip.contains(&g.kid.as_str())) {
-            let Some((_, spki)) = keys.customer.iter().find(|(k, _)| *k == g.kid) else {
-                return Err(fail("V2", s, "key_not_in_force", format!("kid {} is not in force", g.kid)));
-            };
+            let k = keys.customer.iter().find(|(k, _)| *k == g.kid);
+            let (_, spki) =
+                k.ok_or_else(|| fail("V2", s, "key_not_in_force", format!("kid {} is not in force", g.kid)))?;
             let ok = spki_verify(&g.alg, spki, &msg, &g.sig);
             ensure!(ok, fail("V2", s, "bad_signature", format!("signature by {} does not check", g.kid)));
             good.insert(g.kid.as_str());
         }
-        if let Some((kid, _)) = keys.customer.iter().find(|(k, _)| !good.contains(k.as_str())) {
-            return Err(fail("V2", s, "missing_signature", format!("no signature by {kid}")));
-        }
+        let miss = keys.customer.iter().find(|(k, _)| !good.contains(k.as_str())).map(|k| k.0.as_str());
+        ensure!(miss.is_none() =>
+            fail("V2", s, "missing_signature", format!("no signature by {}", miss.unwrap_or(""))));
         out.checkpoints += 1;
     }
     // Contract 20.61 b: one note per run of checkpoints whose customer keys in force all say
@@ -522,8 +444,7 @@ fn distrusts(ex: &Export) -> R<Vec<Distrust<'_>>> {
         let retired = ch.arr("retire_customer_kids").unwrap_or(&[]);
         ensure!(ch.get("distrust").is_none() || ch.arr("distrust").is_some() =>
             fail("V2", e.seq, "bad_distrust", "distrust is not a list"));
-        let adds = added(&e.v).0.iter().filter_map(|c| Some((c.str("kid")?.into(), c.str("spki")?.into())));
-        let adds: Vec<(String, String)> = adds.collect();
+        let adds: Vec<(String, String)> = added(&e.v).0.iter().filter_map(|c| pair(c, "spki")).collect();
         for d in list {
             let f = |k| d.str(k).unwrap_or("");
             let (kid, after, why) = (f("kid"), f("after"), f("reason"));
@@ -561,11 +482,8 @@ fn v3(ex: &Export, out: &mut Outcome) -> R<()> {
         let msg = [b"TG-COSIGN-V1\n".as_slice(), c.text.as_bytes()].concat();
         for g in &c.cosigs {
             let wid = g.wid.as_deref().unwrap_or("");
-            let ok = keys
-                .witness
-                .iter()
-                .find(|(w, k, _)| w == wid && *k == g.kid)
-                .is_some_and(|(_, _, spki)| spki_verify(&g.alg, spki, &msg, &g.sig));
+            let key = keys.witness.iter().find(|(w, k, _)| w == wid && *k == g.kid);
+            let ok = key.is_some_and(|(_, _, spki)| spki_verify(&g.alg, spki, &msg, &g.sig));
             ensure!(ok =>
                 fail("V3", s, "bad_cosignature", format!("cosignature by {wid}/{} does not check", g.kid)));
         }
@@ -618,13 +536,13 @@ fn break_glass(ex: &Export, all: &[(&Ckpt, Option<&Ckpt>, Keys)], i: usize) -> B
             return None;
         }
         if c.size > kc.seq {
-            return case(ex, kc, w);
+            return Some(case(ex, kc, w));
         }
     }
     None
 }
 /// The witness.break_glass case of break-glass key.change kc removing W (vector rules 140).
-fn case(ex: &Export, kc: &Body, w: &str) -> BgResult {
+fn case(ex: &Export, kc: &Body, w: &str) -> Result<(), (&'static str, String)> {
     let id = kc.v.get("break_glass").and_then(|b| b.str("case_id"));
     let of = |t: &str, lo: u64| {
         ex.items.iter().find_map(|x| match x {
@@ -634,35 +552,28 @@ fn case(ex: &Export, kc: &Body, w: &str) -> BgResult {
             _ => None,
         })
     };
-    let e = |c: &'static str, m: &str| Some(Err((c, format!("case {}: {m}", id.unwrap_or("")))));
-    let Some(b) = of("witness.break_glass", 0) else {
-        return e("break_glass_missing", "no witness.break_glass before the key.change");
-    };
-    let ch = hex(&sha256(&[crate::json::jcs(kc.v.get("change")?).as_bytes()]));
+    let e = |c: &'static str, m: &str| (c, format!("case {}: {m}", id.unwrap_or("")));
+    let b = of("witness.break_glass", 0);
+    let b = b.ok_or_else(|| e("break_glass_missing", "no witness.break_glass before the key.change"))?;
+    let ch = hex(&sha256(&[crate::json::jcs(kc.v.get("change").unwrap_or(&J::Null)).as_bytes()]));
     let refs = |v: &J| v.arr("approved_by").map(<[J]>::to_vec).unwrap_or_default();
     let (mine, theirs) = (refs(&b.v), refs(&kc.v));
-    if b.v.str("wid") != Some(w) || b.v.str("change_hash") != Some(&ch) || !mine.is_empty() && mine != theirs
-    {
-        return e("break_glass_mismatch", "another Witness, change or approvals");
-    }
-    if mine.is_empty() {
-        return e("break_glass_unapproved", "no admin approvals");
-    }
-    let (tb, tk, wait) = (b.v.str("time").map(time_ms), kc.v.str("time").map(time_ms), b.v.int("wait_s"));
-    let wait = wait.unwrap_or(0);
-    if wait < 259_200 || tb.zip(tk).is_none_or(|(tb, tk)| tk < tb + wait * 1000) {
-        return e("break_glass_too_early", "the key.change comes before the 72-hour wait ended");
-    }
-    if of("witness.break_glass_cancel", b.seq).is_some() {
-        return e("break_glass_cancelled", "cancelled before the key.change");
-    }
-    Some(Ok(()))
+    let same = b.v.str("wid") == Some(w) && b.v.str("change_hash") == Some(&ch);
+    ensure!(
+        same && (mine.is_empty() || mine == theirs),
+        e("break_glass_mismatch", "another Witness, change or approvals")
+    );
+    ensure!(!mine.is_empty(), e("break_glass_unapproved", "no admin approvals"));
+    let (tb, tk, wait) =
+        (b.v.str("time").map(time_ms), kc.v.str("time").map(time_ms), b.v.int("wait_s").unwrap_or(0));
+    let waited = wait >= 259_200 && tb.zip(tk).is_some_and(|(tb, tk)| tk >= tb + wait * 1000);
+    ensure!(waited, e("break_glass_too_early", "the key.change comes before the 72-hour wait ended"));
+    let cancelled = of("witness.break_glass_cancel", b.seq).is_some();
+    ensure!(!cancelled, e("break_glass_cancelled", "cancelled before the key.change"));
+    Ok(())
 }
-struct Cred {
-    owner: String,
-    key: Option<Cose>,
-    removed: bool,
-}
+#[rustfmt::skip]
+pub struct Cred { owner: String, key: Option<Cose>, removed: bool }
 /// Milliseconds since 1970 of a FORMAT.md 3.3 time (already checked by is_time).
 pub fn time_ms(t: &str) -> i64 {
     let n = |r: std::ops::Range<usize>| t.get(r).and_then(|x| x.parse::<i64>().ok()).unwrap_or(0);
@@ -677,15 +588,13 @@ pub fn time_ms(t: &str) -> i64 {
     ((days * 24 + n(11..13)) * 60 + n(14..16)) * 60_000 + n(17..19) * 1000 + n(20..23)
 }
 /// An open recovery case (20.45 c).
-struct Case<'a> {
-    start: &'a J,
-    verified: Option<(i64, String)>,
-}
+#[rustfmt::skip]
+struct Case<'a> { start: &'a J, verified: Option<(i64, String)> }
 /// The Witness threshold in force for the checkpoint that covers seq (None: not covered).
 fn threshold_covering(ex: &Export, seq: u64) -> Option<i64> {
     checked(ex).into_iter().find(|(c, ..)| c.size > seq).map(|(.., k)| k.threshold)
 }
-fn strings(v: Option<&J>) -> Option<Vec<&str>> {
+pub fn strings(v: Option<&J>) -> Option<Vec<&str>> {
     v.and_then(|x| if let J::Arr(a) = x { Some(a) } else { None })
         .and_then(|a| a.iter().map(J::as_str).collect())
 }
@@ -694,44 +603,35 @@ fn staff_approval(v: &J, s: u64, staff: &[J]) -> R<()> {
     let staff_id = v.str("staff_id").unwrap_or("");
     let a = v.get("approval").unwrap_or(&J::Null);
     let cred = a.get("webauthn").and_then(|w| w.str("credential_id")).unwrap_or("");
-    let Some(k) =
-        staff.iter().find(|k| k.str("staff_id") == Some(staff_id) && k.str("credential_id") == Some(cred))
-    else {
-        return Err(fail("V4", s, "unknown_staff", format!("no staff key {staff_id}/{cred}")));
-    };
+    let k =
+        staff.iter().find(|k| k.str("staff_id") == Some(staff_id) && k.str("credential_id") == Some(cred));
+    let k = k.ok_or_else(|| fail("V4", s, "unknown_staff", format!("no staff key {staff_id}/{cred}")))?;
     let st = parse(a.str("statement").unwrap_or("")).unwrap_or(J::Null);
-    let names = st.int("v") == Some(1)
-        && st.str("kind") == Some("recovery_verify")
-        && st.str("decision") == Some("approve")
-        && st.get("tenant").is_some()
-        && st.get("tenant") == v.get("tenant")
-        && st.str("person_id") == Some(staff_id)
-        && st.str("case_id").is_some()
-        && st.get("case_id") == v.get("case_id")
-        && st.str("check_ref").is_some_and(|c| !c.is_empty())
-        && st.get("check_ref") == v.get("check_ref");
+    let eq = |k| st.get(k) == v.get(k);
+    let kind = st.int("v") == Some(1) && st.str("kind") == Some("recovery_verify");
+    let names = kind && st.str("decision") == Some("approve") && st.get("tenant").is_some() && eq("tenant");
+    let names =
+        names && st.str("person_id") == Some(staff_id) && st.str("case_id").is_some() && eq("case_id");
+    let names = names && st.str("check_ref").is_some_and(|c| !c.is_empty()) && eq("check_ref");
     ensure!(names, fail("V4", s, "bad_staff_approval", "statement does not name this case"));
     let creds = BTreeMap::from([(cred.to_string(), passkey(k, staff_id))]);
     let origins: Vec<&J> = k.arr("origins").unwrap_or(&[]).iter().collect();
-    approval(a, s, k.str("rp_id").unwrap_or(""), &origins, &creds)
+    approval(a, s, k.str("rp_id").unwrap_or(""), Some(&origins[..]), &creds)
         .map_err(|e| fail("V4", s, "bad_staff_approval", format!("staff assertion: {}", e.message)))
         .map(|_flags| ())
 }
 /// 20.45 j: passkey.recover against its case, before its binding is checked.
 fn recover_case(ex: &Export, v: &J, s: u64, cases: &BTreeMap<String, Case>) -> R<()> {
-    let Some(c) = v.str("case_id").and_then(|id| cases.get(id)) else {
-        return Err(bad_case(s, "passkey.recover names no open case"));
-    };
-    let Some((vt, _)) = &c.verified else {
-        return Err(bad_case(s, "the case was never verified"));
-    };
+    let c = v.str("case_id").and_then(|id| cases.get(id));
+    let c = c.ok_or_else(|| bad_case(s, "passkey.recover names no open case"))?;
+    let (vt, _) = c.verified.as_ref().ok_or_else(|| bad_case(s, "the case was never verified"))?;
     let st = c.start;
-    let same = ["person_id", "roles", "credential_id", "public_key_cose", "alg", "idp_proof_ref"]
-        .iter()
-        .all(|f| v.get(f) == st.get(f))
-        && v.get("removed").is_some()
-        && v.get("removed") == st.get("replaces");
-    ensure!(same, bad_case(s, "passkey.recover differs from its recovery.start"));
+    let fields = ["person_id", "roles", "credential_id", "public_key_cose", "alg", "idp_proof_ref"];
+    let same = fields.iter().all(|f| v.get(f) == st.get(f));
+    ensure!(
+        same && v.get("removed").is_some() && v.get("removed") == st.get("replaces"),
+        bad_case(s, "passkey.recover differs from its recovery.start")
+    );
     ensure!(time_ms(v.str("time").unwrap_or("")) >= vt + st.int("wait_s").unwrap_or(0) * 1000 =>
         fail("V4", s, "recovery_too_early", "before the wait from recovery.verified ended"));
     let witnessed = threshold_covering(ex, s).is_none_or(|t| t > 0);
@@ -744,10 +644,8 @@ fn v4(ex: &Export, pk: &J, out: &mut Outcome) -> R<()> {
     let wa = genesis.and_then(|g| g.v.get("webauthn"));
     let rp_id = wa.and_then(|w| w.str("rp_id")).unwrap_or("");
     let origins: Vec<&J> = wa.and_then(|w| w.arr("origins")).unwrap_or(&[]).iter().collect();
-    let approvals = ex.items.iter().filter_map(|i| match i {
-        Item::Entry(b, _) if b.v.str("type") == Some("approval") => Some(b),
-        _ => None,
-    });
+    let entries = ex.items.iter().filter_map(|i| if let Item::Entry(b, _) = i { Some(b) } else { None });
+    let approvals = entries.filter(|b| b.v.str("type") == Some("approval"));
     let mut walk: Vec<&Body> = ex.prelude.iter().chain(approvals).collect();
     walk.sort_by_key(|b| b.seq);
     let mut creds: BTreeMap<String, Cred> = BTreeMap::new();
@@ -755,18 +653,10 @@ fn v4(ex: &Export, pk: &J, out: &mut Outcome) -> R<()> {
     let staff = pk.arr("staff_keys").unwrap_or(&[]);
     let mut cases: BTreeMap<String, Case> = BTreeMap::new();
     for b in walk {
-        let v = &b.v;
-        let s = b.seq;
+        let (v, s) = (&b.v, b.seq);
         match v.str("type").unwrap_or("") {
-            "genesis" => {
-                if let Some(a) = v.get("first_admin") {
-                    register(&mut creds, a);
-                }
-            }
-            "passkey.add" => {
-                binding(ex, b)?;
-                register(&mut creds, v);
-            }
+            "genesis" => v.get("first_admin").into_iter().for_each(|a| register(&mut creds, a)),
+            "passkey.add" => binding(ex, b).map(|()| register(&mut creds, v))?,
             "passkey.remove" => {
                 // 20.45 g: the admins' approvals are named (the count is the signer's check).
                 ensure!(strings(v.get("approved_by")).is_some_and(|r| !r.is_empty()) =>
@@ -777,24 +667,21 @@ fn v4(ex: &Export, pk: &J, out: &mut Outcome) -> R<()> {
             }
             "recovery.start" => {
                 let id = v.str("case_id").unwrap_or("");
-                let ok = !id.is_empty()
-                    && ["person_id", "credential_id", "public_key_cose", "idp_proof_ref"]
-                        .iter()
-                        .all(|f| v.str(f).is_some())
-                    && v.arr("roles").is_some()
+                let fields = ["person_id", "credential_id", "public_key_cose", "idp_proof_ref"];
+                let ok =
+                    !id.is_empty() && fields.iter().all(|f| v.str(f).is_some()) && v.arr("roles").is_some();
+                let ok = ok
                     && v.arr("replaces").is_some()
                     && v.int("alg").is_some()
-                    && v.str("person_id") == Some(owner)
-                    && cases.is_empty()
-                    && v.int("wait_s").is_some_and(|w| w >= MIN_WAIT_S);
+                    && v.str("person_id") == Some(owner);
+                let ok = ok && cases.is_empty() && v.int("wait_s").is_some_and(|w| w >= MIN_WAIT_S);
                 ensure!(ok, bad_case(s, "recovery.start: fields, owner, an open case or the wait"));
                 cases.insert(id.to_string(), Case { start: v, verified: None });
             }
             "recovery.verified" => {
                 let id = v.str("case_id").unwrap_or("");
-                let Some(c) = cases.get_mut(id).filter(|c| c.verified.is_none()) else {
-                    return Err(bad_case(s, "recovery.verified names no open, unverified case"));
-                };
+                let c = cases.get_mut(id).filter(|c| c.verified.is_none());
+                let c = c.ok_or_else(|| bad_case(s, "recovery.verified names no open, unverified case"))?;
                 staff_approval(v, s, staff)?;
                 c.verified =
                     Some((time_ms(v.str("time").unwrap_or("")), v.str("staff_id").unwrap_or("").to_string()));
@@ -813,23 +700,19 @@ fn v4(ex: &Export, pk: &J, out: &mut Outcome) -> R<()> {
                 recover_case(ex, v, s, &cases)?;
                 binding(ex, b)?;
                 for r in strings(v.get("removed")).unwrap_or_default() {
-                    if let Some(c) = creds.get_mut(r) {
-                        c.removed = true;
-                    }
+                    creds.entry(r.to_string()).and_modify(|c| c.removed = true);
                 }
                 register(&mut creds, v);
                 let id = v.str("case_id").unwrap_or("");
                 let c = cases.remove(id).expect("checked above");
+                let (p, t) = (c.start.str("person_id").unwrap_or(""), c.start.str("time").unwrap_or(""));
+                let (by, done) = (c.verified.map(|x| x.1).unwrap_or_default(), v.str("time").unwrap_or(""));
                 out.notes.push(format!(
-                    "Recoveries: person={} case={id} started={} verified_by={} completed={}",
-                    c.start.str("person_id").unwrap_or(""),
-                    c.start.str("time").unwrap_or(""),
-                    c.verified.map(|x| x.1).unwrap_or_default(),
-                    v.str("time").unwrap_or("")
+                    "Recoveries: person={p} case={id} started={t} verified_by={by} completed={done}"
                 ));
             }
             "approval" => {
-                let f = approval(v, s, rp_id, &origins, &creds)?;
+                let f = approval(v, s, rp_id, Some(&origins[..]), &creds)?;
                 out.approvals += 1;
                 // Contract 20.30: one report line per approval with its UV, BE and BS bits.
                 let bit = |m: u8| u8::from(f & m != 0);
@@ -846,7 +729,7 @@ fn register(creds: &mut BTreeMap<String, Cred>, v: &J) {
     }
 }
 /// The key counts only under the alg its entry states (FORMAT.md 3.6).
-fn passkey(v: &J, owner: &str) -> Cred {
+pub fn passkey(v: &J, owner: &str) -> Cred {
     let cose = v.str("public_key_cose").and_then(unb64u).and_then(|k| cose_key(&k));
     Cred { owner: owner.to_string(), key: cose.filter(|k| Some(k.alg()) == v.int("alg")), removed: false }
 }
@@ -888,8 +771,9 @@ fn binding(ex: &Export, b: &Body) -> R<()> {
         fail("V4", s, "bad_binding", "binding signatures do not cover the keys live at this seq"));
     Ok(())
 }
-/// FORMAT.md 4.3, checks in the order a, b, d, c, e. Returns the authenticator data flags.
-fn approval(v: &J, s: u64, rp_id: &str, origins: &[&J], creds: &BTreeMap<String, Cred>) -> R<u8> {
+/// FORMAT.md 4.3, checks in the order a, b, d, c, e (origins None: any origin, as a mandate
+/// offline). Returns the authenticator data flags.
+pub fn approval(v: &J, s: u64, rp_id: &str, origins: Option<&[&J]>, creds: &BTreeMap<String, Cred>) -> R<u8> {
     let statement = v.str("statement").unwrap_or("");
     let wa = v.get("webauthn").unwrap_or(&J::Null);
     let field = |k: &str| wa.str(k).and_then(unb64u).unwrap_or_default();
@@ -901,7 +785,7 @@ fn approval(v: &J, s: u64, rp_id: &str, origins: &[&J], creds: &BTreeMap<String,
     let want = b64u(&sha256(&[statement.as_bytes()]));
     ensure!(cd.str("challenge") == Some(want.as_str()) =>
         fail("V4", s, "challenge_mismatch", "challenge is not SHA-256 of the statement"));
-    let origin = cd.get("origin").is_some_and(|o| origins.contains(&o));
+    let origin = cd.get("origin").is_some_and(|o| origins.map_or(o.as_str().is_some(), |l| l.contains(&o)));
     ensure!(origin =>
         fail("V4", s, "wrong_origin", format!("origin {:?} is not in genesis", cd.str("origin"))));
     // b
@@ -911,31 +795,27 @@ fn approval(v: &J, s: u64, rp_id: &str, origins: &[&J], creds: &BTreeMap<String,
         fail("V4", s, "flags_missing", format!("flags {:#04x} lack UP or UV", ad[32])));
     // d
     let id = wa.str("credential_id").unwrap_or("");
-    let Some(cred) = creds.get(id) else {
-        return Err(fail("V4", s, "unknown_credential", format!("credential {id} is not registered")));
-    };
-    if cred.removed {
-        return Err(fail("V4", s, "credential_removed", format!("credential {id} was removed")));
-    }
+    let cred = creds.get(id);
+    let cred = cred
+        .ok_or_else(|| fail("V4", s, "unknown_credential", format!("credential {id} is not registered")))?;
+    ensure!(!cred.removed, fail("V4", s, "credential_removed", format!("credential {id} was removed")));
     // c
     let msg = [ad.as_slice(), &sha256(&[&cdj])].concat();
-    if !cred.key.as_ref().is_some_and(|k| k.verify(&msg, &sig)) {
-        return Err(fail("V4", s, "bad_signature", "passkey signature does not check"));
-    }
+    let ok = cred.key.as_ref().is_some_and(|k| k.verify(&msg, &sig));
+    ensure!(ok, fail("V4", s, "bad_signature", "passkey signature does not check"));
     // e
     let st_person = parse(statement).ok().and_then(|st| st.str("person_id").map(str::to_string));
-    if st_person.as_deref() != Some(cred.owner.as_str()) || v.str("person_id") != Some(cred.owner.as_str()) {
-        return Err(fail("V4", s, "wrong_owner", format!("credential {id} belongs to {}", cred.owner)));
-    }
+    let owner = Some(cred.owner.as_str());
+    ensure!(st_person.as_deref() == owner && v.str("person_id") == owner =>
+        fail("V4", s, "wrong_owner", format!("credential {id} belongs to {}", cred.owner)));
     Ok(ad[32])
 }
 pub fn read_keys(data: &[u8]) -> R<J> {
     let t = std::str::from_utf8(data).map_err(|_| bad_keys("bad_encoding", "not UTF-8"))?;
     let v = parse(t.trim_end()).map_err(|e| bad_keys("bad_encoding", e))?;
     ensure!(v.is_obj(), bad_keys("bad_encoding", "not a JSON object"));
-    if v.str("format") != Some("trugrant-public-keys") || v.int("v") != Some(1) {
-        return Err(bad_keys("unsupported_version", "format or v"));
-    }
+    ensure!(v.str("format") == Some("trugrant-public-keys") && v.int("v") == Some(1) =>
+        bad_keys("unsupported_version", "format or v"));
     for k in v.arr("customer_keys").unwrap_or(&[]).iter().chain(v.arr("witness_keys").unwrap_or(&[])) {
         let ok = k.str("alg").is_some_and(|a| ALGS.contains(&a));
         ensure!(ok, bad_keys("unknown_alg", format!("alg {:?}", k.get("alg"))));
@@ -943,8 +823,7 @@ pub fn read_keys(data: &[u8]) -> R<J> {
     Ok(v)
 }
 pub fn verify(export: &[u8], keys: &[u8], out: &mut Outcome) -> R<()> {
-    let ex = read_export(export, out)?;
-    let pk = read_keys(keys)?;
+    let (ex, pk) = (read_export(export, out)?, read_keys(keys)?);
     v1(&ex, out)?;
     v2(&ex, &pk, out)?;
     v3(&ex, out)?;
