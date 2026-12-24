@@ -1,0 +1,16 @@
+{
+  "approver_set": "as-nobody",
+  "autonomy_applied": "act_on_own",
+  "hold_ttl_s": 600,
+  "limit_ids": [],
+  "mode": "enforce",
+  "outcome": "hold",
+  "reason": null,
+  "required": 1,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-hold-nobody"
+  ],
+  "suspend_agent": false
+}
