@@ -1,0 +1,43 @@
+{
+  "action": "{\"access\":\"write\",\"agent_id\":\"a_billing_bot\",\"chain\":[],\"channel\":\"mcp\",\"data_classes\":[],\"llm\":null,\"on_behalf_of\":null,\"params\":{\"repo\":\"acme/payments\",\"title\":{\"class\":\"free_text\",\"length\":17,\"sealed\":{\"ct\":\"n5sAtE10lFthzaDpMfg1EkGlvs9YMqSusmEpODivSKHh6cY\",\"kid\":\"sk_38c5970139b81ef711d31a7d97abe209\",\"nonce\":\"dXV1dXV1dXV1dXV1\"}}},\"server_or_service\":\"github\",\"session_id\":\"undo:u_k3Jd9Qx0aB1cD2eF\",\"target\":\"acme/payments\",\"tool_or_operation\":\"close_issue\",\"trace\":null,\"volume\":{\"bytes\":51,\"records\":1}}",
+  "approvals": [
+    {
+      "person_id": "p_dee",
+      "statement": "{\"action_hash\":\"f398306a0bfe9ca6a3c92d4256ed4b3cbe9c4f499e55b4323f3b3a03f7828dd8\",\"decision\":\"approve\",\"kind\":\"undo\",\"person_id\":\"p_dee\",\"result_ref\":\"gate:g1-4c9e/41\",\"tenant\":\"lab1\",\"time\":\"2026-12-14T15:01:00.000Z\",\"undo_id\":\"u_k3Jd9Qx0aB1cD2eF\",\"v\":1}",
+      "webauthn": {
+        "authenticator_data": "1VD-x4vJyq4p25SvArrKBLKsnbs8gG_5Hxr9JkFc1zsFAAAAAA",
+        "client_data_json": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiUW54SXowMzB1SDQ0aUhLOUljWmhwZFFIRzRZRVBHYTFDUWVCQWF4MHZERSIsIm9yaWdpbiI6Imh0dHBzOi8vYXBwLmV4YW1wbGUtdGcuY29tIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ",
+        "credential_id": "Lbq10Nm4KI-5BjB61gwrPg",
+        "signature": "MEUCICybvDcN0TzxHjSq5YWkiLtng99tUSdjhc-_gpYJJn6hAiEA_M3YnLcCGJRIp441hc4TII5eQwyvA5tOJzTNY9MC-pU"
+      }
+    }
+  ],
+  "op": "close_issue",
+  "result_ref": "gate:g1-4c9e/41",
+  "seal_keys": [
+    {
+      "encryption_context": {
+        "trugrant:purpose": "tg-undo",
+        "trugrant:tenant": "lab1"
+      },
+      "key_arn": "vault:transit/lab1-undo",
+      "key_ref": {
+        "kid": "vault:transit/lab1-undo",
+        "provider": "vault"
+      },
+      "kid": "sk_38c5970139b81ef711d31a7d97abe209",
+      "origin": "gate:g1-4c9e",
+      "tenant": "lab1",
+      "time": "2026-12-14T15:00:09.989Z",
+      "type": "seal.key",
+      "v": 1,
+      "valid_from": "2026-12-14T15:00:09.989Z",
+      "valid_until": "2026-12-14T16:00:09.989Z",
+      "wrap": "vault-transit",
+      "wrapped_key": "dmF1bHQ6djE6ZFc1a2J5MWtZWFJoTFd0bGVTMW1iM0l0ZEdobExYWmxZM1J2Y25NdE1ERXlNelExTmpjNE9XRmlZMlJsWmc9PQ"
+    }
+  ],
+  "tenant": "lab1",
+  "undo_id": "u_k3Jd9Qx0aB1cD2eF",
+  "v": 1
+}

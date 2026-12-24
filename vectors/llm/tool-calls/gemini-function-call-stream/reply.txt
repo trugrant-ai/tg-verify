@@ -1,0 +1,4 @@
+data: {"candidates":[{"content":{"parts":[{"text":"Listing."}],"role":"model"},"index":0}],"modelVersion":"gemini-2.5-pro","responseId":"r_g2"}
+
+data: {"candidates":[{"content":{"parts":[{"text":"the user wants a listing","thought":true},{"functionCall":{"args":{"command":"ls -la"},"id":"call_g2","name":"run_shell_command"}}],"role":"model"},"finishReason":"STOP","index":0}],"modelVersion":"gemini-2.5-pro","responseId":"r_g2","usageMetadata":{"candidatesTokenCount":9,"promptTokenCount":30,"totalTokenCount":39}}
+

@@ -1,0 +1,13 @@
+{
+  "calls": [
+    {
+      "args": {
+        "command": "rm -rf build",
+        "dir_path": "/home/ana/repo"
+      },
+      "id": "fc_b0fd81fbb432f145",
+      "name": "run_shell_command"
+    }
+  ],
+  "text": "Cleaning the build directory."
+}

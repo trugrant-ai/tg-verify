@@ -1,0 +1,19 @@
+{
+  "calls": [
+    {
+      "args": {
+        "file_path": "/home/ana/repo/.env"
+      },
+      "id": "fc_9d442d0d8889e26b",
+      "name": "read_file"
+    },
+    {
+      "args": {
+        "file_path": "/home/ana/repo/.env"
+      },
+      "id": "fc_191dd00e1d38e83d",
+      "name": "read_file"
+    }
+  ],
+  "text": ""
+}

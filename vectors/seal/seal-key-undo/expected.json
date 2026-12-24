@@ -1,0 +1,14 @@
+{
+  "aad": "TG-SEAL-V1\nlab1\nsk_38c5970139b81ef711d31a7d97abe209\nparams.title",
+  "provider": "vault",
+  "sealed": {
+    "class": "free_text",
+    "length": 17,
+    "sealed": {
+      "ct": "n5sAtE10lFthzaDpMfg1EkGlvs9YMqSusmEpODivSKHh6cY",
+      "kid": "sk_38c5970139b81ef711d31a7d97abe209",
+      "nonce": "dXV1dXV1dXV1dXV1"
+    }
+  },
+  "wrap": "vault-transit"
+}
