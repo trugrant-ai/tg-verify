@@ -1,0 +1,38 @@
+{
+  "action": {
+    "access": "write",
+    "agent_id": "a_dev_codex",
+    "chain": [],
+    "channel": "local",
+    "data_classes": [],
+    "llm": null,
+    "on_behalf_of": {
+      "idp_sub": "sub-ana",
+      "person_id": "p_ana"
+    },
+    "params": {
+      "agent_tool": "shell",
+      "argv0": "python3",
+      "command": "python3 -c 'import shutil; shutil.rmtree(\"build\")'",
+      "cwd": "/home/ana/repo"
+    },
+    "server_or_service": "local",
+    "session_id": "s_7f3a",
+    "target": "python3",
+    "tool_or_operation": "shell",
+    "trace": null,
+    "volume": {
+      "bytes": 64,
+      "records": 0
+    }
+  },
+  "agent_state": {
+    "account_halted": false,
+    "on_behalf_of_groups": [],
+    "owner_groups": [],
+    "owner_lapsed": false,
+    "suspended": false
+  },
+  "counters": {},
+  "now": "2026-12-14T15:00:04.217Z"
+}

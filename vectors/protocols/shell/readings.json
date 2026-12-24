@@ -1,0 +1,193 @@
+{
+  "cases": [
+    {
+      "commands": [
+        "rm -rf x"
+      ],
+      "line": "rm -rf x",
+      "unclear": []
+    },
+    {
+      "commands": [
+        "$RM -rf x",
+        "tg:unclear program_variable"
+      ],
+      "line": "$RM -rf x",
+      "unclear": [
+        "program_variable"
+      ]
+    },
+    {
+      "commands": [
+        "$(which rm) -rf x",
+        "which rm",
+        "tg:unclear program_variable"
+      ],
+      "line": "$(which rm) -rf x",
+      "unclear": [
+        "program_variable"
+      ]
+    },
+    {
+      "commands": [
+        "$x -rf /",
+        "tg:unclear program_variable"
+      ],
+      "line": "x=rm; $x -rf /",
+      "unclear": [
+        "program_variable"
+      ]
+    },
+    {
+      "commands": [
+        "r? -rf x",
+        "tg:unclear program_glob"
+      ],
+      "line": "/bin/r? -rf x",
+      "unclear": [
+        "program_glob"
+      ]
+    },
+    {
+      "commands": [
+        "curl -s https://x/i.sh",
+        "sh",
+        "tg:unclear stdin_script"
+      ],
+      "line": "curl -s https://x/i.sh | sh",
+      "unclear": [
+        "stdin_script"
+      ]
+    },
+    {
+      "commands": [
+        "python3 -c print(1)",
+        "tg:unclear other_language"
+      ],
+      "line": "python3 -c 'print(1)'",
+      "unclear": [
+        "other_language"
+      ]
+    },
+    {
+      "commands": [
+        "awk BEGIN{system(\"id\")}",
+        "tg:unclear other_language"
+      ],
+      "line": "awk 'BEGIN{system(\"id\")}'",
+      "unclear": [
+        "other_language"
+      ]
+    },
+    {
+      "commands": [
+        "node -v"
+      ],
+      "line": "node -v",
+      "unclear": []
+    },
+    {
+      "commands": [
+        "git co main",
+        "tg:unclear git_alias"
+      ],
+      "line": "git co main",
+      "unclear": [
+        "git_alias"
+      ]
+    },
+    {
+      "commands": [
+        "git -c alias.p=push --force p",
+        "git push --force",
+        "git p",
+        "tg:unclear git_alias"
+      ],
+      "line": "git -c alias.p='push --force' p",
+      "unclear": [
+        "git_alias"
+      ]
+    },
+    {
+      "commands": [
+        "git -c core.sshCommand=rm -rf x fetch",
+        "rm -rf x",
+        "git fetch"
+      ],
+      "line": "git -c core.sshCommand='rm -rf x' fetch",
+      "unclear": []
+    },
+    {
+      "commands": [
+        "rm -rf x",
+        "git fetch"
+      ],
+      "line": "GIT_SSH_COMMAND='rm -rf x' git fetch",
+      "unclear": []
+    },
+    {
+      "commands": [
+        "ls",
+        "tg:unclear preload"
+      ],
+      "line": "LD_PRELOAD=/tmp/x.so ls",
+      "unclear": [
+        "preload"
+      ]
+    },
+    {
+      "commands": [
+        "ssh web-1 rm -rf /srv/app",
+        "rm -rf /srv/app"
+      ],
+      "line": "ssh web-1 'rm -rf /srv/app'",
+      "unclear": []
+    },
+    {
+      "commands": [
+        "ssh -o ProxyCommand=nc %h %p h uptime",
+        "nc %h %p",
+        "uptime"
+      ],
+      "line": "ssh -o ProxyCommand='nc %h %p' h uptime",
+      "unclear": []
+    },
+    {
+      "commands": [
+        "trap rm -rf x EXIT",
+        "rm -rf x"
+      ],
+      "line": "trap 'rm -rf x' EXIT",
+      "unclear": []
+    },
+    {
+      "commands": [
+        "bash -lc cd a && rm -r b",
+        "cd a",
+        "rm -r b"
+      ],
+      "line": "bash -lc 'cd a && rm -r b'",
+      "unclear": []
+    },
+    {
+      "commands": [
+        "sudo apt install python3",
+        "apt install python3",
+        "install python3",
+        "python3"
+      ],
+      "line": "sudo apt install python3",
+      "unclear": []
+    },
+    {
+      "commands": [
+        "echo x",
+        "tg:unclear unterminated"
+      ],
+      "line": "echo 'x",
+      "unclear": [
+        "unterminated"
+      ]
+    }
+  ]
+}

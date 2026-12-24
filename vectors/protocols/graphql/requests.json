@@ -1,0 +1,436 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "kind": "operation",
+        "tg_graphql": {
+          "aliases": [],
+          "fields": [
+            "viewer"
+          ],
+          "fragments": [],
+          "name": null,
+          "operation": "query",
+          "paths": [
+            "viewer",
+            "viewer.login"
+          ],
+          "variables": []
+        }
+      },
+      "name": "shorthand-query",
+      "params": {
+        "query": "{ viewer { login } }"
+      }
+    },
+    {
+      "expected": {
+        "kind": "operation",
+        "tg_graphql": {
+          "aliases": [
+            "ok:deleteRepository"
+          ],
+          "fields": [
+            "deleteRepository"
+          ],
+          "fragments": [],
+          "name": "Del",
+          "operation": "mutation",
+          "paths": [
+            "deleteRepository",
+            "deleteRepository.clientMutationId"
+          ],
+          "variables": [
+            "id"
+          ]
+        }
+      },
+      "name": "named-mutation-alias",
+      "params": {
+        "query": "mutation Del($id: ID!) { ok: deleteRepository(input: {repositoryId: $id}) { clientMutationId } }",
+        "variables": {
+          "id": "R_1"
+        }
+      }
+    },
+    {
+      "expected": {
+        "kind": "operation",
+        "tg_graphql": {
+          "aliases": [],
+          "fields": [
+            "a",
+            "b"
+          ],
+          "fragments": [
+            "F",
+            "G"
+          ],
+          "name": "Q",
+          "operation": "query",
+          "paths": [
+            "a",
+            "a.c",
+            "b"
+          ],
+          "variables": []
+        }
+      },
+      "name": "fragments-spread",
+      "params": {
+        "query": "query Q { ...F ... on Query { b } } fragment F on Query { a { ...G } } fragment G on A { c }"
+      }
+    },
+    {
+      "expected": {
+        "kind": "operation",
+        "tg_graphql": {
+          "aliases": [],
+          "fields": [
+            "deleteUser"
+          ],
+          "fragments": [],
+          "name": "B",
+          "operation": "mutation",
+          "paths": [
+            "deleteUser"
+          ],
+          "variables": []
+        }
+      },
+      "name": "operation-name-picks",
+      "params": {
+        "operationName": "B",
+        "query": "query A { a } mutation B { deleteUser(id: 1) }"
+      }
+    },
+    {
+      "expected": {
+        "kind": "operation",
+        "tg_graphql": {
+          "aliases": [],
+          "fields": [
+            "a"
+          ],
+          "fragments": [],
+          "name": null,
+          "operation": "query",
+          "paths": [
+            "a"
+          ],
+          "variables": []
+        }
+      },
+      "name": "get-query-string",
+      "params": {
+        "tg_query": {
+          "query": "query { a }",
+          "variables": "{\"x\":1}"
+        }
+      }
+    },
+    {
+      "expected": {
+        "kind": "operation",
+        "tg_graphql": {
+          "aliases": [],
+          "fields": [
+            "onEvent"
+          ],
+          "fragments": [],
+          "name": null,
+          "operation": "subscription",
+          "paths": [
+            "onEvent",
+            "onEvent.id"
+          ],
+          "variables": []
+        }
+      },
+      "name": "subscription",
+      "params": {
+        "query": "subscription { onEvent { id } }"
+      }
+    },
+    {
+      "expected": {
+        "kind": "operation",
+        "tg_graphql": {
+          "aliases": [],
+          "fields": [
+            "__schema"
+          ],
+          "fragments": [],
+          "name": null,
+          "operation": "query",
+          "paths": [
+            "__schema",
+            "__schema.types",
+            "__schema.types.name"
+          ],
+          "variables": []
+        }
+      },
+      "name": "introspection",
+      "params": {
+        "query": "{ __schema { types { name } } }"
+      }
+    },
+    {
+      "expected": {
+        "kind": "operation",
+        "tg_graphql": {
+          "aliases": [],
+          "fields": [
+            "a",
+            "b"
+          ],
+          "fragments": [],
+          "name": null,
+          "operation": "query",
+          "paths": [
+            "a",
+            "b"
+          ],
+          "variables": [
+            "s"
+          ]
+        }
+      },
+      "name": "directives-listed",
+      "params": {
+        "query": "query ($s: Boolean!) { a @skip(if: $s) b @include(if: false) }"
+      }
+    },
+    {
+      "expected": {
+        "detail": "batch",
+        "kind": "refused",
+        "reason": "graphql_ambiguous"
+      },
+      "name": "batch",
+      "params": {
+        "tg_body": [
+          {
+            "query": "{ a }"
+          },
+          {
+            "query": "mutation { b }"
+          }
+        ]
+      }
+    },
+    {
+      "expected": {
+        "detail": "query_twice",
+        "kind": "refused",
+        "reason": "graphql_ambiguous"
+      },
+      "name": "query-twice",
+      "params": {
+        "query": "{ a }",
+        "tg_query": {
+          "query": "mutation { b }"
+        }
+      }
+    },
+    {
+      "expected": {
+        "detail": "query_twice",
+        "kind": "refused",
+        "reason": "graphql_ambiguous"
+      },
+      "name": "query-twice-in-url",
+      "params": {
+        "tg_query": {
+          "query": [
+            "{ a }",
+            "mutation { b }"
+          ]
+        }
+      }
+    },
+    {
+      "expected": {
+        "detail": "operation_name_twice",
+        "kind": "refused",
+        "reason": "graphql_ambiguous"
+      },
+      "name": "operation-name-twice",
+      "params": {
+        "operationName": "A",
+        "query": "query A { a } mutation B { b }",
+        "tg_query": {
+          "operationName": "B"
+        }
+      }
+    },
+    {
+      "expected": {
+        "detail": "persisted_query",
+        "kind": "refused",
+        "reason": "graphql_ambiguous"
+      },
+      "name": "persisted",
+      "params": {
+        "extensions": {
+          "persistedQuery": {
+            "sha256Hash": "ab",
+            "version": 1
+          }
+        }
+      }
+    },
+    {
+      "expected": {
+        "detail": "no_query",
+        "kind": "refused",
+        "reason": "graphql_ambiguous"
+      },
+      "name": "no-query",
+      "params": {
+        "variables": {}
+      }
+    },
+    {
+      "expected": {
+        "detail": "operation_name_missing",
+        "kind": "refused",
+        "reason": "graphql_ambiguous"
+      },
+      "name": "several-no-name",
+      "params": {
+        "query": "query A { a } mutation B { b }"
+      }
+    },
+    {
+      "expected": {
+        "detail": "operation_name_unknown",
+        "kind": "refused",
+        "reason": "graphql_ambiguous"
+      },
+      "name": "name-unknown",
+      "params": {
+        "operationName": "B",
+        "query": "query A { a }"
+      }
+    },
+    {
+      "expected": {
+        "detail": "operation_twice",
+        "kind": "refused",
+        "reason": "graphql_ambiguous"
+      },
+      "name": "name-twice",
+      "params": {
+        "operationName": "A",
+        "query": "query A { a } mutation A { b }"
+      }
+    },
+    {
+      "expected": {
+        "detail": "anonymous_with_others",
+        "kind": "refused",
+        "reason": "graphql_ambiguous"
+      },
+      "name": "anonymous-with-others",
+      "params": {
+        "operationName": "B",
+        "query": "{ a } mutation B { b }"
+      }
+    },
+    {
+      "expected": {
+        "detail": "alias_conflict",
+        "kind": "refused",
+        "reason": "graphql_ambiguous"
+      },
+      "name": "alias-conflict",
+      "params": {
+        "query": "{ a: users a: deleteUser }"
+      }
+    },
+    {
+      "expected": {
+        "detail": "fragment_twice",
+        "kind": "refused",
+        "reason": "graphql_ambiguous"
+      },
+      "name": "fragment-twice",
+      "params": {
+        "query": "{ ...F } fragment F on Q { a } fragment F on Q { b }"
+      }
+    },
+    {
+      "expected": {
+        "detail": "fragment_unknown",
+        "kind": "refused",
+        "reason": "graphql_unparsed"
+      },
+      "name": "fragment-unknown",
+      "params": {
+        "query": "{ ...F }"
+      }
+    },
+    {
+      "expected": {
+        "detail": "fragment_cycle",
+        "kind": "refused",
+        "reason": "graphql_unparsed"
+      },
+      "name": "fragment-cycle",
+      "params": {
+        "query": "{ ...F } fragment F on Q { ...G } fragment G on Q { ...F }"
+      }
+    },
+    {
+      "expected": {
+        "detail": "not_executable",
+        "kind": "refused",
+        "reason": "graphql_unparsed"
+      },
+      "name": "type-definition",
+      "params": {
+        "query": "type Query { a: Int }"
+      }
+    },
+    {
+      "expected": {
+        "detail": "syntax",
+        "kind": "refused",
+        "reason": "graphql_unparsed"
+      },
+      "name": "syntax",
+      "params": {
+        "query": "{ a(x: \"open) }"
+      }
+    },
+    {
+      "expected": {
+        "detail": "query",
+        "kind": "refused",
+        "reason": "graphql_unparsed"
+      },
+      "name": "query-not-string",
+      "params": {
+        "query": {
+          "a": 1
+        }
+      }
+    },
+    {
+      "expected": {
+        "detail": "variables",
+        "kind": "refused",
+        "reason": "graphql_unparsed"
+      },
+      "name": "variables-not-object",
+      "params": {
+        "query": "{ a }",
+        "variables": [
+          1
+        ]
+      }
+    }
+  ]
+}
