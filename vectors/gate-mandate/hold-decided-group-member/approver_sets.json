@@ -1,0 +1,11 @@
+[
+  {
+    "id": "as-leads",
+    "idp_groups": [
+      "eng-leads"
+    ],
+    "outside_confirmers": [],
+    "person_ids": [],
+    "roles": []
+  }
+]
