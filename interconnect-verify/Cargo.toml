@@ -1,0 +1,19 @@
+[package]
+name = "tg-interconnect-verify"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.99"
+publish = false
+license = "Apache-2.0 OR MIT"
+description = "Checks TruGrant agent interconnect attestations, cards and leg files offline (ID-26)"
+
+[dependencies]
+sha2 = "0.11"
+p256 = { version = "0.14", default-features = false, features = ["ecdsa"] }
+ed25519-dalek = { version = "3", default-features = false }
+base64 = "0.23"
+crypto-bigint = { version = "0.7", default-features = false, features = ["alloc"] }
+ml-dsa = { version = "0.1.1", default-features = false, features = ["alloc"] }
+
+[lints.rust]
+unsafe_code = "forbid"

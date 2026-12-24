@@ -532,6 +532,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "tg-interconnect-verify"
+version = "0.1.0"
+dependencies = [
+ "base64",
+ "crypto-bigint",
+ "ed25519-dalek",
+ "ml-dsa",
+ "p256",
+ "sha2",
+]
+
+[[package]]
 name = "tg-verify"
 version = "1.14.0"
 dependencies = [

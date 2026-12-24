@@ -68,6 +68,31 @@ the admin's registration, or a template's customer-key signatures with the admin
 the time window, and that each hand-off follows its parent and is no wider than it. FORMAT.md
 V-11.
 
+Agent interconnect (tg-interconnect-verify 0.1.0, in `interconnect-verify/`): when an agent of
+one company calls a service or an agent of another, the calling side's Gate sends the agent's
+passport, its Gate key certificate and a signed request attestation; the answering side signs
+an action attestation back, and each period the two sides exchange signed leg files. A company
+with no TruGrant tenant checks all of it offline with only the sender's partner card:
+
+```
+tg-interconnect-verify request <card.json> <passport.json> <gate-cert.json> <request-attestation.txt> <request.bin>
+    --to <your tenant> [--status <status.json>] [--seen <seen.json>] [--at <time>]
+tg-interconnect-verify action <card.json> <gate-cert.json> <action.txt> <request-attestation.txt> [--at <time>]
+tg-interconnect-verify document <document.json> <card.json> --kind <kind>
+tg-interconnect-verify clearing <ours.json> <theirs.json> [--report <path>]
+```
+
+`request` checks, in order, the card against its own keys, the Gate key certificate the
+attestation names, the attestation's signature, that it is from the card's tenant and to you,
+its window, the digest of the request as you received it (`request.bin`: the method, a line
+feed, the path and query, a line feed, the body bytes), the passport (as `tg-verify passport`,
+against the card's keys) and its agent, and that the nonce is not in `--seen`. `action` checks
+the answer to a request you sent. `document` checks an agreement, a Gate key certificate, a leg
+file or a clearing report against a card. `clearing` classifies the lines of two leg files
+agreed, mismatched, one-sided or unjoined. It is its own small program beside tg-verify (it
+reuses tg-verify's JSON reader and signature checks); its vectors are `vectors/interconnect`.
+FORMAT.md 20.168.
+
 - Format: [`docs/FORMAT.md`](docs/FORMAT.md).
 - Golden test vectors: [`vectors/`](vectors/README.md). They are a byte-exact copy of the
   TruGrant contract's vectors, and `vectors/MANIFEST.sha256` lists every file.

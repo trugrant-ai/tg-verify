@@ -18,6 +18,11 @@ ml-dsa = { version = "0.1.1", default-features = false, features = ["alloc"] }
 [lints.rust]
 unsafe_code = "forbid"
 
+# FORMAT.md 20.168 (ID-26 g): the open checker of agent interconnect attestations, its own small
+# program beside tg-verify (it reuses tg-verify's JSON reader and signature checks).
+[workspace]
+members = ["interconnect-verify"]
+
 [profile.release]
 lto = true
 codegen-units = 1
