@@ -1,0 +1,1 @@
+{"flip_id":"kf_0a1b2c3d4e5f6a7b","from_key_arn":"arn:aws:kms:us-east-2:803220662768:key/0b1c2d3e-0000-4000-8000-0000000000a3","origin":"mandate:m1-7b2d","phase":"kept","reason":"the new key set names no seal key","tenant":"lab1","time":"2026-12-14T15:00:20.000Z","to_key_arn":null,"type":"seal.reseal","v":1}
