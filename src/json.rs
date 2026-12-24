@@ -4,7 +4,6 @@
 //! UTF-16 surrogates. Objects keep their members in input order.
 
 use std::fmt::Write as _;
-
 #[derive(Debug, Clone, PartialEq)]
 pub enum J {
     Null,
@@ -14,13 +13,11 @@ pub enum J {
     Arr(Vec<J>),
     Obj(Vec<(String, J)>),
 }
-
 const MAX_INT: i64 = (1 << 53) - 1;
 const MAX_DEPTH: usize = 64;
 /// The two-character escapes other than `\/`: `\` then ESC_IN[i] stands for ESC_OUT[i].
 const ESC_IN: &[u8; 7] = b"\"\\bfnrt";
 const ESC_OUT: [char; 7] = ['"', '\\', '\u{8}', '\u{c}', '\n', '\r', '\t'];
-
 /// `Some(expr)` when the value matches the pattern, else None.
 #[rustfmt::skip]
 macro_rules! pick {
@@ -32,7 +29,6 @@ macro_rules! pick {
         }
     };
 }
-
 impl J {
     pub fn get(&self, k: &str) -> Option<&J> {
         pick!(self, J::Obj(m) => m.iter().find(|(n, _)| n == k).map(|(_, v)| v)).flatten()
@@ -49,11 +45,13 @@ impl J {
     pub fn arr(&self, k: &str) -> Option<&[J]> {
         pick!(self.get(k), Some(J::Arr(a)) => a.as_slice())
     }
+    pub fn as_str(&self) -> Option<&str> {
+        pick!(self, J::Str(s) => s.as_str())
+    }
     pub fn is_obj(&self) -> bool {
         matches!(self, J::Obj(_))
     }
 }
-
 pub fn parse(s: &str) -> Result<J, String> {
     let mut p = P { b: s.as_bytes(), i: 0 };
     p.ws();
@@ -62,12 +60,10 @@ pub fn parse(s: &str) -> Result<J, String> {
     ensure!(p.i == p.b.len(), format!("trailing data at byte {}", p.i));
     Ok(v)
 }
-
 struct P<'a> {
     b: &'a [u8],
     i: usize,
 }
-
 impl P<'_> {
     fn ws(&mut self) {
         while let Some(b' ' | b'\t' | b'\n' | b'\r') = self.b.get(self.i) {
@@ -218,7 +214,6 @@ pub fn jcs(v: &J) -> String {
     write_jcs(v, &mut s);
     s
 }
-
 fn write_jcs(v: &J, o: &mut String) {
     match v {
         J::Null => o.push_str("null"),
@@ -253,7 +248,6 @@ fn write_jcs(v: &J, o: &mut String) {
         }
     }
 }
-
 fn write_str(s: &str, o: &mut String) {
     o.push('"');
     for c in s.chars() {

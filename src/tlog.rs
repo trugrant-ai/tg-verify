@@ -6,26 +6,21 @@ use crate::crypto::{p256_spki_verify, sha256, unb64u, unhex32};
 use crate::json::{is_jcs, parse, J};
 use base64::engine::general_purpose::STANDARD;
 use base64::Engine;
-
 pub struct V5Fail {
     pub code: &'static str,
     pub anchor: Option<usize>,
     pub message: String,
 }
-
 type R<T> = Result<T, V5Fail>;
-
 fn fail<T>(code: &'static str, anchor: Option<usize>, m: impl Into<String>) -> R<T> {
     Err(V5Fail { code, anchor, message: m.into() })
 }
-
 fn hmac(key: &[u8; 32], msg: &[u8]) -> [u8; 32] {
     let mut k = [0u8; 64];
     k[..32].copy_from_slice(key);
     let pad = |x: u8| k.iter().map(|b| b ^ x).collect::<Vec<u8>>();
     sha256(&[&pad(0x5c), &sha256(&[&pad(0x36), msg])])
 }
-
 fn node(l: &[u8; 32], r: &[u8; 32]) -> [u8; 32] {
     sha256(&[&[1], l, r])
 }
@@ -61,11 +56,9 @@ fn included(index: u64, size: u64, leaf: [u8; 32], proof: &[[u8; 32]], root: &[u
     }
     s == 0 && r == *root
 }
-
 fn hexes(v: Option<&[J]>) -> Option<Vec<[u8; 32]>> {
     v?.iter().map(|h| if let J::Str(s) = h { unhex32(s) } else { None }).collect()
 }
-
 fn has_exactly(v: &J, keys: &[&str]) -> bool {
     matches!(v, J::Obj(m) if m.len() == keys.len() && keys.iter().all(|k| v.get(k).is_some()))
 }
@@ -166,12 +159,9 @@ fn note(text: &str, logs: &[J]) -> Option<(u64, [u8; 32])> {
     }
     None
 }
-
 const ED_SPKI: [u8; 12] = [0x30, 0x2a, 0x30, 0x05, 0x06, 0x03, 0x2b, 0x65, 0x70, 0x03, 0x21, 0x00];
-
 /// The export's genesis body and its checkpoints (hash, size). The export passed V1 to V4.
 type Parts = (String, Vec<([u8; 32], u64)>);
-
 fn export_parts(export: &[u8]) -> Option<Parts> {
     let (mut genesis, mut cps) = (None, vec![]);
     for line in std::str::from_utf8(export).ok()?.lines() {

@@ -10,10 +10,8 @@ mod crypto;
 mod json;
 mod passport;
 mod tlog;
-
 use json::J;
 use std::process::ExitCode;
-
 const USAGE: &str =
     "usage: tg-verify <export.jsonl> <public-keys.json> [--report <path>] [--tlog <anchors.json>] [--tlog-require]";
 

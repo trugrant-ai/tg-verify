@@ -1,0 +1,49 @@
+{
+  "gate_hashes": {
+    "find_note": "6a703fefa40970cd580357631d7d91689364738f3b7d03747e133047e5131a89",
+    "send_note": "text:ea59b37d0062e48956bb3306c2f69554abd12855eb6863c0678dd6042f47bf47:ef815df8f445da42a61f6d1aba1db4924244274641ae94a978c1f452d23644ba",
+    "tag_note": "5ebdc94fe88ebb1f9e61938d4629e50ddcd5e95c0b03c2c7dbf25cdf151968e5"
+  },
+  "hash": "6cd3dc9af9384c77adab24d8eb1f3cf7568a93b4442bb3045c3463339865d776",
+  "served": {
+    "send_note": {
+      "annotations": {
+        "readOnlyHint": false,
+        "title": "Send a note"
+      },
+      "description": "Sends a note.",
+      "inputSchema": {
+        "properties": {
+          "description": {
+            "title": "The note's text",
+            "type": "string"
+          },
+          "n": {
+            "minimum": 0.5,
+            "type": "number"
+          },
+          "to": {
+            "description": "Who gets the note.",
+            "format": "email",
+            "type": "string"
+          }
+        },
+        "required": [
+          "to"
+        ],
+        "type": "object"
+      },
+      "name": "send_note"
+    }
+  },
+  "states": {
+    "find_note": "changed",
+    "send_note": "text",
+    "tag_note": "changed"
+  },
+  "tools": {
+    "find_note": "6a703fefa40970cd580357631d7d91689364738f3b7d03747e133047e5131a89",
+    "send_note": "ef815df8f445da42a61f6d1aba1db4924244274641ae94a978c1f452d23644ba",
+    "tag_note": "5ebdc94fe88ebb1f9e61938d4629e50ddcd5e95c0b03c2c7dbf25cdf151968e5"
+  }
+}

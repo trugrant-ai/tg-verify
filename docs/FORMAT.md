@@ -466,7 +466,8 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
   V1: hash_mismatch, gap, out_of_order, extra_entry, checkpoint_head_mismatch,
       key_head_mismatch, key_count_mismatch, size_not_growing
   V2: bad_signature, missing_signature, key_not_in_force, key_mismatch, prev_mismatch
-  V3: bad_cosignature, below_threshold
+  V3: bad_cosignature, below_threshold, break_glass_missing, break_glass_mismatch,
+      break_glass_unapproved, break_glass_too_early, break_glass_cancelled (1.253)
   V4: unknown_credential, credential_removed, challenge_mismatch, wrong_type,
       wrong_origin, wrong_rp, flags_missing, bad_signature, wrong_owner,
       binding_missing, bad_binding, binding_mismatch, removal_unapproved,
@@ -833,6 +834,22 @@ Layout (`bad_order`):
   checkpoint with a Witness in force, N being that checkpoint's size; otherwise
   `V3 not applicable: no Witness in force`. No note when every checkpoint has a Witness in
   force.
+- Break-glass (contract 1.253, 20.120 g; vectors export/custwitness/): a checkpoint below its
+  threshold still passes V3 when the first key.change at or after its span (seq >= the
+  previous checkpoint's size, or 1) that carries `"break_glass": {"case_id"}` and only
+  retires every key of one Witness W in force (`retire_witness_kids` is exactly W's kids;
+  no customer keys added or retired, no Witness added, no distrust; `witness_threshold` one
+  less than in force) removes the one Witness it misses (every other Witness in force counts,
+  and their number is the threshold minus one), every checkpoint from it to the first one
+  whose size is above that key.change's seq misses only W in the same way, and the case
+  checks. The case: an entry of type `witness.break_glass` with the same `case_id` before the
+  key.change (else `break_glass_missing`), naming W in `wid` and `change_hash` = lowercase hex
+  SHA-256 of the JCS of the key.change's `change` (else `break_glass_mismatch`), with a
+  non-empty `approved_by` (else `break_glass_unapproved`) equal to the key.change's (else
+  `break_glass_mismatch`), `wait_s` at least 259200, and the key.change's `time` at least
+  `wait_s` seconds after its own (else `break_glass_too_early`); no `witness.break_glass_cancel`
+  with that `case_id` between them (else `break_glass_cancelled`). Otherwise
+  `below_threshold` as above.
 
 ## V-6. V4
 

@@ -4,9 +4,7 @@
 use crate::check::{is_time, read_keys, sigs, time_ms};
 use crate::crypto::spki_verify;
 use crate::json::{is_jcs, parse, J};
-
 type E = (u8, &'static str, &'static str, String); // exit (1 FAIL, 2 bad input), where, code, message
-
 /// Reads a document of `kind` and checks its tenant and signatures (20.144 g); its body.
 fn doc(data: &[u8], kind: &str, at: &'static str, pk: &J) -> Result<J, E> {
     let no = |c, m: String| (2, at, c, m);
@@ -62,7 +60,6 @@ fn window(b: &J, at: &'static str, now: i64) -> Result<(), E> {
         (1, at, "not_yet_valid", format!("issued at {}, after the time checked", t("iat"))));
     Ok(())
 }
-
 fn check(p: &[u8], k: &[u8], st: Option<Vec<u8>>, now: i64) -> Result<String, E> {
     let pk = read_keys(k).map_err(|f| (2, "public-keys", f.code, f.message))?;
     let b = doc(p, "passport", "passport", &pk)?;
@@ -82,10 +79,8 @@ fn check(p: &[u8], k: &[u8], st: Option<Vec<u8>>, now: i64) -> Result<String, E>
     }
     Ok(line)
 }
-
 const USAGE: &str =
     "usage: tg-verify passport <passport.json> <public-keys.json> [--status <status.json>] [--at <time>]";
-
 pub fn run(args: &[String]) -> Result<(String, u8), String> {
     let (mut pos, mut status, mut at, mut it) = (vec![], None, None, args.iter());
     while let Some(a) = it.next() {
