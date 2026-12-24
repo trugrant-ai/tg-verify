@@ -1,0 +1,17 @@
+{
+  "approver_set": null,
+  "autonomy_applied": "act_with_approval",
+  "hold_ttl_s": null,
+  "hold_window_id": "hw_c",
+  "limit_ids": [],
+  "mode": "enforce",
+  "outcome": "notify",
+  "reason": null,
+  "required": null,
+  "review_window_s": 3600,
+  "reviewers": "as-approvers",
+  "rule_ids": [
+    "r-notify-comment"
+  ],
+  "suspend_agent": false
+}

@@ -32,6 +32,11 @@
     "child_right_missing": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this child identity was not given this tool\",\"reason\":\"child_right_missing\",\"tg_outcome\":\"deny\"}",
     "client_boundary": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this session has read data of another client, so it may not touch this one\",\"reason\":\"client_boundary\",\"tg_outcome\":\"deny\"}",
     "config_too_large": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this request is larger than the network element allows\",\"reason\":\"config_too_large\",\"tg_outcome\":\"deny\"}",
+    "connection_cut": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the connection to this service was cut; its owner or an admin must connect it again\",\"reason\":\"connection_cut\",\"tg_outcome\":\"deny\"}",
+    "connection_lapsed": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the connection to this service has lapsed; its owner must sign in to the service again\",\"reason\":\"connection_lapsed\",\"tg_outcome\":\"deny\"}",
+    "connection_missing": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"no one has connected this service for this call; connect it in the console first\",\"reason\":\"connection_missing\",\"tg_outcome\":\"deny\"}",
+    "connection_refused": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the service behind this server refused TruGrant's connection; an admin must connect it again\",\"reason\":\"connection_refused\",\"tg_outcome\":\"deny\"}",
+    "connection_scope": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this call reaches beyond what an admin approved for this connection\",\"reason\":\"connection_scope\",\"tg_outcome\":\"deny\"}",
     "content_blocked": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"a content check does not let this data through\",\"reason\":\"content_blocked\",\"tg_outcome\":\"deny\"}",
     "content_hold": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this call carries data that needs an approval before it is sent\",\"reason\":\"content_hold\",\"tg_outcome\":\"deny\"}",
     "credential_exchange_refused": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the cloud account behind this server refused TruGrant's access; an admin must restore it\",\"reason\":\"credential_exchange_refused\",\"tg_outcome\":\"deny\"}",
@@ -103,6 +108,7 @@
     "netconf_unparsed": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"TruGrant could not read this NETCONF request, so it was not sent\",\"reason\":\"netconf_unparsed\",\"tg_outcome\":\"deny\"}",
     "no_rule_allows": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"no rule allows this call\",\"reason\":\"no_rule_allows\",\"tg_outcome\":\"deny\"}",
     "not_undoable": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this action cannot be undone, so a person must approve it\",\"reason\":\"not_undoable\",\"tg_outcome\":\"deny\"}",
+    "obo_grant_revoked": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the person this call is on behalf of took back this agent's right to act for them\",\"reason\":\"obo_grant_revoked\",\"tg_outcome\":\"deny\"}",
     "obo_not_scoped": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this call on behalf of a person needs a rule for that person's groups\",\"reason\":\"obo_not_scoped\",\"tg_outcome\":\"deny\"}",
     "obo_person_inactive": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the person this call is on behalf of is no longer active\",\"reason\":\"obo_person_inactive\",\"tg_outcome\":\"deny\"}",
     "outside_change_window": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this write is outside the target's change window\",\"reason\":\"outside_change_window\",\"tg_outcome\":\"deny\"}",
@@ -121,6 +127,7 @@
     "procedure_step_violation": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this write is not the next step of the session's procedure\",\"reason\":\"procedure_step_violation\",\"tg_outcome\":\"deny\"}",
     "rate_limited": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"too many failed attempts; try again later\",\"reason\":\"rate_limited\",\"tg_outcome\":\"deny\"}",
     "read_only_mode": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the tenant is in read-only mode: reads go on, writes are refused\",\"reason\":\"read_only_mode\",\"tg_outcome\":\"deny\"}",
+    "relay_required": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this agent runs in a sandbox; its calls must come through the sandbox's relay\",\"reason\":\"relay_required\",\"tg_outcome\":\"deny\"}",
     "repeat_answered": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this call repeats an earlier call with the same idempotency key; it was not sent again and the earlier answer is returned\",\"reason\":\"repeat_answered\",\"tg_outcome\":\"deny\"}",
     "repeat_not_sent": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this call repeats an earlier call with the same idempotency key; it was not sent again and the earlier answer is not available\",\"reason\":\"repeat_not_sent\",\"tg_outcome\":\"deny\"}",
     "repeat_suspected": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this call is the same as one sent moments ago and needs an approval before it is sent again\",\"reason\":\"repeat_suspected\",\"tg_outcome\":\"deny\"}",
@@ -161,7 +168,8 @@
     "tool_server_unapproved": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this tool server is not approved for the tenant; an admin must vet and approve it\",\"reason\":\"tool_server_unapproved\",\"tg_outcome\":\"deny\"}",
     "tool_server_unvetted": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this tool server is not approved yet; the call waits for an admin to approve it\",\"reason\":\"tool_server_unvetted\",\"tg_outcome\":\"deny\"}",
     "tool_stopped": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"an admin stopped this tool for every agent; nothing was sent\",\"reason\":\"tool_stopped\",\"tg_outcome\":\"deny\"}",
-    "unknown_agent": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this agent is not registered\",\"reason\":\"unknown_agent\",\"tg_outcome\":\"deny\"}"
+    "unknown_agent": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this agent is not registered\",\"reason\":\"unknown_agent\",\"tg_outcome\":\"deny\"}",
+    "vault_off": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the token vault is off for this account, so nothing was sent\",\"reason\":\"vault_off\",\"tg_outcome\":\"deny\"}"
   },
   "entry": "gate:g1-4c9e/7"
 }

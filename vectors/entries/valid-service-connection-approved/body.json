@@ -1,0 +1,1 @@
+{"approval_ref":"6a1c2e3f405162738495a6b7c8d9e0f1a2b3c4d5e6f708192a3b4c5d6e7f8091","connection_id":"sc_0123456789abcdef","origin":"mandate:m1-7b2d","permissions":{"contents":"write","issues":"write","metadata":"read"},"person_id":"p_owner","repositories":["api","web"],"tenant":"lab1","time":"2026-12-14T15:00:51.000Z","type":"service_connection.approved","v":1}

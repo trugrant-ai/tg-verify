@@ -1,0 +1,68 @@
+{
+  "action": {
+    "access": "write",
+    "agent_id": "a_billing_bot",
+    "chain": [],
+    "channel": "mcp",
+    "data_classes": [],
+    "llm": null,
+    "on_behalf_of": null,
+    "params": {
+      "pr": 42
+    },
+    "server_or_service": "github",
+    "session_id": "s_7f3a",
+    "target": "acme/web",
+    "tool_or_operation": "merge_pr",
+    "trace": null,
+    "volume": {
+      "bytes": 412,
+      "records": 1
+    }
+  },
+  "agent_state": {
+    "account_halted": false,
+    "change": {
+      "ticket": {
+        "ci": [
+          "acme/web"
+        ],
+        "end": "2026-12-14T16:00:00.000Z",
+        "source": "sn",
+        "start": "2026-12-14T14:00:00.000Z",
+        "state": "approved",
+        "ticket_id": "CHG-7"
+      }
+    },
+    "hold_windows": [
+      {
+        "agent_id": "a_billing_bot",
+        "approved_at": "2026-12-14T14:55:00.000Z",
+        "approved_by": "p_ana",
+        "change_ticket": "CHG-7",
+        "hold_id": "h_1",
+        "kinds": [
+          "autonomy",
+          "impact",
+          "repeat",
+          "rule"
+        ],
+        "params": {
+          "pr": "4*"
+        },
+        "server": "github",
+        "target": "acme/web",
+        "tool": "merge_pr",
+        "until": "2026-12-14T15:10:00.000Z",
+        "uses": 3,
+        "window_id": "hw_1"
+      }
+    ],
+    "on_behalf_of_groups": [],
+    "owner_groups": [],
+    "owner_lapsed": false,
+    "suspended": false
+  },
+  "counters": {},
+  "now": "2026-12-14T15:00:04.217Z"
+}

@@ -1,0 +1,10 @@
+{
+  "person_id": "p_ana",
+  "statement": "{\"action_hash\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"agent_id\":\"a_billing_bot\",\"decision\":\"approve\",\"hold_id\":\"h_1\",\"kind\":\"hold_window\",\"kinds\":[\"autonomy\",\"impact\",\"repeat\",\"rule\"],\"params\":{\"pr\":\"4*\"},\"person_id\":\"p_ana\",\"server\":\"github\",\"target\":\"acme/web\",\"tenant\":\"lab1\",\"time\":\"2026-12-14T15:01:00.000Z\",\"tool\":\"merge_pr\",\"until\":\"2026-12-14T15:16:00.000Z\",\"uses\":3,\"v\":1,\"window_id\":\"hw_1\"}",
+  "webauthn": {
+    "authenticator_data": "1VD-x4vJyq4p25SvArrKBLKsnbs8gG_5Hxr9JkFc1zsFAAAAAA",
+    "client_data_json": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiRWZUdDRUQ2pSNmpfNnJ2bEtpdEM4d0w3YndwX25ueGRVbmt1UjF6Rnl5cyIsIm9yaWdpbiI6Imh0dHBzOi8vYXBwLmV4YW1wbGUtdGcuY29tIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ",
+    "credential_id": "pB0dYRWls5jGoEZcT0t2SQ",
+    "signature": "uo_2RqhPZMD4d8-H--PR1RE4JRP1FfUCAXJ2P8v29sc1COq0xuFIMJLpAJPX2nydw-JxuCwSBgLIlP9jvr2RBA"
+  }
+}

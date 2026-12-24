@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "window": {
+    "agent_id": "a_billing_bot",
+    "approved_at": "2026-12-14T15:01:00.000Z",
+    "approved_by": "p_ana",
+    "device_bound": true,
+    "hold_id": "h_1",
+    "kinds": [
+      "autonomy",
+      "impact",
+      "repeat",
+      "rule"
+    ],
+    "params": {
+      "pr": "4*"
+    },
+    "server": "github",
+    "target": "acme/web",
+    "tool": "merge_pr",
+    "until": "2026-12-14T15:16:00.000Z",
+    "uses": 3,
+    "window_id": "hw_1"
+  }
+}

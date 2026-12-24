@@ -1,0 +1,10 @@
+{
+  "ask": {
+    "permissions": {
+      "issues": "write"
+    },
+    "repositories": [
+      "web"
+    ]
+  }
+}

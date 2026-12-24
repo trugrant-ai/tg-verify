@@ -1,0 +1,40 @@
+{
+  "call": {
+    "arguments": {
+      "owner": "acme",
+      "repo": "secret"
+    },
+    "tool": "get_file_contents",
+    "write": false
+  },
+  "credential": {
+    "account": "acme",
+    "connection_id": "sc_0123456789abcdef",
+    "installation_id": 4242,
+    "kind": "github_app",
+    "permissions": {
+      "contents": "write",
+      "issues": "write",
+      "metadata": "read"
+    },
+    "repositories": [
+      "api",
+      "web"
+    ],
+    "scoping": {
+      "owner_param": "owner",
+      "repo_param": "repo",
+      "tools": {
+        "create_issue": {
+          "issues": "write"
+        },
+        "delete_repo": {
+          "administration": "write"
+        },
+        "get_file_contents": {
+          "contents": "read"
+        }
+      }
+    }
+  }
+}
