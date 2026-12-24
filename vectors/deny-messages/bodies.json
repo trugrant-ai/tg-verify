@@ -122,6 +122,7 @@
     "payee_cooling": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this payee's bank details changed recently; a person must approve payments to it\",\"reason\":\"payee_cooling\",\"tg_outcome\":\"deny\"}",
     "payee_new": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this is the first payment to this payee or account; a person must approve it\",\"reason\":\"payee_new\",\"tg_outcome\":\"deny\"}",
     "payee_record_mismatch": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this payment's payee name or account differs from the company's payee record; a person must approve it\",\"reason\":\"payee_record_mismatch\",\"tg_outcome\":\"deny\"}",
+    "person_at_risk": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the person this agent acts for is at high risk in the identity platform\",\"reason\":\"person_at_risk\",\"tg_outcome\":\"deny\"}",
     "plan_changed": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this session already stated another plan\",\"reason\":\"plan_changed\",\"tg_outcome\":\"deny\"}",
     "plan_invalid": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"the plan in TG-Plan could not be read\",\"reason\":\"plan_invalid\",\"tg_outcome\":\"deny\"}",
     "plan_limit": "{\"entry\":\"gate:g1-4c9e/7\",\"message\":\"this agent is not one of the agents your plan keeps active; an admin can pick it or upgrade the plan\",\"reason\":\"plan_limit\",\"tg_outcome\":\"deny\"}",

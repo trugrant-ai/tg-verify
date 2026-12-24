@@ -1,0 +1,1 @@
+{"detail":"userPassedMFADrivenByRiskBasedPolicy","level":"high","origin":"mandate:m1-7b2d","previous_level":"none","provider":"entra","remote_id":"00000000-0000-4000-8000-0000000a0a01","risk_state":"atRisk","source":"entra","subject_id":"p_ana","subject_kind":"person","tenant":"lab1","time":"2026-12-14T15:00:12.100Z","type":"outside_risk.verdict","v":1}

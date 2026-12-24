@@ -1,0 +1,21 @@
+{
+  "approver_set": null,
+  "autonomy_applied": "act_on_own",
+  "hold_ttl_s": null,
+  "limit_ids": [],
+  "mode": "enforce",
+  "outcome": "deny",
+  "outside_risk": {
+    "level": "high",
+    "person_id": "p_ana",
+    "source": "entra"
+  },
+  "reason": "rule_denied",
+  "required": null,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-deny-delete"
+  ],
+  "suspend_agent": false
+}
