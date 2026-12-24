@@ -14,14 +14,9 @@ pub fn hex(b: &[u8]) -> String {
 }
 /// Lowercase hex of exactly 32 bytes (hex32).
 pub fn unhex32(s: &str) -> Option<[u8; 32]> {
-    if s.len() != 64 || !s.bytes().all(|c| matches!(c, b'0'..=b'9' | b'a'..=b'f')) {
-        return None;
-    }
-    let mut out = [0u8; 32];
-    for (i, o) in out.iter_mut().enumerate() {
-        *o = u8::from_str_radix(&s[2 * i..2 * i + 2], 16).ok()?;
-    }
-    Some(out)
+    (s.len() == 64 && s.bytes().all(|c| matches!(c, b'0'..=b'9' | b'a'..=b'f'))).then_some(())?;
+    let b: Option<Vec<u8>> = (0..32).map(|i| u8::from_str_radix(&s[2 * i..2 * i + 2], 16).ok()).collect();
+    b?.try_into().ok()
 }
 pub fn b64u(b: &[u8]) -> String {
     URL_SAFE_NO_PAD.encode(b)
@@ -56,32 +51,19 @@ pub fn spki_verify(alg: &str, spki_b64u: &str, msg: &[u8], sig: &[u8]) -> bool {
 }
 /// ECDSA-P256 over SHA-256, DER signature (strict), high or low S accepted.
 pub fn p256_spki_verify(spki_b64u: &str, msg: &[u8], sig_der: &[u8]) -> bool {
-    let Some(spki) = unb64u(spki_b64u) else {
-        return false;
-    };
-    if spki.len() != 91 || spki[..26] != SPKI_P256 {
-        return false;
-    }
-    p256_point_verify(&spki[26..], msg, sig_der)
+    let spki = unb64u(spki_b64u).filter(|s| s.len() == 91 && s[..26] == SPKI_P256);
+    spki.is_some_and(|s| p256_point_verify(&s[26..], msg, sig_der))
 }
 fn p256_point_verify(sec1: &[u8], msg: &[u8], sig_der: &[u8]) -> bool {
-    let Ok(vk) = p256::ecdsa::VerifyingKey::from_sec1_bytes(sec1) else {
-        return false;
-    };
-    let Ok(sig) = p256::ecdsa::Signature::from_der(sig_der) else {
-        return false;
-    };
+    use p256::ecdsa::{Signature, VerifyingKey};
+    let vk = VerifyingKey::from_sec1_bytes(sec1);
     // KMS does not normalize S; verify the low-S form, which checks the same (r, s) pair.
-    let sig = sig.normalize_s();
-    vk.verify(msg, &sig).is_ok()
+    vk.is_ok_and(|vk| Signature::from_der(sig_der).is_ok_and(|s| vk.verify(msg, &s.normalize_s()).is_ok()))
 }
 /// A passkey public key from its COSE_Key bytes (RFC 9052): ES256 (-7), EdDSA (-8) or
 /// RS256 (-257; FORMAT.md 3.6: modulus 2048 to 4096 bits, e = 65537 only).
-pub enum Cose {
-    Es256(Vec<u8>),
-    Ed25519([u8; 32]),
-    Rs256(Vec<u8>),
-}
+#[rustfmt::skip]
+pub enum Cose { Es256(Vec<u8>), Ed25519([u8; 32]), Rs256(Vec<u8>) }
 pub fn cose_key(b: &[u8]) -> Option<Cose> {
     let mut r = Cbor { b, i: 0 };
     let n = r.head(5)?;
@@ -98,9 +80,7 @@ pub fn cose_key(b: &[u8]) -> Option<Cose> {
             _ => r.skip()?,
         }
     }
-    if r.i != b.len() {
-        return None;
-    }
+    (r.i == b.len()).then_some(())?;
     match (ints[0]?, ints[1]?, ints[2], bytes) {
         (2, -7, Some(1), [None, Some(x), Some(y)]) if x.len() == 32 && y.len() == 32 => {
             Some(Cose::Es256([&[4u8][..], x, y].concat()))
@@ -114,23 +94,18 @@ pub fn cose_key(b: &[u8]) -> Option<Cose> {
     }
 }
 impl Cose {
+    #[rustfmt::skip]
     pub fn alg(&self) -> i64 {
-        match self {
-            Cose::Es256(_) => -7,
-            Cose::Ed25519(_) => -8,
-            Cose::Rs256(_) => -257,
-        }
+        match self { Cose::Es256(_) => -7, Cose::Ed25519(_) => -8, Cose::Rs256(_) => -257 }
     }
     pub fn verify(&self, msg: &[u8], sig: &[u8]) -> bool {
         match self {
             Cose::Es256(point) => p256_point_verify(point, msg, sig),
             Cose::Ed25519(pk) => {
-                let (Ok(vk), Ok(s)) =
-                    (ed25519_dalek::VerifyingKey::from_bytes(pk), <[u8; 64]>::try_from(sig))
-                else {
-                    return false;
-                };
-                vk.verify_strict(msg, &ed25519_dalek::Signature::from_bytes(&s)).is_ok()
+                use ed25519_dalek::{Signature, VerifyingKey};
+                let s = <[u8; 64]>::try_from(sig).map(|s| Signature::from_bytes(&s));
+                VerifyingKey::from_bytes(pk)
+                    .is_ok_and(|vk| s.is_ok_and(|s| vk.verify_strict(msg, &s).is_ok()))
             }
             Cose::Rs256(n) => rs256_verify(n, msg, sig),
         }
@@ -160,9 +135,7 @@ pub fn rs256_verify(n: &[u8], msg: &[u8], sig: &[u8]) -> bool {
     if s.cmp_vartime(&nn).is_ge() {
         return false;
     }
-    let Some(odd) = Odd::new(nn).into_option() else {
-        return false;
-    };
+    let Some(odd) = Odd::new(nn).into_option() else { return false };
     let e = BoxedUint::from_be_slice_vartime(&[1, 0, 1]);
     let m = BoxedMontyForm::new(s, &BoxedMontyParams::new(odd)).pow(&e).retrieve().to_be_bytes();
     m.len() >= k && m[m.len() - k..] == em[..]

@@ -1,0 +1,6 @@
+{
+  "at": "2026-12-14T15:00:30.000Z",
+  "code": null,
+  "exit": 0,
+  "stdout": "PASS mandate tenant=lab1 id=tgm_DDDDDDDDDDDDDDDDDDDDDD signer=person:p_ana agent=a_triage delegations=1 exp=2026-12-14T19:00:10.000Z"
+}

@@ -962,6 +962,78 @@ approvals are named; the signer counts them.
 - vectors/signer/passport-*: /signer/v1/passport (contract 20.144 c) for signer
   implementations, in the signer vectors' shape; not for verifiers.
 
+## V-11. Signed task mandates (contract 1.282, 20.194 h; vectors 1.196, vectors/mandate/verify/)
+
+`tg-verify mandate <mandate.json> <public-keys.json> [--at <time>]` checks one signed task
+mandate (20.194 a) and its hand-offs (20.194 c) offline, as `tg mandate verify` does. Exit 0
+PASS, 1 FAIL, 2 BAD_INPUT, as V-1; the usage line or a file that cannot be read goes to
+stderr with exit 2.
+
+- Order, stopping at the first failure: the public-keys file (10.3; `BAD_INPUT public-keys`);
+  the document (`format` "trugrant-mandate", `v` 1, else `BAD_INPUT mandate
+  unsupported_version`; `body` the JCS text of kind task_mandate with exactly its 13 keys and
+  every field well formed, `proof` an object, `delegations` a list of JCS texts of kind
+  task_mandate_delegation with exactly their 13 keys, else `BAD_INPUT mandate|delegation
+  bad_encoding`); the tenant (`FAIL mandate tenant_mismatch`); the proof (`FAIL proof`, or
+  `BAD_INPUT proof` for a proof field missing or malformed); the time window [iat - 5 min,
+  exp) (`FAIL mandate expired | not_yet_valid`); then each hand-off in order (`FAIL
+  delegation`).
+- Body fields: `mandate_id` "tgm_" and 22 base64url characters; `goal` 1 to 1000 characters;
+  `iat` before `exp`, at most 7 days apart; `signer` {kind, id}: person (person_id = signer.id,
+  idp_sub and key_size null), service (person_id, idp_sub and key_size null), template
+  (person_id and idp_sub strings, key_size an integer). `limits` has exactly task (null or a
+  non-empty string), access (read or write), scopes (1 to 50 of {channel (null or a string),
+  server_or_service, tools_or_operations (1 to 50 globs), targets (1 to 50 globs or "any")}),
+  max_calls and max_records (an integer or "none"), amount_limit ({amount in minor units,
+  currency of 3 capital letters} or "none"). "No limit" is always stated, never null or
+  absent.
+- Proof by signer kind. A passkey assertion is checked as 4.3 a to e with the origin not
+  checked (offline nothing pins it), by the credential of `proof.passkey.binding` (4.6: JCS
+  of kind passkey_binding or passkey_recover of the tenant, every `binding_sigs` entry by a
+  customer key of the public-keys file with `valid_from_time` at or before iat over
+  "TG-REGISTER-V1\n" || binding, at least one), the key under the alg its binding states;
+  `proof.passkey` null is `binding_missing` (check the mandate with the record export).
+  person: the assertion over the body (its challenge base64url SHA-256 of the body) ->
+  `binding_bad | bad_signature`. service: the admin's `proof.registration` (statement of kind
+  mandate_signer, tenant, decision approve, signer_id = signer.id, its person_id, time at or
+  before iat, its assertion by a passkey whose binding gives role admin -> `registration_bad`),
+  alg ECDSA-P256, the agent in its `agents` (or agents null/absent: any) -> `signer_mismatch`,
+  then the P-256 signature `proof.sig` over "TG-MANDATE-V1\n" || body -> `bad_signature`.
+  template: `proof.sigs` as a passport's (V-10: every customer key in force at iat signs
+  "TG-MANDATE-V1\n" || body -> `missing_signature | key_not_in_force | bad_signature`), the
+  admin's `proof.template` statement (kind mandate_template, template_id = signer.id, as the
+  registration -> `registration_bad`), and the body inside it (same goal, agent listed,
+  limits narrower as below, exp - iat at most max_s seconds -> `template_exceeded`).
+- Each hand-off i (1-based): tenant and mandate_id the body's, `parent_hash` lowercase hex
+  SHA-256 of the previous element's text (the body's for the first), `from_agent` the previous
+  element's agent (agent_id, then to_agent), `depth` = i (at most 8) -> `broken_link`; its
+  limits narrower than or equal to the previous element's, and its exp no later -> `wider`;
+  now before its exp -> `expired`.
+- Narrower (20.194 c, k): the same task; a read parent allows only read; every child scope
+  inside some parent scope (the parent's channel null or equal; server_or_service and each
+  tool and target glob covered: the parent glob is "*", equal, matches a child with no "*",
+  or both end in their only "*" and the child's prefix starts with the parent's; targets
+  "any" only under "any"); max_calls and max_records no higher and never "none" under a
+  number; amount_limit never "none" under an amount, else the same currency and no more.
+- PASS line: `PASS mandate tenant=<t> id=<mandate_id> signer=<kind>:<id> agent=<agent>
+  delegations=<n> exp=<exp>` (agent and exp of the last element). Otherwise `FAIL|BAD_INPUT
+  <mandate|proof|delegation> <code>: <message>`.
+- Where tg-verify is stricter than tg mandate verify (DEFAULTs, 1.14.0): a signature entry
+  with an alg outside 3.6 is `BAD_INPUT proof unknown_alg`; the registration or template
+  approval must carry its person_id; a passkey counts only under the alg its binding states.
+  No vector depends on these.
+- Cases: valid-person, valid-service, valid-template, valid-delegated, amount-within-delegation,
+  narrow-equal and narrow-valid pass; tampered-body, bad-signature, unbound-passkey,
+  service-bad-signature, registration-not-admin, template-exceeded,
+  template-missing-signature, wider-delegation, later-delegation, broken-link, expired,
+  other-tenant, unsupported-version, missing-limit, dropped-limit-delegation,
+  amount-over-delegation, amount-dropped-delegation, and one hand-off per narrowing rule
+  (narrow-task-dropped, -task-other, -access-write, -channel-any, -channel-other,
+  -server-glob, -tool-glob, -tool-prefix, -tool-extra, -targets-any, -target-glob,
+  -scope-extra, -max-calls-over, -max-records-none, -max-records-over, -amount-currency:
+  `FAIL delegation wider`). Each `expected.json` has `at` (passed as `--at`), `exit`, `code`,
+  and `stdout` or `stdout_prefix` as V-10.
+
 ## V-9. Names and test data the vectors pin
 
 - Test key names in use are customer-1, customer-2, witness-1, witness-2, admin-1 (first

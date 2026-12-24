@@ -163,20 +163,19 @@ fn every_tlog_vector() {
     assert!(bad.is_empty(), "{} of {} tlog vectors differ:\n{}", bad.len(), dirs.len(), bad.join("\n"));
 }
 
-/// Agent passports (FORMAT.md 20.144 g): every vector in vectors/passport/verify, run as
-/// `tg-verify passport passport.json public-keys.json [--status status.json] --at <at>`.
-#[test]
-fn every_passport_vector() {
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("vectors/passport/verify");
+/// Runs `tg-verify <cmd> <file> public-keys.json [--status status.json] --at <at>` on every vector
+/// in vectors/<cmd>/verify and compares exit and stdout with expected.json.
+fn every_vector_of(cmd_name: &str, file: &str, min: usize) {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join(format!("vectors/{cmd_name}/verify"));
     let mut dirs: Vec<_> = std::fs::read_dir(&root).unwrap().map(|e| e.unwrap().path()).collect();
     dirs.sort();
-    assert!(dirs.len() >= 18, "found only {} passport vectors", dirs.len());
+    assert!(dirs.len() >= min, "found only {} {cmd_name} vectors", dirs.len());
     let mut bad = vec![];
     for d in &dirs {
         let name = d.file_name().unwrap().to_string_lossy().to_string();
         let exp = std::fs::read_to_string(d.join("expected.json")).unwrap();
         let mut cmd = Command::new(env!("CARGO_BIN_EXE_tg-verify"));
-        cmd.arg("passport").arg(d.join("passport.json")).arg(d.join("public-keys.json"));
+        cmd.arg(cmd_name).arg(d.join(file)).arg(d.join("public-keys.json"));
         if field(&exp, "status") == Some("true") {
             cmd.arg("--status").arg(d.join("status.json"));
         }
@@ -202,7 +201,20 @@ fn every_passport_vector() {
             bad.push(format!("{name}: {} | {stdout}", why.join("; ")));
         }
     }
-    assert!(bad.is_empty(), "{} of {} passport vectors differ:\n{}", bad.len(), dirs.len(), bad.join("\n"));
+    assert!(bad.is_empty(), "{} of {} {cmd_name} vectors differ:\n{}", bad.len(), dirs.len(), bad.join("\n"));
+}
+
+/// Agent passports (FORMAT.md 20.144 g): every vector in vectors/passport/verify.
+#[test]
+fn every_passport_vector() {
+    every_vector_of("passport", "passport.json", 18);
+}
+
+/// Signed task mandates (FORMAT.md V-11): every vector in vectors/mandate/verify, run as
+/// `tg-verify mandate mandate.json public-keys.json --at <at>`.
+#[test]
+fn every_mandate_vector() {
+    every_vector_of("mandate", "mandate.json", 40);
 }
 
 /// The usage line goes to stderr with exit 2; a passport check reads no clock with --at.
@@ -211,4 +223,17 @@ fn passport_usage() {
     let o = Command::new(env!("CARGO_BIN_EXE_tg-verify")).arg("passport").arg("only-one").output().unwrap();
     assert_eq!(o.status.code(), Some(2));
     assert!(String::from_utf8_lossy(&o.stderr).starts_with("usage: tg-verify passport"));
+}
+
+/// The usage line goes to stderr with exit 2; a mandate takes no --status.
+#[test]
+fn mandate_usage() {
+    let run = |args: &[&str]| {
+        Command::new(env!("CARGO_BIN_EXE_tg-verify")).arg("mandate").args(args).output().unwrap()
+    };
+    for args in [&["only-one"][..], &["a.json", "k.json", "--status", "s.json"]] {
+        let o = run(args);
+        assert_eq!(o.status.code(), Some(2));
+        assert!(String::from_utf8_lossy(&o.stderr).starts_with("usage: tg-verify mandate"));
+    }
 }

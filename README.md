@@ -55,6 +55,19 @@ every one of those keys signed, that it has not expired and, with `--status`, th
 status list is signed the same way, current, and does not list the agent. A passport
 describes what the agent may do; TruGrant still decides each call. FORMAT.md 20.144.
 
+Signed task mandates (1.14.0): a mandate is one task a person, a registered service or an
+approved template gave an agent (goal, limits, time window), and each hand-off to another
+agent may only narrow it.
+
+```
+tg-verify mandate <mandate.json> <public-keys.json> [--at <time>]
+```
+
+It checks the signer's proof (a passkey assertion with its binding, a service signature with
+the admin's registration, or a template's customer-key signatures with the admin's template),
+the time window, and that each hand-off follows its parent and is no wider than it. FORMAT.md
+V-11.
+
 - Format: [`docs/FORMAT.md`](docs/FORMAT.md).
 - Golden test vectors: [`vectors/`](vectors/README.md). They are a byte-exact copy of the
   TruGrant contract's vectors, and `vectors/MANIFEST.sha256` lists every file.

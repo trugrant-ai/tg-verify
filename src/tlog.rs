@@ -6,15 +6,9 @@ use crate::crypto::{p256_spki_verify, sha256, unb64u, unhex32};
 use crate::json::{is_jcs, parse, J};
 use base64::engine::general_purpose::STANDARD;
 use base64::Engine;
-pub struct V5Fail {
-    pub code: &'static str,
-    pub anchor: Option<usize>,
-    pub message: String,
-}
+#[rustfmt::skip]
+pub struct V5Fail { pub code: &'static str, pub anchor: Option<usize>, pub message: String }
 type R<T> = Result<T, V5Fail>;
-fn fail<T>(code: &'static str, anchor: Option<usize>, m: impl Into<String>) -> R<T> {
-    Err(V5Fail { code, anchor, message: m.into() })
-}
 fn hmac(key: &[u8; 32], msg: &[u8]) -> [u8; 32] {
     let mut k = [0u8; 64];
     k[..32].copy_from_slice(key);
@@ -59,7 +53,7 @@ fn included(index: u64, size: u64, leaf: [u8; 32], proof: &[[u8; 32]], root: &[u
 fn hexes(v: Option<&[J]>) -> Option<Vec<[u8; 32]>> {
     v?.iter().map(|h| if let J::Str(s) = h { unhex32(s) } else { None }).collect()
 }
-fn has_exactly(v: &J, keys: &[&str]) -> bool {
+pub fn has_exactly(v: &J, keys: &[&str]) -> bool {
     matches!(v, J::Obj(m) if m.len() == keys.len() && keys.iter().all(|k| v.get(k).is_some()))
 }
 /// The batch body (20.145 b): JCS, every field present and well formed. Returns hour,
@@ -74,36 +68,22 @@ fn batch(text: &str) -> Option<(String, u64, [u8; 32], String, String)> {
         J::Str(p) => seq > 1 && unhex32(p).is_some(),
         _ => false,
     };
-    let ok = has_exactly(&b, &keys)
-        && b.int("v") == Some(1)
-        && b.str("type") == Some("trugrant-tlog-batch")
-        && matches!(b.str("env")?, "prod" | "staging" | "lab")
-        && seq >= 1
-        && is_time(hour)
-        && hour.ends_with(":00:00.000Z")
-        && is_time(b.str("cut")?)
-        && prev_ok;
+    let ok = has_exactly(&b, &keys) && b.int("v") == Some(1) && b.str("type") == Some("trugrant-tlog-batch");
+    let ok = ok && matches!(b.str("env")?, "prod" | "staging" | "lab") && seq >= 1 && is_time(hour);
+    let ok = ok && hour.ends_with(":00:00.000Z") && is_time(b.str("cut")?) && prev_ok;
     let size = b.uint("size").filter(|n| *n >= 1)?;
     ok.then(|| {
         Some((hour.to_string(), size, unhex32(b.str("root")?)?, b.str("wid")?.into(), b.str("kid")?.into()))
     })?
 }
 /// 20.145 d 1: the log's entry body names this digest, signature and key.
-fn entry_names(body: &[u8], digest: &[u8; 32], sig: &[u8], spki: &[u8]) -> bool {
-    let Some(v) = std::str::from_utf8(body).ok().and_then(|t| parse(t).ok()) else {
-        return false;
-    };
-    let b64 = |x: Option<&J>| match x {
-        Some(J::Str(s)) => STANDARD.decode(s).ok(),
-        _ => None,
-    };
-    let Some(spec) = v.get("spec").and_then(|s| s.get("hashedRekordV002")) else { return false };
-    let (Some(data), Some(sg)) = (spec.get("data"), spec.get("signature")) else {
-        return false;
-    };
-    let Some(ver) = sg.get("verifier") else { return false };
-    let Some(pk) = ver.get("publicKey") else { return false };
-    has_exactly(&v, &["apiVersion", "kind", "spec"])
+fn entry_names(body: &[u8], digest: &[u8; 32], sig: &[u8], spki: &[u8]) -> Option<bool> {
+    let v = parse(std::str::from_utf8(body).ok()?).ok()?;
+    let b64 = |x: Option<&J>| x.and_then(J::as_str).and_then(|s| STANDARD.decode(s).ok());
+    let spec = v.get("spec")?.get("hashedRekordV002")?;
+    let (data, sg) = (spec.get("data")?, spec.get("signature")?);
+    let (ver, pk) = (sg.get("verifier")?, sg.get("verifier")?.get("publicKey")?);
+    let ok = has_exactly(&v, &["apiVersion", "kind", "spec"])
         && v.str("apiVersion") == Some("0.0.2")
         && v.str("kind") == Some("hashedrekord")
         && v.get("spec").is_some_and(|s| has_exactly(s, &["hashedRekordV002"]))
@@ -116,7 +96,8 @@ fn entry_names(body: &[u8], digest: &[u8; 32], sig: &[u8], spki: &[u8]) -> bool 
         && has_exactly(pk, &["rawBytes"])
         && b64(data.get("digest")).as_deref() == Some(&digest[..])
         && b64(sg.get("content")).as_deref() == Some(sig)
-        && b64(pk.get("rawBytes")).as_deref() == Some(spki)
+        && b64(pk.get("rawBytes")).as_deref() == Some(spki);
+    Some(ok)
 }
 /// 20.145 d 2: the note's size and root, when one signature line checks with a pinned log key.
 fn note(text: &str, logs: &[J]) -> Option<(u64, [u8; 32])> {
@@ -130,9 +111,7 @@ fn note(text: &str, logs: &[J]) -> Option<(u64, [u8; 32])> {
         let Some((name, b)) = line.strip_prefix("\u{2014} ").and_then(|r| r.rsplit_once(' ')) else {
             continue;
         };
-        let Some(raw) = STANDARD.decode(b).ok().filter(|r| r.len() > 4 && name == origin) else {
-            continue;
-        };
+        let Some(raw) = STANDARD.decode(b).ok().filter(|r| r.len() > 4 && name == origin) else { continue };
         let (id, sig) = raw.split_at(4);
         for k in logs.iter().filter(|k| k.str("origin") == Some(origin)) {
             let Some(der) = k.str("key").and_then(unb64u) else { continue };
@@ -141,11 +120,8 @@ fn note(text: &str, logs: &[J]) -> Option<(u64, [u8; 32])> {
                     let pk: [u8; 32] = der[12..].try_into().ok()?;
                     let want = sha256(&[origin.as_bytes(), b"\n", &[1], &pk]);
                     let vk = ed25519_dalek::VerifyingKey::from_bytes(&pk).ok()?;
-                    id == &want[..4]
-                        && <[u8; 64]>::try_from(sig).is_ok_and(|s| {
-                            vk.verify_strict(signed.as_bytes(), &ed25519_dalek::Signature::from_bytes(&s))
-                                .is_ok()
-                        })
+                    let s = <[u8; 64]>::try_from(sig).map(|s| ed25519_dalek::Signature::from_bytes(&s));
+                    id == &want[..4] && s.is_ok_and(|s| vk.verify_strict(signed.as_bytes(), &s).is_ok())
                 }
                 Some("ECDSA-P256") => {
                     id == &sha256(&[&der])[..4] && p256_spki_verify(k.str("key")?, signed.as_bytes(), sig)
@@ -178,35 +154,28 @@ fn export_parts(export: &[u8]) -> Option<Parts> {
 }
 /// V5 (20.145 j). Ok: the number of anchors and the coverage note.
 pub fn v5(export: &[u8], keys: &[u8], anchors: &[u8], require: bool) -> R<(u64, String)> {
-    let bad = |m: &str| fail("tlog_bad_input", None, m.to_string());
+    let bad = |c, m: &str| V5Fail { code: c, anchor: None, message: m.to_string() };
+    let input = |m: &str| bad("tlog_bad_input", m);
     let pk = std::str::from_utf8(keys).ok().and_then(|t| parse(t).ok());
-    let Some(t) = pk.as_ref().and_then(|p| p.get("tlog")) else {
-        return bad("the public-keys file has no tlog object");
-    };
-    let (Some(pin), Some(bkeys), Some(logs)) =
-        (t.str("genesis_body_hash").and_then(unhex32), t.arr("batch_keys"), t.arr("logs"))
-    else {
-        return bad("the public-keys tlog object");
-    };
+    let t = pk
+        .as_ref()
+        .and_then(|p| p.get("tlog"))
+        .ok_or_else(|| input("the public-keys file has no tlog object"))?;
+    let tl = (t.str("genesis_body_hash").and_then(unhex32), t.arr("batch_keys"), t.arr("logs"));
+    let (Some(pin), Some(bkeys), Some(logs)) = tl else { return Err(input("the public-keys tlog object")) };
     let af = std::str::from_utf8(anchors).ok().and_then(|t| parse(t).ok());
-    let Some(list) = af.as_ref().filter(|a| {
+    let v1 = |a: &&J| {
         a.str("format") == Some("trugrant-tlog-anchors") && a.int("v") == Some(1) && a.str("env").is_some()
-    }) else {
-        return bad("not a trugrant-tlog-anchors v1 file");
     };
-    let Some(list) = list.arr("anchors") else { return bad("anchors is not a list") };
-    let Some((genesis, cps)) = export_parts(export) else { return bad("the export has no genesis") };
-    if sha256(&[genesis.as_bytes()]) != pin {
-        return fail(
-            "tlog_genesis_mismatch",
-            None,
-            "the export's genesis does not hash to genesis_body_hash",
-        );
-    }
+    let list = af.as_ref().filter(v1).ok_or_else(|| input("not a trugrant-tlog-anchors v1 file"))?;
+    let list = list.arr("anchors").ok_or_else(|| input("anchors is not a list"))?;
+    let (genesis, cps) = export_parts(export).ok_or_else(|| input("the export has no genesis"))?;
+    ensure!(sha256(&[genesis.as_bytes()]) == pin =>
+        bad("tlog_genesis_mismatch", "the export's genesis does not hash to genesis_body_hash"));
     let salt = sha256(&[b"TG-TLOG-SALT-V1\0", genesis.as_bytes()]);
     let mut max: Option<u64> = None;
     for (i, a) in list.iter().enumerate() {
-        let at = Some(i);
+        let f = |code, m: &str| V5Fail { code, anchor: Some(i), message: format!("anchor {i}: {m}") };
         let e = a.get("log_entry");
         let parts = (
             a.str("batch"),
@@ -224,72 +193,33 @@ pub fn v5(export: &[u8], keys: &[u8], anchors: &[u8], require: bool) -> R<(u64, 
             Some((Some(li), Some(eb), Some(ep), Some(nt))),
         ) = (parts, entry)
         else {
-            return fail("tlog_bad_input", at, format!("anchor {i}: a field is missing or malformed"));
+            return Err(f("tlog_bad_input", "a field is missing or malformed"));
         };
-        let Some((hour, size, root, wid, kid)) = batch(text) else {
-            return fail("tlog_bad_input", at, format!("anchor {i}: batch body"));
-        };
+        let (hour, size, root, wid, kid) = batch(text).ok_or_else(|| f("tlog_bad_input", "batch body"))?;
         let mut msg = format!("TG-TLOG-TAG-V1\0{hour}").into_bytes();
-        if hmac(&salt, &msg) != tag {
-            return fail(
-                "tlog_tag_mismatch",
-                at,
-                format!("anchor {i}: the tag is not this tenant's for {hour}"),
-            );
-        }
-        let Some(cp) = cps.iter().find(|c| c.0 == cph) else {
-            return fail(
-                "tlog_not_in_export",
-                at,
-                format!("anchor {i}: cp_hash is no checkpoint in the export"),
-            );
-        };
-        if idx >= size || path.len() != path_len(idx, size) {
-            return fail("tlog_leaf_mismatch", at, format!("anchor {i}: leaf index or path length"));
-        }
+        ensure!(hmac(&salt, &msg) == tag =>
+            f("tlog_tag_mismatch", &format!("the tag is not this tenant's for {hour}")));
+        let cp = cps.iter().find(|c| c.0 == cph);
+        let cp = cp.ok_or_else(|| f("tlog_not_in_export", "cp_hash is no checkpoint in the export"))?;
+        ensure!(idx < size && path.len() == path_len(idx, size) =>
+            f("tlog_leaf_mismatch", "leaf index or path length"));
         let commit = sha256(&[b"TG-TLOG-LEAF-V1\0", &tag, &cph]);
-        if !included(idx, size, sha256(&[&[0], &tag, &commit]), &path, &root) {
-            return fail(
-                "tlog_bad_batch_proof",
-                at,
-                format!("anchor {i}: the path does not reach the batch root"),
-            );
-        }
+        ensure!(included(idx, size, sha256(&[&[0], &tag, &commit]), &path, &root) =>
+            f("tlog_bad_batch_proof", "the path does not reach the batch root"));
         msg = [b"TG-TLOG-BATCH-V1\n", text.as_bytes()].concat();
-        let key = bkeys.iter().find(|k| {
-            k.str("wid") == Some(wid.as_str())
-                && k.str("kid") == Some(kid.as_str())
-                && k.str("alg") == Some("ECDSA-P256")
-        });
-        let Some(spki) = key.and_then(|k| k.str("spki")).filter(|s| p256_spki_verify(s, &msg, &sig)) else {
-            return fail("tlog_bad_batch_sig", at, format!("anchor {i}: batch signature ({wid}/{kid})"));
-        };
-        if !entry_names(&eb, &sha256(&[&msg]), &sig, &unb64u(spki).unwrap_or_default()) {
-            return fail(
-                "tlog_entry_mismatch",
-                at,
-                format!("anchor {i}: the log entry does not name this batch"),
-            );
-        }
-        let Some((n, nroot)) = note(nt, logs) else {
-            return fail(
-                "tlog_bad_log_sig",
-                at,
-                format!("anchor {i}: no note signature checks with a pinned log key"),
-            );
-        };
-        if !included(li, n, sha256(&[&[0], &eb]), &ep, &nroot) {
-            return fail(
-                "tlog_bad_log_proof",
-                at,
-                format!("anchor {i}: log index {li} does not reach the note's root"),
-            );
-        }
+        let ours = |k: &&J| k.str("wid") == Some(wid.as_str()) && k.str("kid") == Some(kid.as_str());
+        let key = bkeys.iter().find(|k| ours(k) && k.str("alg") == Some("ECDSA-P256"));
+        let spki = key.and_then(|k| k.str("spki")).filter(|s| p256_spki_verify(s, &msg, &sig));
+        let spki = spki.ok_or_else(|| f("tlog_bad_batch_sig", &format!("batch signature ({wid}/{kid})")))?;
+        ensure!(entry_names(&eb, &sha256(&[&msg]), &sig, &unb64u(spki).unwrap_or_default()) == Some(true) =>
+            f("tlog_entry_mismatch", "the log entry does not name this batch"));
+        let nf = || f("tlog_bad_log_sig", "no note signature checks with a pinned log key");
+        let (n, nroot) = note(nt, logs).ok_or_else(nf)?;
+        ensure!(included(li, n, sha256(&[&[0], &eb]), &ep, &nroot) =>
+            f("tlog_bad_log_proof", &format!("log index {li} does not reach the note's root")));
         max = Some(max.map_or(cp.1, |m| m.max(cp.1)));
     }
-    if list.is_empty() && require {
-        return fail("tlog_none", None, "no anchored checkpoint (--tlog-require)");
-    }
+    ensure!(!list.is_empty() || !require, bad("tlog_none", "no anchored checkpoint (--tlog-require)"));
     let note = match max {
         None => "V5: no anchored checkpoint".to_string(),
         Some(n) => match cps.iter().filter(|c| c.1 > n).count() {
