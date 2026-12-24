@@ -962,7 +962,7 @@ approvals are named; the signer counts them.
 - vectors/signer/passport-*: /signer/v1/passport (contract 20.144 c) for signer
   implementations, in the signer vectors' shape; not for verifiers.
 
-## V-11. Signed task mandates (contract 20.194 h; vectors/mandate/verify/)
+## V-11. Signed task mandates (contract 1.282, 20.194 h; vectors 1.196, vectors/mandate/verify/)
 
 `tg-verify mandate <mandate.json> <public-keys.json> [--at <time>]` checks one signed task
 mandate (20.194 a) and its hand-offs (20.194 c) offline, as `tg mandate verify` does. Exit 0
