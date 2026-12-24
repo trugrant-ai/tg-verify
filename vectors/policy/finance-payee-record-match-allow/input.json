@@ -1,0 +1,39 @@
+{
+  "action": {
+    "access": "write",
+    "agent_id": "a_payer",
+    "chain": [],
+    "channel": "http",
+    "data_classes": [],
+    "llm": null,
+    "on_behalf_of": null,
+    "params": {
+      "amount": "1250.00",
+      "iban": "DE89 3704 0044 0532 0130 00",
+      "vendor": "V-ACME-100",
+      "vendor_name": "ACME Supplies, GmbH"
+    },
+    "server_or_service": "pay",
+    "session_id": "s_7f3a",
+    "target": "V-ACME-100",
+    "tool_or_operation": "pay_invoice",
+    "trace": null,
+    "volume": {
+      "bytes": 412,
+      "records": 1
+    }
+  },
+  "agent_state": {
+    "account_halted": false,
+    "finance": {
+      "account_known": false,
+      "payee_known": false
+    },
+    "on_behalf_of_groups": [],
+    "owner_groups": [],
+    "owner_lapsed": false,
+    "suspended": false
+  },
+  "counters": {},
+  "now": "2026-12-14T15:00:04.217Z"
+}
