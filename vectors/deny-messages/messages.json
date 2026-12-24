@@ -33,6 +33,11 @@
     "child_right_missing": "this child identity was not given this tool",
     "client_boundary": "this session has read data of another client, so it may not touch this one",
     "config_too_large": "this request is larger than the network element allows",
+    "connection_cut": "the connection to this service was cut; its owner or an admin must connect it again",
+    "connection_lapsed": "the connection to this service has lapsed; its owner must sign in to the service again",
+    "connection_missing": "no one has connected this service for this call; connect it in the console first",
+    "connection_refused": "the service behind this server refused TruGrant's connection; an admin must connect it again",
+    "connection_scope": "this call reaches beyond what an admin approved for this connection",
     "content_blocked": "a content check does not let this data through",
     "content_hold": "this call carries data that needs an approval before it is sent",
     "credential_exchange_refused": "the cloud account behind this server refused TruGrant's access; an admin must restore it",
@@ -102,6 +107,7 @@
     "netconf_unparsed": "TruGrant could not read this NETCONF request, so it was not sent",
     "no_rule_allows": "no rule allows this call",
     "not_undoable": "this action cannot be undone, so a person must approve it",
+    "obo_grant_revoked": "the person this call is on behalf of took back this agent's right to act for them",
     "obo_not_scoped": "this call on behalf of a person needs a rule for that person's groups",
     "obo_person_inactive": "the person this call is on behalf of is no longer active",
     "outside_change_window": "this write is outside the target's change window",
@@ -120,6 +126,7 @@
     "procedure_step_violation": "this write is not the next step of the session's procedure",
     "rate_limited": "too many failed attempts; try again later",
     "read_only_mode": "the tenant is in read-only mode: reads go on, writes are refused",
+    "relay_required": "this agent runs in a sandbox; its calls must come through the sandbox's relay",
     "repeat_answered": "this call repeats an earlier call with the same idempotency key; it was not sent again and the earlier answer is returned",
     "repeat_not_sent": "this call repeats an earlier call with the same idempotency key; it was not sent again and the earlier answer is not available",
     "repeat_suspected": "this call is the same as one sent moments ago and needs an approval before it is sent again",
@@ -160,7 +167,8 @@
     "tool_server_unapproved": "this tool server is not approved for the tenant; an admin must vet and approve it",
     "tool_server_unvetted": "this tool server is not approved yet; the call waits for an admin to approve it",
     "tool_stopped": "an admin stopped this tool for every agent; nothing was sent",
-    "unknown_agent": "this agent is not registered"
+    "unknown_agent": "this agent is not registered",
+    "vault_off": "the token vault is off for this account, so nothing was sent"
   },
   "other": "the call was denied and nothing was sent"
 }

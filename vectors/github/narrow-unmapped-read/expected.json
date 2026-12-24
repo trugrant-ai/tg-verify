@@ -1,0 +1,13 @@
+{
+  "ask": {
+    "permissions": {
+      "contents": "read",
+      "issues": "read",
+      "metadata": "read"
+    },
+    "repositories": [
+      "api",
+      "web"
+    ]
+  }
+}

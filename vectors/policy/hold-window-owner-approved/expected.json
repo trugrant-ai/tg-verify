@@ -1,0 +1,16 @@
+{
+  "approver_set": "admins",
+  "autonomy_applied": "act_with_approval",
+  "hold_ttl_s": 3600,
+  "limit_ids": [],
+  "mode": "enforce",
+  "outcome": "hold",
+  "reason": "autonomy_ceiling",
+  "required": 1,
+  "review_window_s": null,
+  "reviewers": null,
+  "rule_ids": [
+    "r-notify-comment"
+  ],
+  "suspend_agent": false
+}

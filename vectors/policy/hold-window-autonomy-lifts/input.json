@@ -1,0 +1,53 @@
+{
+  "action": {
+    "access": "write",
+    "agent_id": "a_careful",
+    "chain": [],
+    "channel": "mcp",
+    "data_classes": [],
+    "llm": null,
+    "on_behalf_of": null,
+    "params": {
+      "body": "Deploy done"
+    },
+    "server_or_service": "github",
+    "session_id": "s_7f3a",
+    "target": "acme/web",
+    "tool_or_operation": "create_comment",
+    "trace": null,
+    "volume": {
+      "bytes": 412,
+      "records": 1
+    }
+  },
+  "agent_state": {
+    "account_halted": false,
+    "hold_windows": [
+      {
+        "agent_id": "a_careful",
+        "approved_at": "2026-12-14T14:55:00.000Z",
+        "approved_by": "p_dee",
+        "hold_id": "h_1",
+        "kinds": [
+          "autonomy",
+          "impact",
+          "repeat",
+          "rule"
+        ],
+        "params": {},
+        "server": "github",
+        "target": "acme/web",
+        "tool": "create_comment",
+        "until": "2026-12-14T15:10:00.000Z",
+        "uses": 3,
+        "window_id": "hw_c"
+      }
+    ],
+    "on_behalf_of_groups": [],
+    "owner_groups": [],
+    "owner_lapsed": false,
+    "suspended": false
+  },
+  "counters": {},
+  "now": "2026-12-14T15:00:04.217Z"
+}

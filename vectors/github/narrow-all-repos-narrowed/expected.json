@@ -1,0 +1,10 @@
+{
+  "ask": {
+    "permissions": {
+      "contents": "read"
+    },
+    "repositories": [
+      "anything"
+    ]
+  }
+}
