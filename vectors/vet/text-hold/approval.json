@@ -1,0 +1,66 @@
+{
+  "hash": "40cc9629b72548e70d23223ad5e146e9ac7c4eef68e5b184d83e7ac54a5fc1c4",
+  "schemas": {
+    "find_note": {
+      "input": {
+        "properties": {
+          "q": {
+            "description": "Words to look for.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "send_note": {
+      "input": {
+        "properties": {
+          "description": {
+            "title": "The note's text",
+            "type": "string"
+          },
+          "n": {
+            "minimum": "num:0.5",
+            "type": "number"
+          },
+          "to": {
+            "description": "Who gets the note.",
+            "format": "email",
+            "type": "string"
+          }
+        },
+        "required": [
+          "to"
+        ],
+        "type": "object"
+      }
+    },
+    "tag_note": {
+      "input": {
+        "properties": {
+          "description": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    }
+  },
+  "texts": {
+    "find_note": {
+      "description": "Finds notes."
+    },
+    "send_note": {
+      "annotations_title": "Send a note",
+      "description": "Sends a note."
+    },
+    "tag_note": {
+      "description": "Tags a note."
+    }
+  },
+  "tools": {
+    "find_note": "3705db21269bd4c7848261c04c812f7f9647046967c54b7f4b0f5e0ad3704b10",
+    "send_note": "ea59b37d0062e48956bb3306c2f69554abd12855eb6863c0678dd6042f47bf47",
+    "tag_note": "f4248042ad8a001fceaa96f2854d8d93aab1836f2101e98d6a60ed3dad7b282c"
+  }
+}

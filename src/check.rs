@@ -3,7 +3,6 @@
 use crate::crypto::{b64u, cose_key, hex, sha256, spki_verify, unb64u, unhex32, Cose};
 use crate::json::{is_jcs, parse, J};
 use std::collections::{BTreeMap, BTreeSet};
-
 pub const MAX_BODY: usize = 204_800;
 #[rustfmt::skip]
 const KEY_TYPES: [&str; 8] = ["genesis", "key.change", "passkey.add", "passkey.remove", "recovery.start",
@@ -12,7 +11,6 @@ const KEY_TYPES: [&str; 8] = ["genesis", "key.change", "passkey.add", "passkey.r
 const MIN_WAIT_S: i64 = 86_400;
 /// FORMAT.md 3.6: every live alg; anything else is unknown_alg (exit 2), never a pass.
 const ALGS: [&str; 2] = ["ECDSA-P256", "ML-DSA-65"];
-
 #[derive(Debug)]
 pub struct Fail {
     pub check: &'static str,
@@ -24,7 +22,6 @@ pub struct Fail {
     /// V5 and its input problems (with --tlog): the anchor that failed, if any.
     pub anchor: Option<Option<usize>>,
 }
-
 fn fail(check: &'static str, seq: u64, code: &'static str, m: impl Into<String>) -> Fail {
     Fail { check, seq: Some(seq), line: None, code, message: m.into(), public_keys: false, anchor: None }
 }
@@ -34,9 +31,7 @@ fn bad(line: u64, code: &'static str, m: impl Into<String>) -> Fail {
 fn bad_keys(code: &'static str, m: impl Into<String>) -> Fail {
     Fail { check: "input", seq: None, line: None, code, message: m.into(), public_keys: true, anchor: None }
 }
-
 pub type R<T> = Result<T, Fail>;
-
 /// Returns `Err(err)` unless `ok` holds; `err` is built only on failure. The `=>` form is for
 /// calls too long for one line (rustfmt leaves it as written).
 macro_rules! ensure {
@@ -49,15 +44,12 @@ macro_rules! ensure {
         ensure!($ok, $err)
     };
 }
-
 fn bad_case(seq: u64, m: &str) -> Fail {
     fail("V4", seq, "recovery_bad_case", m)
 }
-
 fn is_key_type(v: &J) -> bool {
     KEY_TYPES.contains(&v.str("type").unwrap_or(""))
 }
-
 #[derive(Debug, Default)]
 pub struct Outcome {
     pub tenant: Option<String>,
@@ -72,21 +64,18 @@ pub struct Outcome {
     pub erased: u64,
     pub withheld: u64,
 }
-
 struct Body {
     seq: u64,
     text: String,
     v: J,
     hash: [u8; 32],
 }
-
 pub struct Sig {
     wid: Option<String>,
     pub kid: String,
     pub alg: String,
     pub sig: Vec<u8>,
 }
-
 struct Ckpt {
     line: u64,
     hash: [u8; 32],
@@ -99,7 +88,6 @@ struct Ckpt {
     sigs: Vec<Sig>,
     cosigs: Vec<Sig>,
 }
-
 enum Item {
     Entry(Body, [u8; 32]),
     /// A hash-only entry (20.68 g): seq, body_hash, entry_hash, why (0 expired, 1 erased,
@@ -107,7 +95,6 @@ enum Item {
     Hash(u64, [u8; 32], [u8; 32], u8),
     Ckpt(Ckpt),
 }
-
 struct Export {
     tenant: String,
     from: u64,
@@ -116,7 +103,6 @@ struct Export {
     before: Vec<Ckpt>,
     items: Vec<Item>,
 }
-
 fn body(line: u64, text: &str) -> R<J> {
     ensure!(text.len() <= MAX_BODY, bad(line, "entry_too_large", format!("body is {} bytes", text.len())));
     let v = parse(text).map_err(|e| bad(line, "bad_encoding", format!("body: {e}")))?;
@@ -126,15 +112,12 @@ fn body(line: u64, text: &str) -> R<J> {
         _ => Err(bad(line, "bad_encoding", "body is not an object with v")),
     }
 }
-
 fn hex32_field(line: u64, v: &J, k: &str) -> R<[u8; 32]> {
     v.str(k).and_then(unhex32).ok_or_else(|| bad(line, "bad_encoding", format!("{k} is not hex32")))
 }
-
 fn uint_field(line: u64, v: &J, k: &str) -> R<u64> {
     v.uint(k).ok_or_else(|| bad(line, "bad_encoding", format!("{k} is not an integer")))
 }
-
 pub fn sigs(line: u64, rec: &J, k: &str, witness: bool) -> R<Vec<Sig>> {
     let list = rec.arr(k).ok_or_else(|| bad(line, "bad_encoding", format!("{k} is not a list")))?;
     let mut out = vec![];
@@ -151,7 +134,6 @@ pub fn sigs(line: u64, rec: &J, k: &str, witness: bool) -> R<Vec<Sig>> {
     }
     Ok(out)
 }
-
 pub fn is_time(s: &str) -> bool {
     let b = s.as_bytes();
     let n = |r: std::ops::Range<usize>| {
@@ -199,7 +181,6 @@ fn read_export(data: &[u8], out: &mut Outcome) -> R<Export> {
     out.tenant = Some(tenant.to_string());
     out.from = Some(from);
     out.to = Some(to);
-
     let mut ex =
         Export { tenant: tenant.to_string(), from, to, prelude: vec![], before: vec![], items: vec![] };
     let mut phase = 0; // 0 key prelude, 1 checkpoints before the entries, 2 entries
@@ -270,7 +251,6 @@ fn read_export(data: &[u8], out: &mut Outcome) -> R<Export> {
             other => return Err(bad(n, "unknown_rec", format!("rec {other:?}"))),
         }
     }
-
     let nb = ex.before.len();
     if (from == 0 && nb != 0) || (from > 0 && !(1..=2).contains(&nb)) {
         let l = ex.before.first().map_or(2, |c| c.line);
@@ -309,7 +289,6 @@ struct Keys {
     witness: Vec<(String, String, String)>, // wid, kid, spki
     threshold: i64,
 }
-
 fn keys_at(prelude: &[Body], b: u64) -> Keys {
     let mut k = Keys::default();
     for e in prelude.iter().filter(|e| e.seq < b) {
@@ -360,7 +339,6 @@ fn key_chain(prelude: &[Body], size: u64) -> ([u8; 32], u64) {
         (sha256(&[b"TG-KEY-V1\0", &e.seq.to_be_bytes(), &h, &e.hash]), n + 1)
     })
 }
-
 fn v1(ex: &Export, out: &mut Outcome) -> R<()> {
     let err = |seq: u64, code: &'static str, m: String| fail("V1", seq, code, m);
     let check_keys = |c: &Ckpt| -> R<()> {
@@ -450,7 +428,6 @@ fn checked(ex: &Export) -> Vec<(&Ckpt, Option<&Ckpt>, Keys)> {
         })
         .collect()
 }
-
 fn v2(ex: &Export, pk: &J, out: &mut Outcome) -> R<()> {
     ensure!(pk.str("tenant") == Some(ex.tenant.as_str()) =>
         fail("V2", 0, "key_mismatch", "public-keys file is for another tenant"));
@@ -535,9 +512,7 @@ fn v2(ex: &Export, pk: &J, out: &mut Outcome) -> R<()> {
     }
     Ok(())
 }
-
 type Distrust<'a> = (u64, &'a str, &'a str, &'a str, Vec<(String, String)>);
-
 /// FORMAT.md 20.211 a: each distrust (seq, kid, after, reason, the keys its change adds), checked.
 fn distrusts(ex: &Export) -> R<Vec<Distrust<'_>>> {
     let mut out: Vec<Distrust> = vec![];
@@ -563,15 +538,27 @@ fn distrusts(ex: &Export) -> R<Vec<Distrust<'_>>> {
     }
     Ok(out)
 }
-
+/// The Witnesses in force, and those whose every key in force cosigned the checkpoint.
+fn wview<'a>(c: &Ckpt, k: &'a Keys) -> (BTreeSet<&'a str>, BTreeSet<&'a str>) {
+    let msg = [b"TG-COSIGN-V1\n".as_slice(), c.text.as_bytes()].concat();
+    let ok = |w: &str, kid: &str, spki: &str| {
+        c.cosigs
+            .iter()
+            .any(|g| g.wid.as_deref() == Some(w) && g.kid == kid && spki_verify(&g.alg, spki, &msg, &g.sig))
+    };
+    let ids: BTreeSet<&str> = k.witness.iter().map(|(w, _, _)| w.as_str()).collect();
+    let all_of = |w: &&str| k.witness.iter().filter(|(x, _, _)| x == w).all(|(x, kid, s)| ok(x, kid, s));
+    let full = ids.iter().copied().filter(all_of).collect();
+    (ids, full)
+}
 fn v3(ex: &Export, out: &mut Outcome) -> R<()> {
     // For the note (contract 19.1, 20.23): the first checkpoint with a Witness in force, and
     // whether any checkpoint before or after it had none.
     let (mut first, mut none_before, mut none_after) = (None, false, false);
-    for (c, _, keys) in checked(ex) {
+    let all = checked(ex);
+    for (i, (c, _, keys)) in all.iter().enumerate() {
         let s = c.size.saturating_sub(1);
         let msg = [b"TG-COSIGN-V1\n".as_slice(), c.text.as_bytes()].concat();
-        let mut good = BTreeSet::new();
         for g in &c.cosigs {
             let wid = g.wid.as_deref().unwrap_or("");
             let ok = keys
@@ -581,7 +568,6 @@ fn v3(ex: &Export, out: &mut Outcome) -> R<()> {
                 .is_some_and(|(_, _, spki)| spki_verify(&g.alg, spki, &msg, &g.sig));
             ensure!(ok =>
                 fail("V3", s, "bad_cosignature", format!("cosignature by {wid}/{} does not check", g.kid)));
-            good.insert((wid, g.kid.as_str()));
         }
         // Every cosignature present is checked first, threshold 0 included: one from a
         // Witness not in force is bad_cosignature (vector rules 5).
@@ -591,18 +577,13 @@ fn v3(ex: &Export, out: &mut Outcome) -> R<()> {
             continue;
         }
         first.get_or_insert(c.size);
-        let wids: BTreeSet<&str> = keys.witness.iter().map(|(w, _, _)| w.as_str()).collect();
-        let full = wids
-            .iter()
-            .filter(|w| {
-                keys.witness
-                    .iter()
-                    .filter(|(x, _, _)| x == *w)
-                    .all(|(x, k, _)| good.contains(&(x.as_str(), k.as_str())))
-            })
-            .count() as i64;
-        let t = keys.threshold;
-        ensure!(full >= t, fail("V3", s, "below_threshold", format!("{full} of {t} Witnesses cosigned")));
+        let (full, t) = (wview(c, keys).1.len() as i64, keys.threshold);
+        // Contract 20.120 g: below the threshold only by a Witness a break-glass case removed.
+        match (full >= t, break_glass(ex, &all, i)) {
+            (true, _) | (false, Some(Ok(()))) => {}
+            (false, Some(Err((code, m)))) => return Err(fail("V3", s, code, m)),
+            _ => return Err(fail("V3", s, "below_threshold", format!("{full} of {t} Witnesses cosigned"))),
+        }
     }
     out.notes.extend(match first {
         Some(n) if none_before && !none_after => {
@@ -613,7 +594,70 @@ fn v3(ex: &Export, out: &mut Outcome) -> R<()> {
     });
     Ok(())
 }
-
+type BgResult = Option<Result<(), (&'static str, String)>>;
+/// Contract 20.120 g: checkpoint i is below its threshold only by a Witness W that the first
+/// break-glass key.change at or after its span removes, through the checkpoint covering it.
+fn break_glass(ex: &Export, all: &[(&Ckpt, Option<&Ckpt>, Keys)], i: usize) -> BgResult {
+    let (bound, k) = (all[i].1.map_or(1, |p| p.size), &all[i].2);
+    let empty = |ch: &J, f: &str| ch.get(f).is_none_or(|v| v == &J::Arr(vec![]));
+    let fs = ["add_customer_keys", "retire_customer_kids", "add_witnesses", "distrust"];
+    let removal = |e: &Body| -> Option<&str> {
+        let ch = e.v.get("change").filter(|_| e.v.get("break_glass").is_some())?;
+        let r: BTreeSet<&str> = ch.arr("retire_witness_kids")?.iter().filter_map(J::as_str).collect();
+        let w = &k.witness.iter().find(|x| r.contains(x.1.as_str()))?.0;
+        let mine: BTreeSet<&str> = k.witness.iter().filter(|x| &x.0 == w).map(|x| x.1.as_str()).collect();
+        let ok = fs.iter().all(|f| empty(ch, f)) && r == mine;
+        (ok && ch.int("witness_threshold") == Some(k.threshold - 1)).then_some(w.as_str())
+    };
+    let mut kcs = ex.prelude.iter().filter(|e| e.seq >= bound && e.v.str("type") == Some("key.change"));
+    let (kc, w) = kcs.find_map(|e| Some((e, removal(e)?)))?;
+    for (c, _, kj) in &all[i..] {
+        let (ids, full) = wview(c, kj);
+        let n = full.len();
+        if !ids.contains(w) || full.contains(w) || n + 1 != ids.len() || n as i64 + 1 != kj.threshold {
+            return None;
+        }
+        if c.size > kc.seq {
+            return case(ex, kc, w);
+        }
+    }
+    None
+}
+/// The witness.break_glass case of break-glass key.change kc removing W (vector rules 140).
+fn case(ex: &Export, kc: &Body, w: &str) -> BgResult {
+    let id = kc.v.get("break_glass").and_then(|b| b.str("case_id"));
+    let of = |t: &str, lo: u64| {
+        ex.items.iter().find_map(|x| match x {
+            Item::Entry(e, _) if e.seq > lo && e.seq < kc.seq && e.v.str("type") == Some(t) => {
+                (id.is_some() && e.v.str("case_id") == id).then_some(e)
+            }
+            _ => None,
+        })
+    };
+    let e = |c: &'static str, m: &str| Some(Err((c, format!("case {}: {m}", id.unwrap_or("")))));
+    let Some(b) = of("witness.break_glass", 0) else {
+        return e("break_glass_missing", "no witness.break_glass before the key.change");
+    };
+    let ch = hex(&sha256(&[crate::json::jcs(kc.v.get("change")?).as_bytes()]));
+    let refs = |v: &J| v.arr("approved_by").map(<[J]>::to_vec).unwrap_or_default();
+    let (mine, theirs) = (refs(&b.v), refs(&kc.v));
+    if b.v.str("wid") != Some(w) || b.v.str("change_hash") != Some(&ch) || !mine.is_empty() && mine != theirs
+    {
+        return e("break_glass_mismatch", "another Witness, change or approvals");
+    }
+    if mine.is_empty() {
+        return e("break_glass_unapproved", "no admin approvals");
+    }
+    let (tb, tk, wait) = (b.v.str("time").map(time_ms), kc.v.str("time").map(time_ms), b.v.int("wait_s"));
+    let wait = wait.unwrap_or(0);
+    if wait < 259_200 || tb.zip(tk).is_none_or(|(tb, tk)| tk < tb + wait * 1000) {
+        return e("break_glass_too_early", "the key.change comes before the 72-hour wait ended");
+    }
+    if of("witness.break_glass_cancel", b.seq).is_some() {
+        return e("break_glass_cancelled", "cancelled before the key.change");
+    }
+    Some(Ok(()))
+}
 struct Cred {
     owner: String,
     key: Option<Cose>,
@@ -641,10 +685,9 @@ struct Case<'a> {
 fn threshold_covering(ex: &Export, seq: u64) -> Option<i64> {
     checked(ex).into_iter().find(|(c, ..)| c.size > seq).map(|(.., k)| k.threshold)
 }
-
 fn strings(v: Option<&J>) -> Option<Vec<&str>> {
     v.and_then(|x| if let J::Arr(a) = x { Some(a) } else { None })
-        .and_then(|a| a.iter().map(|x| if let J::Str(s) = x { Some(s.as_str()) } else { None }).collect())
+        .and_then(|a| a.iter().map(J::as_str).collect())
 }
 /// 20.45 d, h: the staff approval on a recovery.verified, against the public-keys file.
 fn staff_approval(v: &J, s: u64, staff: &[J]) -> R<()> {
@@ -696,7 +739,6 @@ fn recover_case(ex: &Export, v: &J, s: u64, cases: &BTreeMap<String, Case>) -> R
         fail("V4", s, "recovery_not_witnessed", "no Witness in force at the covering checkpoint"));
     Ok(())
 }
-
 fn v4(ex: &Export, pk: &J, out: &mut Outcome) -> R<()> {
     let genesis = ex.prelude.first().filter(|g| g.v.str("type") == Some("genesis"));
     let wa = genesis.and_then(|g| g.v.get("webauthn"));
@@ -798,7 +840,6 @@ fn v4(ex: &Export, pk: &J, out: &mut Outcome) -> R<()> {
     }
     Ok(())
 }
-
 fn register(creds: &mut BTreeMap<String, Cred>, v: &J) {
     if let (Some(id), Some(owner)) = (v.str("credential_id"), v.str("person_id")) {
         creds.insert(id.to_string(), passkey(v, owner));
@@ -888,7 +929,6 @@ fn approval(v: &J, s: u64, rp_id: &str, origins: &[&J], creds: &BTreeMap<String,
     }
     Ok(ad[32])
 }
-
 pub fn read_keys(data: &[u8]) -> R<J> {
     let t = std::str::from_utf8(data).map_err(|_| bad_keys("bad_encoding", "not UTF-8"))?;
     let v = parse(t.trim_end()).map_err(|e| bad_keys("bad_encoding", e))?;
@@ -902,7 +942,6 @@ pub fn read_keys(data: &[u8]) -> R<J> {
     }
     Ok(v)
 }
-
 pub fn verify(export: &[u8], keys: &[u8], out: &mut Outcome) -> R<()> {
     let ex = read_export(export, out)?;
     let pk = read_keys(keys)?;

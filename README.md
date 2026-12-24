@@ -27,6 +27,12 @@ public-keys file: the genesis pin, the Witness's batch keys and the log keys. Ke
 copy of that object from onboarding. `--tlog-require` fails when nothing is anchored.
 FORMAT.md 20.145 also describes the fork check (`tg tlog check`), which anyone can write.
 
+A customer-run Witness (1.13.0): a tenant can name its own Witness next to TruGrant's, so a
+checkpoint counts only with both cosignatures. If that Witness is lost for good, a recorded
+break-glass case (approved by the admin quorum, then a 72-hour wait that any admin can cancel)
+removes it; V3 accepts the checkpoints without it only up to the key change that removes it, and
+only when the case checks. FORMAT.md V-5.
+
 Keys not trusted after a time (1.12.0): when a signing key is lost or stolen, the key change that
 replaces it can say the old key is not trusted after a stated time. The checkpoint covering that
 change is signed by the new key, a checkpoint the old key signed after that time is not counted

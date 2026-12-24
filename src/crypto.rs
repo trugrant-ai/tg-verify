@@ -4,13 +4,11 @@ use base64::engine::general_purpose::URL_SAFE_NO_PAD;
 use base64::Engine;
 use p256::ecdsa::signature::Verifier;
 use sha2::{Digest, Sha256};
-
 pub fn sha256(parts: &[&[u8]]) -> [u8; 32] {
     let mut h = Sha256::new();
     parts.iter().for_each(|p| h.update(p));
     h.finalize().into()
 }
-
 pub fn hex(b: &[u8]) -> String {
     b.iter().map(|x| format!("{x:02x}")).collect()
 }
@@ -25,11 +23,9 @@ pub fn unhex32(s: &str) -> Option<[u8; 32]> {
     }
     Some(out)
 }
-
 pub fn b64u(b: &[u8]) -> String {
     URL_SAFE_NO_PAD.encode(b)
 }
-
 pub fn unb64u(s: &str) -> Option<Vec<u8>> {
     URL_SAFE_NO_PAD.decode(s).ok()
 }
@@ -38,13 +34,11 @@ const SPKI_P256: [u8; 26] = [
     0x30, 0x59, 0x30, 0x13, 0x06, 0x07, 0x2a, 0x86, 0x48, 0xce, 0x3d, 0x02, 0x01, 0x06, 0x08, 0x2a, 0x86,
     0x48, 0xce, 0x3d, 0x03, 0x01, 0x07, 0x03, 0x42, 0x00,
 ];
-
 /// DER SPKI prefix for ML-DSA-65 (OID 2.16.840.1.101.3.4.3.18), before the 1,952-byte key.
 const SPKI_ML_DSA_65: [u8; 22] = [
     0x30, 0x82, 0x07, 0xb2, 0x30, 0x0b, 0x06, 0x09, 0x60, 0x86, 0x48, 0x01, 0x65, 0x03, 0x04, 0x03, 0x12,
     0x03, 0x82, 0x07, 0xa1, 0x00,
 ];
-
 /// A signature by a key of `alg` (FORMAT.md 3.6): ECDSA-P256 (DER) or ML-DSA-65 (FIPS 204 pure
 /// mode, empty context, the 3,309-byte encoding). Any other alg never checks.
 pub fn spki_verify(alg: &str, spki_b64u: &str, msg: &[u8], sig: &[u8]) -> bool {
@@ -70,7 +64,6 @@ pub fn p256_spki_verify(spki_b64u: &str, msg: &[u8], sig_der: &[u8]) -> bool {
     }
     p256_point_verify(&spki[26..], msg, sig_der)
 }
-
 fn p256_point_verify(sec1: &[u8], msg: &[u8], sig_der: &[u8]) -> bool {
     let Ok(vk) = p256::ecdsa::VerifyingKey::from_sec1_bytes(sec1) else {
         return false;
@@ -89,7 +82,6 @@ pub enum Cose {
     Ed25519([u8; 32]),
     Rs256(Vec<u8>),
 }
-
 pub fn cose_key(b: &[u8]) -> Option<Cose> {
     let mut r = Cbor { b, i: 0 };
     let n = r.head(5)?;
@@ -121,7 +113,6 @@ pub fn cose_key(b: &[u8]) -> Option<Cose> {
         _ => None,
     }
 }
-
 impl Cose {
     pub fn alg(&self) -> i64 {
         match self {
@@ -130,7 +121,6 @@ impl Cose {
             Cose::Rs256(_) => -257,
         }
     }
-
     pub fn verify(&self, msg: &[u8], sig: &[u8]) -> bool {
         match self {
             Cose::Es256(point) => p256_point_verify(point, msg, sig),
@@ -182,7 +172,6 @@ struct Cbor<'a> {
     b: &'a [u8],
     i: usize,
 }
-
 impl<'a> Cbor<'a> {
     /// Reads an item head; returns its argument when the major type is `want`.
     fn head(&mut self, want: u8) -> Option<u64> {
