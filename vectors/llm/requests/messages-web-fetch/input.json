@@ -1,0 +1,6 @@
+{
+  "body": "{\"max_tokens\":500,\"messages\":[{\"content\":\"Where is order O-5001?\",\"role\":\"user\"}],\"model\":\"model-b\",\"tools\":[{\"allowed_domains\":[\"Docs.Example.test\",\"api.example.test\"],\"name\":\"web_fetch\",\"type\":\"web_fetch_20250910\"}]}",
+  "kind": "anthropic",
+  "method": "POST",
+  "path": "/v1/messages"
+}

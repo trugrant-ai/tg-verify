@@ -1,0 +1,18 @@
+{
+  "ok": {
+    "endpoint": "messages",
+    "max_tokens": 500,
+    "model": "model-b",
+    "provider_tools": [
+      {
+        "target": "api.example.test",
+        "type": "web_fetch_20250910"
+      },
+      {
+        "target": "docs.example.test",
+        "type": "web_fetch_20250910"
+      }
+    ],
+    "stream": false
+  }
+}
