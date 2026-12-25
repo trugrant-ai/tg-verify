@@ -474,8 +474,8 @@ fn wview<'a>(c: &Ckpt, k: &'a Keys) -> (BTreeSet<&'a str>, BTreeSet<&'a str>) {
 }
 fn v3(ex: &Export, out: &mut Outcome) -> R<()> {
     // For the note (contract 19.1, 20.23): the first checkpoint with a Witness in force, and
-    // whether any checkpoint before or after it had none.
-    let (mut first, mut none_before, mut none_after) = (None, false, false);
+    // how many checkpoints had none before it and in all.
+    let (mut first, mut before, mut none) = (None, 0, 0);
     let all = checked(ex);
     for (i, (c, _, keys)) in all.iter().enumerate() {
         let s = c.size.saturating_sub(1);
@@ -490,8 +490,7 @@ fn v3(ex: &Export, out: &mut Outcome) -> R<()> {
         // Every cosignature present is checked first, threshold 0 included: one from a
         // Witness not in force is bad_cosignature (vector rules 5).
         if keys.threshold <= 0 {
-            none_before |= first.is_none();
-            none_after |= first.is_some();
+            (before, none) = (before + usize::from(first.is_none()), none + 1);
             continue;
         }
         first.get_or_insert(c.size);
@@ -503,12 +502,16 @@ fn v3(ex: &Export, out: &mut Outcome) -> R<()> {
             _ => return Err(fail("V3", s, "below_threshold", format!("{full} of {t} Witnesses cosigned"))),
         }
     }
+    // 20.23 (amended): one without a Witness after one with gives the count, never "no Witness".
     out.notes.extend(match first {
-        Some(n) if none_before && !none_after => {
+        _ if none == 0 => None,
+        None => Some("V3 not applicable: no Witness in force".to_string()),
+        Some(n) if none == before => {
             Some(format!("V3 not applicable before checkpoint {n} (no Witness in force)"))
         }
-        _ if none_before || none_after => Some("V3 not applicable: no Witness in force".to_string()),
-        _ => None,
+        Some(_) => {
+            Some(format!("V3 not applicable at {none} of {} checkpoints (no Witness in force)", all.len()))
+        }
     });
     Ok(())
 }

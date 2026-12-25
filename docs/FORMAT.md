@@ -508,9 +508,14 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
   N is the size of the first checkpoint in the export with a Witness in force (threshold
   above 0). If some checkpoints have no Witness in force and all of them come before N:
   "V3 not applicable before checkpoint N (no Witness in force)". If no checkpoint has a
-  Witness in force, or one without comes after one with: "V3 not applicable: no Witness in
-  force". If every checkpoint has a Witness in force: no note. Vectors:
-  checkpoint/witness-added-by-key-change (before checkpoint 18), export/lab-no-witness.
+  Witness in force: "V3 not applicable: no Witness in force". If one without comes after one
+  with (amended, contract 1.316): "V3 not applicable at K of M checkpoints (no Witness in
+  force)", K the checkpoints checked without a Witness in force and M all the checkpoints
+  checked, so the note never says the Witness does not apply when later checkpoints were
+  checked (before 1.316 this case printed "no Witness in force"). If every checkpoint has a
+  Witness in force: no note. Vectors: checkpoint/witness-added-by-key-change (before
+  checkpoint 18), export/lab-no-witness, checkpoint/witness-removed-by-key-change (1 of 4;
+  vectors 1.203).
 20.61 Key custody (FN-17 sign-up paths; contract 1.41, vectors 1.34). a) Key objects in a
   genesis customer_keys[] and a key.change change.add_customer_keys[] may carry "custody":
   "free" | "managed" | "customer" (absent = not stated, as in older records). A Free key's
@@ -831,9 +836,11 @@ Layout (`bad_order`):
 - If the threshold in force is 0, V3 passes for that checkpoint. The report then gets one V3
   note in its `notes` list (contract 19.1, 20.2, 20.23): `V3 not applicable before
   checkpoint N (no Witness in force)` when every such checkpoint comes before the first
-  checkpoint with a Witness in force, N being that checkpoint's size; otherwise
-  `V3 not applicable: no Witness in force`. No note when every checkpoint has a Witness in
-  force.
+  checkpoint with a Witness in force, N being that checkpoint's size; `V3 not applicable at
+  K of M checkpoints (no Witness in force)` when one comes after a checkpoint with a Witness
+  in force (contract 1.316), K those checkpoints and M all the checkpoints checked;
+  `V3 not applicable: no Witness in force` when no checkpoint has a Witness in force. No note
+  when every checkpoint has a Witness in force.
 - Break-glass (contract 1.253, 20.120 g; vectors export/custwitness/): a checkpoint below its
   threshold still passes V3 when the first key.change at or after its span (seq >= the
   previous checkpoint's size, or 1) that carries `"break_glass": {"case_id"}` and only
