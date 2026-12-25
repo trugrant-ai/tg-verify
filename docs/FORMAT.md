@@ -59,7 +59,17 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
     rules bundle sig    "TG-BUNDLE-V1" 0x0A                            plan 5.3
     resume/unsuspend    "TG-ORDER-V1" 0x0A                             PINNED HERE (17)
     passkey binding     "TG-REGISTER-V1" 0x0A                          PINNED HERE (17)
-  No other prefixes exist. A signature made with one prefix never checks under another.
+  A signature made with one prefix never checks under another. Later sections add the
+  prefixes a verifier also needs (contract 1.37, 1.118, 1.282):
+    agent passport      "TG-PASSPORT-V1" 0x0A                          20.144 b
+    task mandate        "TG-MANDATE-V1" 0x0A                           V-11
+    tlog salt           "TG-TLOG-SALT-V1" 0x00                         20.145 a
+    tlog tag (HMAC)     "TG-TLOG-TAG-V1" 0x00                          20.145 a
+    tlog leaf commit    "TG-TLOG-LEAF-V1" 0x00                         20.145 a
+    tlog batch sig      "TG-TLOG-BATCH-V1" 0x0A                        20.145 b
+  and a sealed field's AES-GCM AAD is "TG-SEAL-V1" 0x0A (20.33 c; not a signature; a
+  verifier needs no key and never opens a sealed field). TruGrant's other internal prefixes
+  never sign or hash anything in an export, a public-keys file, a passport or a mandate.
 3.6 Algorithm tags
     "ECDSA-P256"   ECDSA on NIST P-256 with SHA-256 (KMS key spec ECC_NIST_P256, signing
                    algorithm ECDSA_SHA_256).
@@ -109,6 +119,15 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
     "suspend"     + "agent_id": str (emergency page, plan 5.8; decision approve only)
                                                                           PINNED HERE
   A suspend statement can be replayed harmlessly (it only tightens), so it has no expiry.
+  Later kinds (each "decision approve only"; a verifier checks them as any approval, 4.3):
+    "drill"       + "drill_id": str, "drill_kind": str, "timer_s": int (20.42 a)   1.24
+    "siem_sink"   + "sink_id": str, "destination_hash": hex32 (20.67 g)            1.52
+    "retention"   + "entries_days": int, "sealed_days": int (20.68 a)               1.53
+    "legal_hold_release" + "hold_id": str (20.68 d)                               1.53
+    "staff_access" + "access_id": str (20.39 b)                                    1.56
+    "privacy_erase" + "request_id": str, "seqs_hash": hex32 (20.143 f)              1.112
+    "bypass_test" (1.23, 5.3 below) and "recovery_verify" (V-6) as their sections say.
+  1.27: kind "bundle" gains "purpose": "publish" | "shadow" (absent = "publish").
 4.2 Approval object (what travels and what is recorded):
   {"statement": JCS-str,
    "webauthn": {"credential_id": b64u, "authenticator_data": b64u,
@@ -194,7 +213,8 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
     action: {..} (5.3, as an object inside the body) | null,
     action_stored: {"ref": str, "bytes": int}? (only when action is null; 5.6),
     action_hash: hex32,
-    outcome: "allow"|"deny"|"hold"|"notify", reason: str?, rule_ids: [str],
+    outcome: "allow"|"deny"|"hold"|"notify"|"wait" ("wait": 1.149, 5.2 a), reason: str?,
+    rule_ids: [str],
     bundle_version: int, autonomy: "observe"|"advise"|"act_with_approval"|"act_on_own",
     counters_used: {<limit_id>: int}, mode: "enforce"|"monitor", hold_id: str?,
     review_id: str?
@@ -218,7 +238,9 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
   review.fine / review.flag (Lab: yes)   review_id, person_id
   bundle.signed (Lab: yes)  version: int, hash: hex32, approval_refs: [entry_ref]
   agent.suspend (Lab: yes)  agent_id, reason: str, by: str (person_id | "limit" |
-                            "review" | "emergency")
+                            "review" | "emergency"); when by = "emergency" also
+                            approval (the signed suspend statement) and received_at
+                            (when the Gate received it) (20.17)
   agent.unsuspend (Lab: yes)   agent_id, order_hash: hex32
   account.halt / account.resume (after lab)   by / scope, order_hash
   session.end, owner.lapsed, limit.trip, containment.auto (after lab)
@@ -234,7 +256,7 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
    "llm": {"provider","model","max_tokens": int,"est_cost_micros": int}?,
    "chain": [] (Full), "trace": null (Full)}
   All keys are present; absent values are null (so the hash never depends on a writer
-  leaving a key out). PINNED HERE.
+  leaving a key out). PINNED HERE. The one exception is inside "llm": "prompt_hash" (5.3 a).
   1.20 (contract 20.33): a sealed param is {"sealed": {"kid", "nonce", "ct"} | null,
   "class": str|null, "length": int}; seal.key entries carry kid, key_arn, wrapped_key,
   encryption_context, valid_from and valid_until. A verifier hashes the sealed form as
@@ -284,6 +306,61 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
   (vectors entries/valid-agent-review, valid-agent-review-retire,
   valid-agent-review-overdue, valid-admin-action-reviews). The policy vectors
   review-overdue-* and the reason code review_overdue are for decide() implementations.
+5.2 a The Agent Action Capsule, field by field (the layout as of contract 1.315).
+  An action.decision, its structured action (5.3) and the action.result that names it
+  (decision_ref). Key order is JCS order (3.2); the body is hashed as given (6.1).
+  action.decision, always present (5.2): v, tenant, type, time, origin (5.1); action
+    (object, or null with action_stored, 5.6); action_hash; outcome; reason (string or
+    null); rule_ids; bundle_version; autonomy; mode; counters_used ({<limit id>: int}).
+    "judged_by": {"gate", "detectors", "pack", "engine"?, "build"?} is on every decision a
+    Gate writes from contract 1.154 (20.193 c); older records lack it.
+  action.decision, present only when they apply (left out otherwise), among them: hold_id
+    (outcome hold), review_id (outcome notify), action_stored (5.6), wait (outcome wait,
+    20.191), detail (a deny's detail, 20.26, 20.185), and the context fields detected,
+    task, resumed, cred_binding, source, target_marks, flag, outside_risk, exception_id,
+    hold_window_id, delivery, identity, change, finance, telecom, impact, child,
+    interconnect, plan, charge, route, trace (20.99 a: the runtime's trace context, outside
+    action_hash), disclosure, schema, history, repeats, repeat, facts, waited_for,
+    groups_used, obo_cap, chain_decisions, content, guard, shadow, rule_trial, tightenings,
+    provenance, memory, flags, headers_removed, untrusted, clients, rule_of_two, marks,
+    data_flow, content_guard, conversation, mandate, mandate_delegation, undo_of, undo_id
+    and unsealed. Each is defined in the contract section that added it; none is a key
+    entry field and none changes what a verifier checks.
+  action.result, always present (5.2): v, tenant, type, time, origin, action_hash, status
+    ("ok"|"error"|"unknown"), upstream_code (int or null), records, bytes_in, bytes_out,
+    tokens_in, tokens_out, cost_micros, decision_ref (entry_ref, 3.9). Present only when
+    they apply, among them: reason and detail (20.26), capability_urls_stripped (20.32),
+    capability_urls_proxied, data_links_seen, data_links_stripped, credential, content,
+    content_guard, conversation_reply, charge, stream, search, memory_ref, interconnect,
+    untrusted_media, undo, undo_id, standing_limits, sqlstate, schema, reply_tools,
+    answer_classes, unsupported_result, response_held, failed_over, upstream_request_id.
+  Readers: later contract versions add fields only, at the top level of these bodies or as
+  values of their own fields, never by changing a field above. A reader ignores names it
+  does not know; a verifier hashes them with the body. A record once written never
+  changes, so these lists only grow.
+5.3 a The structured action, field by field (as of contract 1.315).
+  Exactly the 14 keys of 5.3, every one present:
+    agent_id: str; on_behalf_of: {"person_id": str, "idp_sub": str} | null; session_id:
+    str; channel: str; server_or_service: str; tool_or_operation: str; access: "read" |
+    "write"; target: str ("" when none); params: {..}; volume: {"records": int, "bytes":
+    int}; data_classes: [str]; llm: {..} | null; chain: [element]; trace: null.
+  channel: "mcp", "http", "llm", and from later versions "a2a" (20.83), "local" (local
+    tools), "db", "k8s", "ssh", "netconf", "restconf", "gnmi" and "copilot_studio". Read it
+    as an opaque string: more may come.
+  llm (1.12, 20.31; 20.139 b): {"provider": str, "model": str, "max_tokens": int,
+    "est_cost_micros": int, "provider_tools": [{"type": str, "target": str | null}],
+    "prompt_hash"?: hex32}. provider_tools is always present from contract 1.12 ([] when
+    none). prompt_hash is the one key in an action that is left out when absent (a call the
+    Gate's parser refused, or a Gate before 1.101).
+  chain element (1.70, 20.83 a): {"agent_id": str, "session_id": str, "decision_ref":
+    entry_ref, "on_behalf_of": {"person_id", "idp_sub"} | null, "via": "a2a" | "mcp" |
+    "delegate"}; first = the first agent, last = the direct caller; [] for a direct call.
+  params: the call's arguments as recorded. A sealed value is the 1.20 form above. A number
+    JCS cannot carry (not an integer within +-(2^53 - 1)) is recorded as the string
+    "num:" + its shortest round-trip decimal form (contract 1.134, 20.182 d: 12.50 ->
+    "num:12.5", 1e300 -> "num:1e+300"), so every body stays within 3.2 and action_hash is
+    over the action as recorded.
+  action_hash = SHA-256 of the action's JCS (5.3), the same whether inline or stored (5.6).
 5.4 Samples (real bytes and hashes; produced by the step 0 generator's first draft):
   seq 0, genesis (test keys from 15.2):
   {"checkpoint_policy":{"every_entries":1000,"every_seconds":10},"customer_keys":[{"alg":"ECDSA-P256","kid":"arn:aws:kms:us-east-2:111122223333:key/0b1c2d3e-0000-4000-8000-000000000001","spki":"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEBXbMP9t5kEd5-IlxSDU5yKtkmdlYrYv1npPFhjpm4tYeHTC2k4M65KgboEETrAxKgIib645GCTjV6gMiMEdqXA"}],"first_admin":{"alg":-7,"credential_id":"1w8DATnzwi85Ucip88iukg","idp_proof_ref":"onboarding-invite","person_id":"p_owner","public_key_cose":"pQECAyYgASFYICSFDp068ysf8fiNBT21A46xkzKgQuoRcOUN5G4KSxtPIlggnz_uCy2Jgyy55t007CvQ4rrEnCq1PL7B6LbPa1j7ERw","roles":["admin"]},"origin":"mandate:m1-7b2d","tenant":"lab1","time":"2026-12-14T15:00:00.000Z","type":"genesis","v":1,"webauthn":{"origins":["https://app.example-tg.com"],"rp_id":"example-tg.com"},"witness_threshold":1,"witnesses":[{"alg":"ECDSA-P256","kid":"w1-k1","spki":"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEEzDzwMc8jPNH2BM2DQDS6_TctMonyBovhrho1FtSzyTPYAIBCQ6zxS_JgW_EJFCVdltT64UbxElag9PeWXoJjQ","wid":"w1"}]}
@@ -297,6 +374,10 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
 5.5 Vectors (vectors/entries/): one valid body per Lab type above (each with its
   body_hash); bad: float-number, int-too-large, duplicate-key, lone-surrogate, bad-time,
   missing-common-field, unknown-v (assembler refuses), not-canonical (assembler refuses).
+  Known slip: entries/valid-balance-topup (vectors 1.163) has origin "mandate" and
+  approval_ref "mandate/88", with no instance; Mandate itself writes "mandate:<instance>"
+  (5.1, 3.9). Vectors never change, so it stays; its body_hash is right as given, and a
+  verifier hashes it like any other.
 5.6 Size limit and stored actions (17 Q16)
   - No entry body exceeds 200 KB (204,800 bytes of JCS). The assembler refuses a bigger one
     (dead-letter and alert, 14.3); writers never send one.
@@ -429,7 +510,10 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
    "tenant": str,
    "customer_keys": [{"kid","alg":"ECDSA-P256"|"ML-DSA-65","spki": b64u,
                       "valid_from_seq": int,"valid_from_time": time}],
-   "witness_keys":  [{"wid","kid","alg","spki","valid_from_seq","valid_from_time"}]}
+   "witness_keys":  [{"wid","kid","alg","spki","valid_from_seq","valid_from_time"}],
+   "staff_keys": [..]?}      (20.45 h, V-6: only when a recovery.verified names a staff key)
+  A listing may also carry "retired_seq" and "retired_time" (20.144 d) and
+  "not_trusted_after" (20.211 a).
   valid_from_seq = seq of the key entry that added the key (genesis keys: 0). When a key is
   in force is decided by 7.4 from the log; the file only has to agree with the log's key
   entries (same kid, alg and spki). For an export, retirement comes from the log only; the
