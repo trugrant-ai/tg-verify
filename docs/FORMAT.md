@@ -509,10 +509,10 @@ at the end (part of the contract since 1.7; section 20.1 wins where they differ)
   above 0). If some checkpoints have no Witness in force and all of them come before N:
   "V3 not applicable before checkpoint N (no Witness in force)". If no checkpoint has a
   Witness in force: "V3 not applicable: no Witness in force". If one without comes after one
-  with (amended, contract 1.316): "V3 not applicable at K of M checkpoints (no Witness in
+  with (amended, contract 1.333): "V3 not applicable at K of M checkpoints (no Witness in
   force)", K the checkpoints checked without a Witness in force and M all the checkpoints
   checked, so the note never says the Witness does not apply when later checkpoints were
-  checked (before 1.316 this case printed "no Witness in force"). If every checkpoint has a
+  checked (before 1.333 this case printed "no Witness in force"). If every checkpoint has a
   Witness in force: no note. Vectors: checkpoint/witness-added-by-key-change (before
   checkpoint 18), export/lab-no-witness, checkpoint/witness-removed-by-key-change (1 of 4;
   vectors 1.203).
@@ -838,7 +838,7 @@ Layout (`bad_order`):
   checkpoint N (no Witness in force)` when every such checkpoint comes before the first
   checkpoint with a Witness in force, N being that checkpoint's size; `V3 not applicable at
   K of M checkpoints (no Witness in force)` when one comes after a checkpoint with a Witness
-  in force (contract 1.316), K those checkpoints and M all the checkpoints checked;
+  in force (contract 1.333), K those checkpoints and M all the checkpoints checked;
   `V3 not applicable: no Witness in force` when no checkpoint has a Witness in force. No note
   when every checkpoint has a Witness in force.
 - Break-glass (contract 1.253, 20.120 g; vectors export/custwitness/): a checkpoint below its
