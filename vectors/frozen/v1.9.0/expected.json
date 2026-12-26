@@ -1,0 +1,17 @@
+{
+  "approvals_checked": 4,
+  "check": null,
+  "checkpoints_checked": 6,
+  "code": null,
+  "entries_checked": 50,
+  "exit": 0,
+  "line": null,
+  "notes": [],
+  "requested": {
+    "from": 0,
+    "to": 49
+  },
+  "result": "PASS",
+  "seq": null,
+  "stdout": "PASS tenant=lab1 entries=0..49 checkpoints=6 approvals=4"
+}
